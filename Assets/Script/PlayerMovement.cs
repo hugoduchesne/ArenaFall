@@ -1,16 +1,29 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+[RequireComponent(typeof(PlayerInputController))]
+public class PlayerMovement : NetworkBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private PlayerInputController _input;
+    [SerializeField] float speed = 5f;
+
+    private void Awake()
     {
-        
+        _input = GetComponent<PlayerInputController>();
+        GetComponent<Renderer>().material.color = Color.red;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if (!IsOwner) return;
+        
+
+        if (_input.IsPressed(EAction.Move))
+        {
+            Vector2 moveInput = _input.GetMove();
+            Vector3 direction = new Vector3(moveInput.x, 0, moveInput.y).normalized;
+            transform.position += speed * Time.deltaTime * direction;
+        }
         
     }
 }
