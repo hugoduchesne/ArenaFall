@@ -1,0 +1,54 @@
+﻿# =========================
+# Unity generated folders
+# =========================
+[Ll]ibrary/
+[Tt]emp/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+MemoryCaptures/
+
+# =========================
+# IDE files
+# =========================
+.idea/
+.vscode/
+
+# Rider / IntelliJ
+*.sln.iml
+*.idea.TP2_H2026.iml
+contentModel.xml
+projectSettingsUpdater.xml
+modules.xml
+workspace.xml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Unity auto generated
+# =========================
+*.csproj
+*.unityproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.log
+*.tmp
+
+# =========================
+# JetBrains extras
+# =========================
+/shelf/
+/queries/
+/dataSources/
+/dataSources.local.xml
+/httpRequests/
