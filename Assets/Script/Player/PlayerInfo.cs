@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerInfo : NetworkBehaviour
 {
     [SerializeField] private bool IsAttacking = false;
+    [SerializeField] private int Health = 100;
     [SerializeField] private float speed = 5f;
     [SerializeField] private float rotationSpeed = 12f;
 
