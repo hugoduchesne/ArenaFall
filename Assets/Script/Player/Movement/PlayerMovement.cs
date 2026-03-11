@@ -1,14 +1,15 @@
 using Unity.Netcode;
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerInfo))]
 [RequireComponent(typeof(PlayerInputController))]
 public class PlayerMovement : NetworkBehaviour
 {
     private PlayerInputController _input;
     private Animator _animator;
-
-    [SerializeField] private float speed = 5f;
-    [SerializeField] private float rotationSpeed = 12f;
+    private PlayerInfo _playerInfo;
+    private Rigidbody _rb;
+    
     [SerializeField] private Transform visual;
 
     private Vector2 _lastMoveDirection = Vector2.down;
@@ -17,7 +18,8 @@ public class PlayerMovement : NetworkBehaviour
     {
         _input = GetComponent<PlayerInputController>();
         _animator = GetComponentInChildren<Animator>();
-        GetComponent<Renderer>().material.color = Color.red;
+        _playerInfo = GetComponent<PlayerInfo>();
+        _rb = GetComponent<Rigidbody>();
     }
 
     private void Update()
@@ -29,6 +31,12 @@ public class PlayerMovement : NetworkBehaviour
 
     private void HandleMovement()
     {
+        if (_playerInfo.GetIsAttacking())
+        {
+            UpdateAnimator(false, _lastMoveDirection);
+            return;
+        }
+        
         Vector2 input = _input.GetMove();
         bool isMoving = input.sqrMagnitude > 0.0001f;
 
@@ -39,7 +47,7 @@ public class PlayerMovement : NetworkBehaviour
 
             Vector3 worldDirection = new Vector3(moveDirection.x, 0f, moveDirection.y);
 
-            transform.position += speed * Time.deltaTime * worldDirection;
+            _rb.MovePosition(_rb.position + _playerInfo.GetSpeed() * Time.deltaTime * worldDirection);
 
             RotateVisual(worldDirection);
         }
@@ -55,7 +63,7 @@ public class PlayerMovement : NetworkBehaviour
         visual.rotation = Quaternion.Slerp(
             visual.rotation,
             targetRotation,
-            rotationSpeed * Time.deltaTime
+            _playerInfo.GetRotationSpeed() * Time.deltaTime
         );
     }
 
