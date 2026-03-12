@@ -1,26 +1,57 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class SwordHitbox : MonoBehaviour
 {
     private PlayerInfo _playerInfo;
 
+    [SerializeField] private int damage = 10;
 
-    void Awake()
+    private HashSet<IDamageable> _alreadyHit;
+
+    private void Awake()
     {
         _playerInfo = GetComponentInParent<PlayerInfo>();
+        _alreadyHit = new HashSet<IDamageable>();
+
+        if (_playerInfo == null)
+        {
+            Debug.LogError("PlayerInfo introuvable dans les parents de SwordHitbox.");
+        }
     }
-    
+
+    private void OnEnable()
+    {
+        if (_alreadyHit == null)
+            _alreadyHit = new HashSet<IDamageable>();
+
+        _alreadyHit.Clear();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (_playerInfo == null) Debug.Log("erreur dans player info");
-
-        if (_playerInfo.GetIsAttacking())
+        if (_playerInfo == null)
         {
-            if (other.CompareTag("Enemy"))
-            {
-                Debug.Log("Sword hit the cube!");
-            }
+            Debug.LogError("Erreur: PlayerInfo est null.");
+            return;
         }
+
+        if (!_playerInfo.GetIsAttacking())
+            return;
+
+        IDamageable damageable = other.GetComponentInParent<IDamageable>();
+        if (damageable == null)
+            return;
+
+        if (_alreadyHit.Contains(damageable))
+            return;
+
+        _alreadyHit.Add(damageable);
+
+        DamageInfo damageInfo = DamageInfo.NewDamageInfo(_playerInfo.GetComboDamage(), transform.position, _playerInfo.gameObject);
+
+        damageable.TakeDamage(damageInfo);
+
+        Debug.Log("Sword hit enemy");
     }
 }
