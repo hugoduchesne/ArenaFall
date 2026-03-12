@@ -8,6 +8,8 @@ public class PlayerInfo : NetworkBehaviour
     [SerializeField] private float speed = 5f;
     [SerializeField] private float rotationSpeed = 12f;
     [SerializeField] private static int comboDamage = 50;
+    [SerializeField] private static int fireBallDamage = 5;
+    
 
     public bool GetIsAttacking()
     {
@@ -32,6 +34,16 @@ public class PlayerInfo : NetworkBehaviour
     public int GetComboDamage()
     {
         return comboDamage;
+    }
+
+    public int GetFireBallDamage()
+    {
+        return fireBallDamage;
+    }
+
+    public int GetHealth()
+    {
+        return Health;
     }
     
     

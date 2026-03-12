@@ -1,5 +1,6 @@
 ﻿public enum EAction
 {
     Move,
-    ComboAttack
+    ComboAttack,
+    FireBall,
 }

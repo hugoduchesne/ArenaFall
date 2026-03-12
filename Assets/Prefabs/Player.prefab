@@ -32,6 +32,37 @@ Transform:
   - {fileID: 7062584038922811003}
   m_Father: {fileID: 268181432486746831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4949250186320465227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8665568184035431113}
+  m_Layer: 0
+  m_Name: ProjectileSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8665568184035431113
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4949250186320465227}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 268181432486746831}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7016100595249219368
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,6 +251,7 @@ GameObject:
   - component: {fileID: 6940527441701923688}
   - component: {fileID: 2730339756735336228}
   - component: {fileID: 6456693303030632273}
+  - component: {fileID: 983107092293660795}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -242,6 +274,7 @@ Transform:
   m_Children:
   - {fileID: 2616169141457143066}
   - {fileID: 2659216813756664191}
+  - {fileID: 8665568184035431113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3543752325906136203
@@ -256,7 +289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2457277277
+  GlobalObjectIdHash: 2952321907
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -413,6 +446,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInfo
   ShowTopMostFoldoutHeaderGroup: 1
   IsAttacking: 0
+  Health: 100
   speed: 5
   rotationSpeed: 12
 --- !u!136 &2730339756735336228
@@ -465,6 +499,25 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 84
   m_CollisionDetection: 0
+--- !u!114 &983107092293660795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e26874a551e3264d82fb6eae8a43174, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooter
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerCamera: {fileID: 2271572928796922310}
+  projectilePrefab: {fileID: 3226506910322988314, guid: eccbc655050af0b4f81d8db39f84a58e, type: 3}
+  projectileSpawnPoint: {fileID: 8665568184035431113}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -577,6 +630,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9252f4287ff7e9f41ad95343fa2a7cce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordHitbox
+  damage: 10
 --- !u!1001 &7316642672635744656
 PrefabInstance:
   m_ObjectHideFlags: 0

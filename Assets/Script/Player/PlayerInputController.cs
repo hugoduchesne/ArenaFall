@@ -10,6 +10,7 @@ public class PlayerInputController : NetworkBehaviour
     private PlayerInput _playerInput;
     private InputAction _moveAction;
     private InputAction _comboAttackAction;
+    private InputAction _fireBallAction;
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
 
@@ -27,9 +28,11 @@ public class PlayerInputController : NetworkBehaviour
 
         _moveAction = _playerInput.actions["Move"];
         _comboAttackAction = _playerInput.actions["Attack"];
+        _fireBallAction = _playerInput.actions["FireBall"];
 
         _actions[EAction.Move] = _moveAction;
         _actions[EAction.ComboAttack] = _comboAttackAction;
+        _actions[EAction.FireBall] = _fireBallAction;
     }
 
     public Vector2 GetMove()

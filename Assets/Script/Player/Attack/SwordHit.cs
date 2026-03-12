@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SwordHitbox : MonoBehaviour
+public class FireBallHit : MonoBehaviour
 {
     private PlayerInfo _playerInfo;
-
-    [SerializeField] private int damage = 10;
 
     private HashSet<IDamageable> _alreadyHit;
 

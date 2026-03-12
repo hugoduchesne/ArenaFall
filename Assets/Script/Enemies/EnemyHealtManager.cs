@@ -14,20 +14,37 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
     
     public void TakeDamage(DamageInfo damageInfo)
     {
-        _enemyInfo.SetHealth(_enemyInfo.GetHealth() - damageInfo.damage);
-
-        Debug.Log($"Enemy took {damageInfo.damage} damage from {damageInfo.attacker.name}");
-
-        if (_enemyInfo.GetHealth() <= 0)
+        if (_enemyInfo.IsDead()) return;
+        int healt = _enemyInfo.GetHealth() - damageInfo.damage;
+        if (healt <= 0)
         {
             Die();
+            return;
         }
+        
+        _enemyInfo.SetHealth(healt);
+
+        Debug.Log($"Enemy took {damageInfo.damage} damage from {damageInfo.attacker.name}");
     }
     
     
     private void Die()
     {
-        Debug.Log("Enemy died");
+        _enemyInfo.SetHealth(0);
+        _enemyInfo.SetIsDead(true);
+        gameObject.layer = LayerMask.NameToLayer("DeadEnemy");
+        DisableColliders();
+        Debug.Log($"{gameObject.name} died");
+    }
+    
+    private void DisableColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+
+        foreach (Collider col in colliders)
+        {
+            col.enabled = false;
+        }
     }
     
 }

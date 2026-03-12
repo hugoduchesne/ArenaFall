@@ -21,7 +21,7 @@ public class PlayerAttacks : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
-
+        
         HandleComboAttack();
     }
 
