@@ -630,7 +630,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9252f4287ff7e9f41ad95343fa2a7cce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordHitbox
-  damage: 10
 --- !u!1001 &7316642672635744656
 PrefabInstance:
   m_ObjectHideFlags: 0

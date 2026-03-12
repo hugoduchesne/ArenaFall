@@ -18,6 +18,14 @@ public class FireBallHit : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!_playerInfo.GetIsAttacking())
+        {
+            _alreadyHit.Clear();
+        }
+    }
+
     private void OnEnable()
     {
         if (_alreadyHit == null)
@@ -28,6 +36,7 @@ public class FireBallHit : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log(_alreadyHit);
         if (_playerInfo == null)
         {
             Debug.LogError("Erreur: PlayerInfo est null.");
@@ -42,7 +51,10 @@ public class FireBallHit : MonoBehaviour
             return;
 
         if (_alreadyHit.Contains(damageable))
+        {
+            Debug.Log(_alreadyHit.Contains(damageable));
             return;
+        }
 
         _alreadyHit.Add(damageable);
 
