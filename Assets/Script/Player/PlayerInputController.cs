@@ -14,17 +14,37 @@ public class PlayerInputController : NetworkBehaviour
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
 
+    private void Awake()
+    {
+        _playerInput = GetComponent<PlayerInput>();
+        
+        if (_playerInput != null)
+        {
+            _playerInput.enabled = false;
+        }
+    }
+
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
+        
+        if (_playerInput == null)
+        {
+            _playerInput = GetComponent<PlayerInput>();
+        }
 
         if (!IsOwner)
         {
+            if (_playerInput != null)
+            {
+                _playerInput.enabled = false;
+            }
             enabled = false;
             return;
         }
 
-        _playerInput = GetComponent<PlayerInput>();
+        _playerInput.enabled = true;
+        _playerInput.ActivateInput();
 
         _moveAction = _playerInput.actions["Move"];
         _comboAttackAction = _playerInput.actions["Attack"];
@@ -33,6 +53,17 @@ public class PlayerInputController : NetworkBehaviour
         _actions[EAction.Move] = _moveAction;
         _actions[EAction.ComboAttack] = _comboAttackAction;
         _actions[EAction.FireBall] = _fireBallAction;
+    }
+    
+    public override void OnNetworkDespawn()
+    {
+        if (_playerInput != null)
+        {
+            _playerInput.DeactivateInput();
+            _playerInput.enabled = false;
+        }
+
+        base.OnNetworkDespawn();
     }
 
     public Vector2 GetMove()

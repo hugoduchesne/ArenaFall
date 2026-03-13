@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInputController))]
+[RequireComponent(typeof(PlayerInfo))]
 public class FireBallShooter : NetworkBehaviour
 {
     private PlayerInputController _input;
@@ -39,39 +40,62 @@ public class FireBallShooter : NetworkBehaviour
             return;
         }
 
+        if (projectilePrefab == null)
+        {
+            Debug.LogError("Projectile prefab manquant.");
+            return;
+        }
+
+        if (projectileSpawnPoint == null)
+        {
+            Debug.LogError("Projectile spawn point manquant.");
+            return;
+        }
+
+        if (Mouse.current == null)
+        {
+            Debug.LogError("Mouse.current est null.");
+            return;
+        }
+
         Ray ray = playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask))
-        {
-            Transform target = FindTargetRoot(hit.collider);
-
-            if (target != null)
-            {
-                _currentTarget = target;
-                ShootAtCurrentTarget();
-            }
-        }
-    }
-
-    private Transform FindTargetRoot(Collider hitCollider)
-    {
-        EnemyInfo enemyInfo = hitCollider.GetComponentInParent<EnemyInfo>();
-        if (enemyInfo != null)
-        {
-            return enemyInfo.transform;
-        }
-
-        return null;
-    }
-
-    private void ShootAtCurrentTarget()
-    {
-        if (_currentTarget == null)
+        if (!Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask))
             return;
 
-        if (projectilePrefab == null || projectileSpawnPoint == null)
+        NetworkObject targetNetworkObject = FindTargetNetworkObject(hit.collider);
+        if (targetNetworkObject == null)
         {
-            Debug.LogError("Projectile prefab ou spawn point manquant.");
+            Debug.LogWarning("La cible cliquée n'a pas de NetworkObject.");
+            return;
+        }
+
+        if (!targetNetworkObject.IsSpawned)
+        {
+            Debug.LogWarning($"La cible réseau {targetNetworkObject.name} n'est pas spawnée.");
+            return;
+        }
+
+        _currentTarget = targetNetworkObject.transform;
+
+        ShootAtCurrentTargetServerRpc(targetNetworkObject.NetworkObjectId);
+    }
+
+    private NetworkObject FindTargetNetworkObject(Collider hitCollider)
+    {
+        EnemyInfo enemyInfo = hitCollider.GetComponentInParent<EnemyInfo>();
+        if (enemyInfo == null)
+            return null;
+
+        return enemyInfo.GetComponentInParent<NetworkObject>();
+    }
+
+    [ServerRpc]
+    private void ShootAtCurrentTargetServerRpc(ulong targetNetworkObjectId)
+    {
+        if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(targetNetworkObjectId, out NetworkObject targetNetworkObject))
+        {
+            Debug.LogWarning($"Impossible de trouver la cible réseau avec l'id {targetNetworkObjectId}.");
             return;
         }
 
@@ -81,10 +105,23 @@ public class FireBallShooter : NetworkBehaviour
             Quaternion.identity
         );
 
-        FireBallProjectile projectile = projectileObject.GetComponent<FireBallProjectile>();
-        if (projectile != null)
+        NetworkObject projectileNetworkObject = projectileObject.GetComponent<NetworkObject>();
+        if (projectileNetworkObject == null)
         {
-            projectile.Initialize(_currentTarget, _playerInfo);
+            Debug.LogError("Le prefab du projectile doit avoir un NetworkObject.");
+            Destroy(projectileObject);
+            return;
         }
+
+        FireBallProjectile projectile = projectileObject.GetComponent<FireBallProjectile>();
+        if (projectile == null)
+        {
+            Debug.LogError("Le prefab du projectile doit avoir un composant FireBallProjectile.");
+            Destroy(projectileObject);
+            return;
+        }
+
+        projectile.Initialize(targetNetworkObject.transform, _playerInfo);
+        projectileNetworkObject.Spawn();
     }
 }

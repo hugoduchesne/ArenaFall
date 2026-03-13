@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 
 [RequireComponent(typeof(PlayerInfo))]
 [RequireComponent(typeof(PlayerInputController))]
@@ -7,6 +8,7 @@ public class PlayerAttacks : NetworkBehaviour
 {
     private PlayerInputController _input;
     private Animator _animator;
+    private NetworkAnimator _networkAnimator;
     private PlayerInfo _playerInfo;
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private void Awake()
@@ -14,6 +16,7 @@ public class PlayerAttacks : NetworkBehaviour
         _input = GetComponent<PlayerInputController>();
         _playerInfo = GetComponent<PlayerInfo>();
         _animator = GetComponentInChildren<Animator>();
+        _networkAnimator = GetComponent<NetworkAnimator>();
     }
     
     
@@ -27,13 +30,12 @@ public class PlayerAttacks : NetworkBehaviour
 
     private void HandleComboAttack()
     {
-        if (_animator == null) return;
         if (_playerInfo.GetIsAttacking()) return;
         
         if (_input.IsDown(EAction.ComboAttack))
         {
             Debug.Log("Attack start");
-            _animator.SetTrigger(AttackHash);
+            _networkAnimator.SetTrigger(AttackHash);
             
         }
     }
