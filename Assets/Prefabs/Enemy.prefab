@@ -246,6 +246,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
@@ -490,6 +494,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7404322171865733063}
+    - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4312489632577297174}
   m_SourcePrefab: {fileID: 100100000, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
 --- !u!4 &3872186169140283070 stripped
 Transform:
@@ -539,7 +546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3608754483
+  GlobalObjectIdHash: 1878082171
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -570,6 +577,7 @@ MonoBehaviour:
   - rid: 6053054859033706744
   - rid: 6053054859033706745
   - rid: 6053054859033706994
+  - rid: 6053054880823902422
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -601,6 +609,14 @@ MonoBehaviour:
           m_Value1: 12297976484470094008
         Name: Enemy Animator
         m_Value: {fileID: 8053340183181681879}
+    - rid: 6053054880823902422
+      type: {class: 'BlackboardVariable`1[[RangeDetector, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5249953799278058682
+          m_Value1: 17500304350526791866
+        Name: New Range Detector
+        m_Value: {fileID: 4312489632577297174}
 --- !u!195 &3217516497800753589
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -635,6 +651,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5d4edfbf2095c449ffdf88f81065bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitTarget
+--- !u!114 &4312489632577297174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6485393546718741605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd9827163965d94b97140d1a4b8f23b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangeDetector
+  detectionRadius: 5
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  showDebugVisuals: 1
 --- !u!1001 &2085865995022816011
 PrefabInstance:
   m_ObjectHideFlags: 0
