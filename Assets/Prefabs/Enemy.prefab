@@ -497,6 +497,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4312489632577297174}
+    - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1920969158748462037}
   m_SourcePrefab: {fileID: 100100000, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
 --- !u!4 &3872186169140283070 stripped
 Transform:
@@ -578,6 +581,7 @@ MonoBehaviour:
   - rid: 6053054859033706745
   - rid: 6053054859033706994
   - rid: 6053054880823902422
+  - rid: 6053054882500051012
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -617,6 +621,14 @@ MonoBehaviour:
           m_Value1: 17500304350526791866
         Name: New Range Detector
         m_Value: {fileID: 4312489632577297174}
+    - rid: 6053054882500051012
+      type: {class: 'BlackboardVariable`1[[LineOfSightDetector, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3513722160223650944
+          m_Value1: 3451322985636955745
+        Name: New Line Of Sight Detector
+        m_Value: {fileID: 1920969158748462037}
 --- !u!195 &3217516497800753589
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -663,11 +675,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd9827163965d94b97140d1a4b8f23b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeDetector
-  detectionRadius: 5
+  detectionRadius: 7
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 256
   showDebugVisuals: 1
+--- !u!114 &1920969158748462037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6485393546718741605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48235420a5b81bd4a9677589ae2b5b78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  detectionRange: 10
+  detectionHeight: 0.3
+  showDebugInfo: 0
 --- !u!1001 &2085865995022816011
 PrefabInstance:
   m_ObjectHideFlags: 0

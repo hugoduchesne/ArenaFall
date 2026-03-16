@@ -13,16 +13,20 @@ public partial class RangeDetectorAction : Action
 
     protected override Status OnUpdate()
     {
+        if (Detector == null || Detector.Value == null)
+        {
+            Target.Value = null;
+            return Status.Failure;
+        }
+
         Target.Value = Detector.Value.UpdateDetector();
+
         if (Target.Value == null)
         {
-            Debug.LogWarning("Target is null");
+            return Status.Failure;
         }
-        else
-        {
-            Debug.Log(Target.Value.name);
-        }
-        return Detector.Value.UpdateDetector() == null ? Status.Failure : Status.Success;
+        
+        return Status.Success;
     }
     
 }

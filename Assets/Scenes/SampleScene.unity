@@ -364,6 +364,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_temporaire
       objectReference: {fileID: 0}
+    - target: {fileID: 8528381223106294173, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -770,7 +774,7 @@ Transform:
   m_GameObject: {fileID: 1858234895}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 2.08, z: 0.32425}
+  m_LocalPosition: {x: 2, y: 2.08, z: 0.32425}
   m_LocalScale: {x: 0.6060238, y: 4.1231, z: 9.760614}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -784,6 +788,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1920969158748462037, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
+      propertyPath: showDebugInfo
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2890172182544578520, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.3
@@ -794,7 +802,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3872186169140283070, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.1752677
+      value: 5.7999997
       objectReference: {fileID: 0}
     - target: {fileID: 3872186169140283070, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
       propertyPath: m_LocalPosition.y
@@ -838,7 +846,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4312489632577297174, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
       propertyPath: detectionRadius
-      value: 5
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4312489632577297174, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
+      propertyPath: targetLayerMask.m_Bits
+      value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 4316812661383762511, guid: 04812f99f1e5ae3419a6db5183841252, type: 3}
       propertyPath: m_LocalPosition.y

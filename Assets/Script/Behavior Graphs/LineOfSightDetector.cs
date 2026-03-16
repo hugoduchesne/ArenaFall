@@ -1,0 +1,51 @@
+using UnityEngine;
+
+public class LineOfSightDetector : MonoBehaviour
+{
+    [SerializeField] private float detectionRange = 10f;
+    [SerializeField] private float detectionHeight = 0.3f;
+    [SerializeField] private bool showDebugInfo = true;
+
+    public GameObject PerformDetection(GameObject target)
+    {
+        if (target == null)
+        {
+            return null;
+        }
+
+        Vector3 origin = transform.position + Vector3.up * detectionHeight;
+        Vector3 targetPoint = target.transform.position + Vector3.up * 1.0f;
+        float distance = Vector3.Distance(origin, targetPoint);
+        
+        RaycastHit hit;
+        Vector3 direction = target.transform.position - transform.position;
+        
+        Debug.Log("LOS Condition: Checking target " + target.name);
+        if (Physics.Raycast(origin, direction, out hit, Mathf.Min(distance, detectionRange)))
+        {
+            Debug.Log("isRacatcast");
+            Debug.Log("First hit: " + hit.collider.gameObject.name);
+            
+            if (showDebugInfo && enabled)
+            {
+                Debug.DrawLine(origin, hit.point, hit.collider.transform.root.gameObject == target ? Color.green : Color.red);
+            }
+
+            // Si le premier objet touché est le joueur, on le voit
+            if (hit.collider.transform.root.gameObject == target)
+            {
+                return target;
+            }
+
+            // Sinon un mur ou autre obstacle bloque la vue
+            return null;
+        }
+
+        if (showDebugInfo && enabled)
+        {
+            Debug.DrawRay(origin, direction * Mathf.Min(distance, detectionRange), Color.red);
+        }
+
+        return null;
+    }
+}
