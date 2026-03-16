@@ -6,7 +6,7 @@ public class RangeDetector : MonoBehaviour
 
     [SerializeField] private float detectionRadius = 10f;
     [SerializeField] private LayerMask targetLayerMask;
-
+    
     [SerializeField] private bool showDebugVisuals = true;
 
 
@@ -17,9 +17,27 @@ public class RangeDetector : MonoBehaviour
     }
 
 
-    public GameObject UpdateDetector()
+    public GameObject UpdateDetector(GameObject activeTarget)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, detectionRadius, targetLayerMask);
+        
+        return HandleSelection(colliders, activeTarget);
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!showDebugVisuals || this.enabled == false) return;
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+    }
+
+
+    private GameObject HandleSelection(Collider[] colliders, GameObject activeTarget)
+    {
+        //ici on cheque en premier que si le collider est celui du joueur initial (pour pas changer a chaque frame de cible)
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i].transform.root.gameObject == activeTarget) return activeTarget;
+        }
 
         if (colliders.Length > 0)
         {
@@ -29,17 +47,8 @@ public class RangeDetector : MonoBehaviour
         {
             target = null;
         }
-
+        
         return target;
     }
-
-    private void OnDrawGizmos()
-    {
-        if (!showDebugVisuals || this.enabled == false) return;
-        Gizmos.DrawWireSphere(transform.position, detectionRadius);
-    }
-    
-
-    // Update is called once per frame
 
 }

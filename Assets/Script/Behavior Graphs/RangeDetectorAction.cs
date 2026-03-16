@@ -19,7 +19,7 @@ public partial class RangeDetectorAction : Action
             return Status.Failure;
         }
 
-        Target.Value = Detector.Value.UpdateDetector();
+        Target.Value = Detector.Value.UpdateDetector(Target.Value);
 
         if (Target.Value == null)
         {
