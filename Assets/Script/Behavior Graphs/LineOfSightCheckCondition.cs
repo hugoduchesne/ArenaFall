@@ -13,13 +13,13 @@ public partial class LineOfSightCheckCondition : Condition
     {
         if (Target == null || Target.Value == null)
         {
-            Debug.Log("LOS Condition: Target is null");
+            //Debug.Log("LOS Condition: Target is null");
             return false;
         }
 
         if (Detector == null || Detector.Value == null)
         {
-            Debug.Log("LOS Condition: Detector is null");
+            //Debug.Log("LOS Condition: Detector is null");
             return false;
         }
         

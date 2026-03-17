@@ -20,11 +20,11 @@ public class LineOfSightDetector : MonoBehaviour
         RaycastHit hit;
         Vector3 direction = target.transform.position - transform.position;
         
-        Debug.Log("LOS Condition: Checking target " + target.name);
+        //Debug.Log("LOS Condition: Checking target " + target.name);
         if (Physics.Raycast(origin, direction, out hit, Mathf.Min(distance, detectionRange)))
         {
-            Debug.Log("isRacatcast");
-            Debug.Log("First hit: " + hit.collider.gameObject.name);
+            //Debug.Log("isRacatcast");
+            //Debug.Log("First hit: " + hit.collider.gameObject.name);
             
             if (showDebugInfo && enabled)
             {

@@ -582,6 +582,7 @@ MonoBehaviour:
   - rid: 6053054859033706994
   - rid: 6053054880823902422
   - rid: 6053054882500051012
+  - rid: 6053054905620627657
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -629,6 +630,14 @@ MonoBehaviour:
           m_Value1: 3451322985636955745
         Name: New Line Of Sight Detector
         m_Value: {fileID: 1920969158748462037}
+    - rid: 6053054905620627657
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16427512317169470128
+          m_Value1: 7008133801751806618
+        Name: Surface
+        m_Value: {fileID: 5859227176499829092, guid: c3f390372a84b6440a6c912c6aa17b0d, type: 3}
 --- !u!195 &3217516497800753589
 NavMeshAgent:
   m_ObjectHideFlags: 0
