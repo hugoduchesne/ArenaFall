@@ -18,7 +18,7 @@ public partial class NavigationAction : Action
     public float Acceleration = 12f;
     public float RotationSpeed = 12f;
     public float WaypointReachDistance = 0.35f;
-    public float StoppingDistanceFromTarget = 1.25f;
+    public float AttackRange = 2.0f;
 
     public float RepathInterval = 0.15f;
     public float RepathTargetMovedThreshold = 0.35f;
@@ -66,10 +66,13 @@ public partial class NavigationAction : Action
         Transform selfTransform = Self.Value.transform;
         Transform targetTransform = Target.Value.transform;
 
-        float distToTarget = Vector3.Distance(selfTransform.position, targetTransform.position);
-        if (distToTarget <= StoppingDistanceFromTarget)
+        Vector3 toTarget = targetTransform.position - selfTransform.position;
+        toTarget.y = 0f;
+        float distToTarget = toTarget.magnitude;
+
+        if (distToTarget <= AttackRange)
         {
-            _currentSpeed = Mathf.MoveTowards(_currentSpeed, 0f, Acceleration * Time.deltaTime);
+            _currentSpeed = 0f;
             return Status.Success;
         }
 
