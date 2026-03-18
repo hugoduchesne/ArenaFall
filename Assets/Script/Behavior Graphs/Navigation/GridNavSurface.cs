@@ -258,4 +258,17 @@ public class GridNavSurface : MonoBehaviour
             }
         }
     }
+    
+    
+    public bool TryGetClosestPointOnNavMesh(Vector3 worldPos, out Vector3 navPoint)
+    {
+        if (TrySamplePoint(worldPos, out NavMeshHit hit))
+        {
+            navPoint = hit.position;
+            return true;
+        }
+
+        navPoint = default;
+        return false;
+    }
 }
