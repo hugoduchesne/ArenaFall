@@ -553,7 +553,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 100668794
+  GlobalObjectIdHash: 1116578477
   InScenePlacedSourceGlobalObjectIdHash: 3023078439
   DeferredDespawnTick: 0
   Ownership: 1
@@ -587,7 +587,6 @@ MonoBehaviour:
   - rid: 6053054880823902422
   - rid: 6053054882500051012
   - rid: 6053054905620627656
-  - rid: 6053054905620628376
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -643,18 +642,6 @@ MonoBehaviour:
           m_Value1: 7008133801751806618
         Name: Surface
         m_Value: {fileID: 0}
-    - rid: 6053054905620628376
-      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 16221960733799653036
-          m_Value1: 5880679122356790376
-        Name: PatrolPoints
-        m_Value:
-        - {fileID: 0}
-        - {fileID: 0}
-        - {fileID: 0}
-        - {fileID: 0}
 --- !u!195 &5592561011719414474
 NavMeshAgent:
   m_ObjectHideFlags: 0

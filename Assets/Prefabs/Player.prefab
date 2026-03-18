@@ -584,6 +584,8 @@ MonoBehaviour:
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  fireRange: 10
+  delayToFire: 0.3
 --- !u!114 &767411795462939624
 MonoBehaviour:
   m_ObjectHideFlags: 0

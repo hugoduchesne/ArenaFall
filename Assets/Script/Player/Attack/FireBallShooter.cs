@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Video;
 
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(PlayerInfo))]
@@ -13,8 +14,12 @@ public class FireBallShooter : NetworkBehaviour
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform projectileSpawnPoint;
     [SerializeField] private LayerMask targetLayerMask;
+    [SerializeField] private float fireRange = 10f;
+    [SerializeField] private float delayToFire = 0.3f; //per second
+    
 
     private Transform _currentTarget;
+    private float _nextFireTime;
 
     private void Awake()
     {
@@ -62,6 +67,7 @@ public class FireBallShooter : NetworkBehaviour
 
         if (!Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask))
             return;
+        
 
         NetworkObject targetNetworkObject = FindTargetNetworkObject(hit.collider);
         if (targetNetworkObject == null)
@@ -75,8 +81,16 @@ public class FireBallShooter : NetworkBehaviour
             Debug.LogWarning($"La cible réseau {targetNetworkObject.name} n'est pas spawnée.");
             return;
         }
+        
+        
 
         _currentTarget = targetNetworkObject.transform;
+
+        if (!isValidDistance(projectileSpawnPoint.position, _currentTarget.position))
+        {
+            Debug.Log("not valid distance");
+            return;
+        }
 
         ShootAtCurrentTargetServerRpc(targetNetworkObject.NetworkObjectId);
     }
@@ -98,7 +112,23 @@ public class FireBallShooter : NetworkBehaviour
             Debug.LogWarning($"Impossible de trouver la cible réseau avec l'id {targetNetworkObjectId}.");
             return;
         }
+        
+        if (projectileSpawnPoint == null)
+        {
+            Debug.LogError("Projectile spawn point manquant côté serveur.");
+            return;
+        }
+        
+        //Handle fire rate
+        if (Time.time < _nextFireTime)
+        {
+            Debug.Log(_nextFireTime - Time.time);
+            return;
+        }
+        _nextFireTime = Time.time + delayToFire;
+        Debug.Log(_nextFireTime);
 
+        
         GameObject projectileObject = Instantiate(
             projectilePrefab,
             projectileSpawnPoint.position,
@@ -120,8 +150,15 @@ public class FireBallShooter : NetworkBehaviour
             Destroy(projectileObject);
             return;
         }
-
         projectile.Initialize(targetNetworkObject.transform, _playerInfo);
         projectileNetworkObject.Spawn();
+    }
+
+
+    private bool isValidDistance(Vector3 position, Vector3 targetPosition)
+    {
+        float distance = Vector3.Distance(position, targetPosition);
+        Debug.Log(distance);
+        return distance <= fireRange;
     }
 }
