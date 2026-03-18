@@ -10,7 +10,8 @@ L’exécutable réalisé doit présenter les fonctionnalités suivantes
 
 - **Un flot d’application**: verifier la définition, car on a perdu des points
 
-- **Au moins deux agents contrôlés par des joueurs humains distincts**: multijoueur avec netcode dans unity pourrait etre une bonne idee
+- **Au moins deux agents contrôlés par des joueurs humains distincts**: multijoueur avec netcode dans unity pourrait etre une bonne idee,
+  - EN MEME TEMPS DONC IMPLEMENTER INPUT MANETE ET DANS MENU DIRE SI IL FAUT MANETTE AU NON (VOIR COMMENT FAIRE)
 
 - **Une interface graphique présentant la progression de la simulation**: si on decide de faire un jeu a la diablo 
 
