@@ -13,6 +13,7 @@ public class PlayerInputController : MonoBehaviour
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
     
+
     private void Awake()
     {
         _playerInput = GetComponent<PlayerInput>();
@@ -63,14 +64,15 @@ public class PlayerInputController : MonoBehaviour
 
         return inputAction.IsPressed();
     }
+    public Vector2 GetMove() => InputManager.Instance.GetMove();
 
     public bool IsDown(EAction action)
     {
         if (!_actions.TryGetValue(action, out InputAction inputAction)) 
             return false;
+    public bool IsPressed(EAction action) => InputManager.Instance.IsPressed(action);
 
-        return inputAction.WasPressedThisFrame();
-    }
+    public bool IsDown(EAction action) => InputManager.Instance.IsDown(action);
 
     public bool IsReleased(EAction action)
     {
@@ -79,6 +81,7 @@ public class PlayerInputController : MonoBehaviour
 
         return inputAction.WasReleasedThisFrame();
     }
+    public bool IsReleased(EAction action) => InputManager.Instance.IsReleased(action);
 
     public void StartRebind(EAction action, int bindingIndex, Action onComplete = null)
     {
@@ -106,17 +109,11 @@ public class PlayerInputController : MonoBehaviour
             })
             .Start();
     }
+        => InputManager.Instance.StartRebind(action, bindingIndex, onComplete);
 
     public string GetBindingDisplayString(EAction action, int bindingIndex = 0)
-    {
-        if (!_actions.TryGetValue(action, out InputAction inputAction))
-            return string.Empty;
-
-        if (bindingIndex < 0 || bindingIndex >= inputAction.bindings.Count)
-            return string.Empty;
-
-        return inputAction.GetBindingDisplayString(bindingIndex);
-    }
+        => InputManager.Instance.GetBindingDisplayString(action, bindingIndex);
+}
 
     public void SaveBindings()
     {
