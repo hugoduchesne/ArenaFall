@@ -1,7 +1,6 @@
-using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerInfo : NetworkBehaviour
+public class PlayerInfo : MonoBehaviour
 {
     [SerializeField] private bool IsAttacking = false;
     [SerializeField] private int Health = 100;

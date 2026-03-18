@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerInputController : NetworkBehaviour
+public class PlayerInputController : MonoBehaviour
 {
     private PlayerInput _playerInput;
     private InputAction _moveAction;
@@ -13,33 +12,14 @@ public class PlayerInputController : NetworkBehaviour
     private InputAction _fireBallAction;
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
-
+    
     private void Awake()
     {
         _playerInput = GetComponent<PlayerInput>();
-        
-        if (_playerInput != null)
-        {
-            _playerInput.enabled = false;
-        }
-    }
 
-    public override void OnNetworkSpawn()
-    {
-        base.OnNetworkSpawn();
-        
         if (_playerInput == null)
         {
-            _playerInput = GetComponent<PlayerInput>();
-        }
-
-        if (!IsOwner)
-        {
-            if (_playerInput != null)
-            {
-                _playerInput.enabled = false;
-            }
-            enabled = false;
+            Debug.LogError("PlayerInput component is missing.");
             return;
         }
 
@@ -54,21 +34,23 @@ public class PlayerInputController : NetworkBehaviour
         _actions[EAction.ComboAttack] = _comboAttackAction;
         _actions[EAction.FireBall] = _fireBallAction;
     }
-    
-    public override void OnNetworkDespawn()
+
+    private void Start()
+    {
+        LoadBindings();
+    }
+
+    private void OnDestroy()
     {
         if (_playerInput != null)
         {
             _playerInput.DeactivateInput();
-            _playerInput.enabled = false;
         }
-
-        base.OnNetworkDespawn();
     }
 
     public Vector2 GetMove()
     {
-        if (!IsOwner || _moveAction == null)
+        if (_moveAction == null)
             return Vector2.zero;
 
         return _moveAction.ReadValue<Vector2>();
@@ -76,33 +58,35 @@ public class PlayerInputController : NetworkBehaviour
 
     public bool IsPressed(EAction action)
     {
-        if (!IsOwner) return false;
-        if (!_actions.TryGetValue(action, out InputAction inputAction)) return false;
+        if (!_actions.TryGetValue(action, out InputAction inputAction)) 
+            return false;
 
         return inputAction.IsPressed();
     }
 
     public bool IsDown(EAction action)
     {
-        if (!IsOwner) return false;
-        if (!_actions.TryGetValue(action, out InputAction inputAction)) return false;
+        if (!_actions.TryGetValue(action, out InputAction inputAction)) 
+            return false;
 
         return inputAction.WasPressedThisFrame();
     }
 
     public bool IsReleased(EAction action)
     {
-        if (!IsOwner) return false;
-        if (!_actions.TryGetValue(action, out InputAction inputAction)) return false;
+        if (!_actions.TryGetValue(action, out InputAction inputAction)) 
+            return false;
 
         return inputAction.WasReleasedThisFrame();
     }
 
     public void StartRebind(EAction action, int bindingIndex, Action onComplete = null)
     {
-        if (!IsOwner) return;
-        if (!_actions.TryGetValue(action, out InputAction inputAction)) return;
-        if (bindingIndex < 0 || bindingIndex >= inputAction.bindings.Count) return;
+        if (!_actions.TryGetValue(action, out InputAction inputAction)) 
+            return;
+
+        if (bindingIndex < 0 || bindingIndex >= inputAction.bindings.Count) 
+            return;
 
         inputAction.Disable();
 
@@ -164,13 +148,5 @@ public class PlayerInputController : NetworkBehaviour
         }
 
         PlayerPrefs.DeleteKey("input_rebinds");
-    }
-
-    private void Start()
-    {
-        if (IsOwner)
-        {
-            LoadBindings();
-        }
     }
 }

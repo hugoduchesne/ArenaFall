@@ -1,9 +1,8 @@
-using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInfo))]
 [RequireComponent(typeof(PlayerInputController))]
-public class PlayerMovement : NetworkBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     private PlayerInputController _input;
     private Animator _animator;
@@ -24,7 +23,6 @@ public class PlayerMovement : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsOwner) return;
 
         HandleMovement();
     }

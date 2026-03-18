@@ -348,6 +348,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3182085069218053522, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1226347310
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182085069218053522, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182085069218053522, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3991215100
+      objectReference: {fileID: 0}
     - target: {fileID: 3543752325906136203, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1885970441
@@ -359,6 +371,18 @@ PrefabInstance:
     - target: {fileID: 3543752325906136203, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 2457277277
+      objectReference: {fileID: 0}
+    - target: {fileID: 7082970333932355196, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3397708664
+      objectReference: {fileID: 0}
+    - target: {fileID: 7082970333932355196, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7082970333932355196, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 4073768521
       objectReference: {fileID: 0}
     - target: {fileID: 8528381223106294173, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
       propertyPath: m_Name
@@ -489,7 +513,7 @@ GameObject:
   - component: {fileID: 1536425810}
   - component: {fileID: 1536425809}
   m_Layer: 0
-  m_Name: NetworkUI
+  m_Name: SplitScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -507,6 +531,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6285253d1bda75141b7bff10f5c7edd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkUI
+  playerPrefab: {fileID: 8528381223106294173, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
+  playerCount: 1
+  player1SpawnPosition: {x: -2, y: 1, z: 2}
+  player2SpawnPosition: {x: 5, y: 1, z: 5}
 --- !u!4 &1536425810
 Transform:
   m_ObjectHideFlags: 0

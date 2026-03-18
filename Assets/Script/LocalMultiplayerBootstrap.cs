@@ -1,0 +1,79 @@
+using UnityEngine;
+
+public class LocalMultiplayerBootstrap : MonoBehaviour
+{
+    [Header("Players")]
+    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] [Range(1, 2)] private int playerCount = 2;
+
+    [Header("Spawn Points")]
+    [SerializeField] private Vector3 player1SpawnPosition;
+    [SerializeField] private Vector3 player2SpawnPosition;
+
+    private void Start()
+    {
+        SpawnPlayers();
+    }
+
+    private void SpawnPlayers()
+    {
+        if (playerPrefab == null)
+        {
+            Debug.LogError("Player prefab is missing.");
+            return;
+        }
+        
+        Quaternion rotation = new Quaternion(0, 0, 0, 1);
+
+        if (playerCount >= 1)
+        {
+            GameObject p1 = Instantiate(
+                playerPrefab,
+                player1SpawnPosition,
+                rotation
+            );
+
+            SetupPlayerCamera(p1, 1, playerCount);
+        }
+
+        if (playerCount >= 2)
+        {
+            GameObject p2 = Instantiate(
+                playerPrefab,
+                player2SpawnPosition,
+                rotation
+            );
+
+            SetupPlayerCamera(p2, 2, playerCount);
+        }
+    }
+
+    private void SetupPlayerCamera(GameObject player, int playerIndex, int totalPlayers)
+    {
+        Camera cam = player.GetComponentInChildren<Camera>();
+
+        if (cam == null)
+        {
+            Debug.LogWarning($"No camera found on player {playerIndex}.");
+            return;
+        }
+
+        if (totalPlayers == 1)
+        {
+            cam.rect = new Rect(0f, 0f, 1f, 1f);
+        }
+        else if (totalPlayers == 2)
+        {
+            if (playerIndex == 1)
+            {
+                // Haut
+                cam.rect = new Rect(0f, 0f, 0.5f, 1f);
+            }
+            else
+            {
+                // Bas
+                cam.rect = new Rect(0.5f, 0f, 0.5f, 1f);
+            }
+        }
+    }
+}
