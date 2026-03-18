@@ -7,11 +7,19 @@ public class FireBallProjectile : NetworkBehaviour
 {
     [SerializeField] private float speed = 12f;
     [SerializeField] private float lifetime = 5f;
+    [SerializeField] private LayerMask enemyLayerMask;
+    
 
     private PlayerInfo _ownerPlayerInfo;
     private Transform _target;
+    private SphereCollider _collider;
 
     private readonly HashSet<IDamageable> _alreadyHit = new();
+
+    private void Awake()
+    {
+        _collider = GetComponent<SphereCollider>();
+    }
 
     public void Initialize(Transform target, PlayerInfo ownerPlayerInfo)
     {
@@ -68,6 +76,14 @@ public class FireBallProjectile : NetworkBehaviour
 
         if (_ownerPlayerInfo != null && other.transform.IsChildOf(_ownerPlayerInfo.transform))
             return;
+        
+        bool isEnemy = (enemyLayerMask.value & (1 << other.gameObject.layer)) != 0;
+        
+        if (!isEnemy)
+        {
+            DespawnProjectile();
+            return;
+        }
 
         if (TryDamage(other.transform))
         {
