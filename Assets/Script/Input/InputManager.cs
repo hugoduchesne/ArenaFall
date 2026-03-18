@@ -32,9 +32,49 @@ public class InputManager : MonoBehaviour
         _playerInput = playerInput;
         _activeProfile = _saver.Load(playerId);
 
-        // Réappliquer les binding overrides sauvegardés
+
+        // Vérification défensive : actions doit être assigné
+        if (_playerInput.actions == null)
+        {
+            Debug.LogError("[InputManager] PlayerInput.actions est null. Assurez-vous qu'un InputActionAsset est assigné dans le composant PlayerInput.");
+            return;
+        }
+        // Cloner l'InputActionAsset pour isoler les deux instances
+        var clonedActions = Instantiate(_playerInput.actions);
+        _playerInput.actions = clonedActions;
+
+        // Réappliquer les overrides sauvegardés sur le clone
         if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
             _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
+
+        // Pairing explicite du device
+        if (!string.IsNullOrEmpty(_activeProfile.devicePath))
+        {
+            InputDevice device = null;
+            foreach (var d in InputSystem.devices)
+            {
+                if (d.path == _activeProfile.devicePath)
+                {
+                    device = d;
+                    break;
+                }
+            }
+            if (device != null)
+                _playerInput.SwitchCurrentControlScheme(
+                    device is Gamepad ? "Gamepad" : "Keyboard&Mouse",
+                    device
+                );
+        }
+        else
+        {
+            // Défaut : host = clavier+souris, client = manette 0 si disponible
+            bool isHost = Unity.Netcode.NetworkManager.Singleton != null && Unity.Netcode.NetworkManager.Singleton.IsHost;
+            if (!isHost && Gamepad.all.Count > 0)
+                _playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.all[0]);
+            else
+                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse",
+                    Keyboard.current, Mouse.current);
+        }
 
         _moveAction        = _playerInput.actions["Move"];
         _comboAttackAction = _playerInput.actions["Attack"];
@@ -45,6 +85,12 @@ public class InputManager : MonoBehaviour
         _actions[EAction.ComboAttack] = _comboAttackAction;
         _actions[EAction.FireBall]    = _fireBallAction;
         _actions[EAction.Pause]       = _pauseAction;
+    }
+
+    public bool IsGamepad()
+    {
+        if (_playerInput == null) return false;
+        return _playerInput.currentControlScheme == "Gamepad";
     }
 
     // Applique sensitivity + inversion depuis le profil actif
