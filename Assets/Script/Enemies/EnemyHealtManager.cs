@@ -34,6 +34,11 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
         _enemyInfo.SetIsDead(true);
         gameObject.layer = LayerMask.NameToLayer("DeadEnemy");
         DisableColliders();
+
+        var behaviorAgent = GetComponent<Unity.Behavior.BehaviorGraphAgent>();
+        if (behaviorAgent != null)
+            behaviorAgent.enabled = false;
+
         Debug.Log($"{gameObject.name} died");
     }
     

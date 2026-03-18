@@ -3,4 +3,5 @@
     Move,
     ComboAttack,
     FireBall,
+    Pause,
 }

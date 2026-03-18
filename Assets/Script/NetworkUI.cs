@@ -5,6 +5,8 @@ public class NetworkUI : MonoBehaviour
 {
     void OnGUI()
     {
+        if (NetworkManager.Singleton == null) return;
+
         float w = 200f, h = 40f;
         float x = 10f, y = 10f;
 

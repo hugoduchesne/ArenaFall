@@ -5,6 +5,7 @@ using UnityEngine.Video;
 
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(PlayerInfo))]
+
 public class FireBallShooter : NetworkBehaviour
 {
     private PlayerInputController _input;
@@ -16,7 +17,11 @@ public class FireBallShooter : NetworkBehaviour
     [SerializeField] private LayerMask targetLayerMask;
     [SerializeField] private float fireRange = 10f;
     [SerializeField] private float delayToFire = 0.3f; //per second
-    
+
+    // Ajouts pour le ciblage
+    [SerializeField] private float _targetRange = 15f;
+    [SerializeField] private LayerMask _enemyLayer;
+    [SerializeField] private float _aimWeightMultiplier = 2f;
 
     private Transform _currentTarget;
     private float _nextFireTime;
@@ -30,7 +35,6 @@ public class FireBallShooter : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
-
         HandleTargetSelectionAndShoot();
     }
 
@@ -44,55 +48,79 @@ public class FireBallShooter : NetworkBehaviour
             Debug.LogError("Player camera manquante.");
             return;
         }
-
         if (projectilePrefab == null)
         {
             Debug.LogError("Projectile prefab manquant.");
             return;
         }
-
         if (projectileSpawnPoint == null)
         {
             Debug.LogError("Projectile spawn point manquant.");
             return;
         }
 
-        if (Mouse.current == null)
-        {
-            Debug.LogError("Mouse.current est null.");
-            return;
-        }
+        // Sélectionne la cible selon le device
+        Transform target = SelectTarget();
+        if (target == null) return; // pas de cible valide — ne pas tirer
 
-        Ray ray = playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-        if (!Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask))
+        NetworkObject targetNetworkObject = target.GetComponentInParent<NetworkObject>();
+        if (targetNetworkObject == null || !targetNetworkObject.IsSpawned)
             return;
-        
-
-        NetworkObject targetNetworkObject = FindTargetNetworkObject(hit.collider);
-        if (targetNetworkObject == null)
-        {
-            Debug.LogWarning("La cible cliquée n'a pas de NetworkObject.");
-            return;
-        }
-
-        if (!targetNetworkObject.IsSpawned)
-        {
-            Debug.LogWarning($"La cible réseau {targetNetworkObject.name} n'est pas spawnée.");
-            return;
-        }
-        
-        
 
         _currentTarget = targetNetworkObject.transform;
-
-        if (!isValidDistance(projectileSpawnPoint.position, _currentTarget.position))
-        {
-            Debug.Log("not valid distance");
-            return;
-        }
-
         ShootAtCurrentTargetServerRpc(targetNetworkObject.NetworkObjectId);
+    }
+
+    private Transform SelectTarget()
+    {
+        bool isGamepad = IsUsingGamepad();
+        return isGamepad ? SelectTargetGamepad() : SelectTargetMouse();
+    }
+
+    private bool IsUsingGamepad()
+    {
+        PlayerInputController pic = GetComponent<PlayerInputController>();
+        if (pic == null) return false;
+        return InputManager.Instance.IsGamepad();
+    }
+
+    // Ciblage souris — raycast sur l'ennemi cliqué
+    private Transform SelectTargetMouse()
+    {
+        if (Camera.main == null) return null;
+        if (Mouse.current == null) return null;
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, _enemyLayer))
+            return hit.transform;
+        return null;
+    }
+
+    // Ciblage manette — ennemi le plus proche devant le joueur
+    private Transform SelectTargetGamepad()
+    {
+        Vector3 forward = transform.forward;
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            _targetRange,
+            _enemyLayer
+        );
+        if (hits.Length == 0) return null;
+        Transform best = null;
+        float bestScore = float.MinValue;
+        foreach (Collider col in hits)
+        {
+            Vector3 toEnemy = col.transform.position - transform.position;
+            float dist = toEnemy.magnitude;
+            if (dist < 0.01f) continue;
+            float dot = Vector3.Dot(forward, toEnemy.normalized);
+            float score = dot * _aimWeightMultiplier - (dist / _targetRange);
+            if (score > bestScore)
+            {
+                bestScore = score;
+                best = col.transform;
+            }
+        }
+        return best;
     }
 
     private NetworkObject FindTargetNetworkObject(Collider hitCollider)
