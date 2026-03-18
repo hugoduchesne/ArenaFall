@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 
 public class InputManager : MonoBehaviour
 {
@@ -15,7 +12,6 @@ public class InputManager : MonoBehaviour
     private InputProfileSaver _saver;
 
     private InputAction _moveAction;
-    private InputAction _aimAction;
     private InputAction _comboAttackAction;
     private InputAction _fireBallAction;
     private InputAction _pauseAction;
@@ -36,43 +32,16 @@ public class InputManager : MonoBehaviour
         _playerInput = playerInput;
         _activeProfile = _saver.Load(playerId);
 
-        // Isoler l'InputActionAsset pour éviter les conflits host+client sur le même PC
-        var clonedActions = UnityEngine.Object.Instantiate(_playerInput.actions);
-        _playerInput.actions = clonedActions;
-
         // Réappliquer les binding overrides sauvegardés
         if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
             _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
 
-        // Pairing explicite du device — CRITIQUE pour host+client sur le même PC
-        if (!string.IsNullOrEmpty(_activeProfile.devicePath))
-        {
-            var device = InputSystem.devices
-                .FirstOrDefault(d => d.path == _activeProfile.devicePath);
-            if (device != null)
-                _playerInput.SwitchCurrentControlScheme(
-                    device is Gamepad ? "Gamepad" : "Keyboard&Mouse",
-                    device
-                );
-        }
-        else
-        {
-            bool isHost = NetworkManager.Singleton.IsHost;
-            if (!isHost && Gamepad.all.Count > 0)
-                _playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.all[0]);
-            else
-                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse",
-                    Keyboard.current, Mouse.current);
-        }
-
         _moveAction        = _playerInput.actions["Move"];
-        _aimAction         = _playerInput.actions["Aim"];
         _comboAttackAction = _playerInput.actions["Attack"];
         _fireBallAction    = _playerInput.actions["FireBall"];
         _pauseAction       = _playerInput.actions["Pause"];
 
         _actions[EAction.Move]        = _moveAction;
-        _actions[EAction.Aim]         = _aimAction;
         _actions[EAction.ComboAttack] = _comboAttackAction;
         _actions[EAction.FireBall]    = _fireBallAction;
         _actions[EAction.Pause]       = _pauseAction;
@@ -87,12 +56,6 @@ public class InputManager : MonoBehaviour
         raw.x *= s.invertX ? -s.sensitivity : s.sensitivity;
         raw.y *= s.invertY ? -s.sensitivity : s.sensitivity;
         return raw;
-    }
-
-    public Vector2 GetAim()
-    {
-        if (_aimAction == null) return Vector2.zero;
-        return _aimAction.ReadValue<Vector2>();
     }
 
     public bool IsPressed(EAction action)

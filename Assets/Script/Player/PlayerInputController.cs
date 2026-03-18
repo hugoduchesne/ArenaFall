@@ -57,8 +57,6 @@ public class PlayerInputController : NetworkBehaviour
 
     public Vector2 GetMove() => InputManager.Instance.GetMove();
 
-    public Vector2 GetAim() => InputManager.Instance.GetAim();
-
     public bool IsPressed(EAction action) => InputManager.Instance.IsPressed(action);
 
     public bool IsDown(EAction action) => InputManager.Instance.IsDown(action);

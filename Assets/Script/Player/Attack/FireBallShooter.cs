@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInputController))]
 [RequireComponent(typeof(PlayerInfo))]
@@ -8,11 +9,12 @@ public class FireBallShooter : NetworkBehaviour
     private PlayerInputController _input;
     private PlayerInfo _playerInfo;
 
+    [SerializeField] private Camera playerCamera;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform projectileSpawnPoint;
-    [SerializeField] private float _targetRange = 15f;
-    [SerializeField] private LayerMask _enemyLayer;
-    [SerializeField] private float _aimWeightMultiplier = 2f;
+    [SerializeField] private LayerMask targetLayerMask;
+
+    private Transform _currentTarget;
 
     private void Awake()
     {
@@ -32,6 +34,12 @@ public class FireBallShooter : NetworkBehaviour
         if (!_input.IsDown(EAction.FireBall))
             return;
 
+        if (playerCamera == null)
+        {
+            Debug.LogError("Player camera manquante.");
+            return;
+        }
+
         if (projectilePrefab == null)
         {
             Debug.LogError("Projectile prefab manquant.");
@@ -44,53 +52,42 @@ public class FireBallShooter : NetworkBehaviour
             return;
         }
 
-        Transform target = SelectTarget();
-        if (target == null)
-            return;
-
-        NetworkObject targetNetworkObject = target.GetComponentInParent<NetworkObject>();
-        if (targetNetworkObject == null || !targetNetworkObject.IsSpawned)
+        if (Mouse.current == null)
         {
-            Debug.LogWarning("La cible n'a pas de NetworkObject spawné.");
+            Debug.LogError("Mouse.current est null.");
             return;
         }
+
+        Ray ray = playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        if (!Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask))
+            return;
+
+        NetworkObject targetNetworkObject = FindTargetNetworkObject(hit.collider);
+        if (targetNetworkObject == null)
+        {
+            Debug.LogWarning("La cible cliquée n'a pas de NetworkObject.");
+            return;
+        }
+
+        if (!targetNetworkObject.IsSpawned)
+        {
+            Debug.LogWarning($"La cible réseau {targetNetworkObject.name} n'est pas spawnée.");
+            return;
+        }
+
+        _currentTarget = targetNetworkObject.transform;
 
         ShootAtCurrentTargetServerRpc(targetNetworkObject.NetworkObjectId);
     }
 
-    private Transform SelectTarget()
+    private NetworkObject FindTargetNetworkObject(Collider hitCollider)
     {
-        PlayerAiming aiming = GetComponent<PlayerAiming>();
-        Vector3 aimDir = aiming != null ? aiming.AimDirection : transform.forward;
+        EnemyInfo enemyInfo = hitCollider.GetComponentInParent<EnemyInfo>();
+        if (enemyInfo == null)
+            return null;
 
-        Collider[] hits = Physics.OverlapSphere(
-            transform.position,
-            _targetRange,
-            _enemyLayer
-        );
-
-        if (hits.Length == 0) return null;
-
-        Transform best = null;
-        float bestScore = float.MinValue;
-
-        foreach (Collider col in hits)
-        {
-            Vector3 toEnemy = col.transform.position - transform.position;
-            float dist = toEnemy.magnitude;
-            if (dist < 0.01f) continue;
-
-            float dot = Vector3.Dot(aimDir, toEnemy.normalized);
-            float score = dot * _aimWeightMultiplier - (dist / _targetRange);
-
-            if (score > bestScore)
-            {
-                bestScore = score;
-                best = col.transform;
-            }
-        }
-
-        return best;
+        return enemyInfo.GetComponentInParent<NetworkObject>();
     }
 
     [ServerRpc]

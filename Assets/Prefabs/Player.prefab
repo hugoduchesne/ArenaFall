@@ -295,7 +295,6 @@ GameObject:
   - component: {fileID: 5955874572931088088}
   - component: {fileID: 8274066426944374727}
   - component: {fileID: 378761531610929575}
-  - component: {fileID: 3947020930615928179}
   - component: {fileID: 7160480281461452030}
   - component: {fileID: 6940527441701923688}
   - component: {fileID: 2730339756735336228}
@@ -339,7 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2457277277
+  GlobalObjectIdHash: 2952321907
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -428,6 +427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   ShowTopMostFoldoutHeaderGroup: 1
+  visual: {fileID: 2659216813756664191}
 --- !u!114 &5955874572931088088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,23 +485,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraController
   ShowTopMostFoldoutHeaderGroup: 1
   playerCamera: {fileID: 2271572928796922310}
---- !u!114 &3947020930615928179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ecc729d8da85ca4a8167029d54a0d56, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAiming
-  ShowTopMostFoldoutHeaderGroup: 1
-  visual: {fileID: 7062584038922811003}
-  _camera: {fileID: 2271572928796922310}
-  rotationSpeed: 20
-  gamepadDeadzone: 0.1
 --- !u!114 &7160480281461452030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -595,13 +578,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooter
   ShowTopMostFoldoutHeaderGroup: 1
+  playerCamera: {fileID: 2271572928796922310}
   projectilePrefab: {fileID: 3226506910322988314, guid: eccbc655050af0b4f81d8db39f84a58e, type: 3}
   projectileSpawnPoint: {fileID: 8665568184035431113}
-  _targetRange: 15
-  _enemyLayer:
+  targetLayerMask:
     serializedVersion: 2
     m_Bits: 64
-  _aimWeightMultiplier: 2
 --- !u!114 &767411795462939624
 MonoBehaviour:
   m_ObjectHideFlags: 0

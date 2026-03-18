@@ -9,6 +9,8 @@ public class PlayerMovement : NetworkBehaviour
     private Animator _animator;
     private PlayerInfo _playerInfo;
     private Rigidbody _rb;
+    
+    [SerializeField] private Transform visual;
 
     private Vector2 _lastMoveDirection = Vector2.down;
 
@@ -34,7 +36,7 @@ public class PlayerMovement : NetworkBehaviour
             UpdateAnimator(false, _lastMoveDirection);
             return;
         }
-
+        
         Vector2 input = _input.GetMove();
         bool isMoving = input.sqrMagnitude > 0.0001f;
 
@@ -46,9 +48,23 @@ public class PlayerMovement : NetworkBehaviour
             Vector3 worldDirection = new Vector3(moveDirection.x, 0f, moveDirection.y);
 
             _rb.MovePosition(_rb.position + _playerInfo.GetSpeed() * Time.deltaTime * worldDirection);
+
+            RotateVisual(worldDirection);
         }
 
         UpdateAnimator(isMoving, input);
+    }
+
+    private void RotateVisual(Vector3 worldDirection)
+    {
+        if (visual == null) return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(worldDirection);
+        visual.rotation = Quaternion.Slerp(
+            visual.rotation,
+            targetRotation,
+            _playerInfo.GetRotationSpeed() * Time.deltaTime
+        );
     }
 
     private void UpdateAnimator(bool isMoving, Vector2 input)
