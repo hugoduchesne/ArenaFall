@@ -288,9 +288,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 268181432486746831}
-  - component: {fileID: 3543752325906136203}
-  - component: {fileID: 7044060753691548949}
-  - component: {fileID: 8039378313878841934}
   - component: {fileID: 2094971008842467673}
   - component: {fileID: 5955874572931088088}
   - component: {fileID: 8274066426944374727}
@@ -300,7 +297,6 @@ GameObject:
   - component: {fileID: 2730339756735336228}
   - component: {fileID: 6456693303030632273}
   - component: {fileID: 983107092293660795}
-  - component: {fileID: 767411795462939624}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -326,94 +322,6 @@ Transform:
   - {fileID: 8665568184035431113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3543752325906136203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2457277277
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
---- !u!114 &7044060753691548949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkTransformExpanded: 0
-  AutoOwnerAuthorityTickOffset: 1
-  PositionInterpolationType: 0
-  RotationInterpolationType: 0
-  ScaleInterpolationType: 0
-  PositionLerpSmoothing: 1
-  PositionMaxInterpolationTime: 0.1
-  RotationLerpSmoothing: 1
-  RotationMaxInterpolationTime: 0.1
-  ScaleLerpSmoothing: 1
-  ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 1
-  TickSyncChildren: 0
-  UseUnreliableDeltas: 0
-  SyncPositionX: 1
-  SyncPositionY: 1
-  SyncPositionZ: 1
-  SyncRotAngleX: 1
-  SyncRotAngleY: 1
-  SyncRotAngleZ: 1
-  SyncScaleX: 1
-  SyncScaleY: 1
-  SyncScaleZ: 1
-  PositionThreshold: 0.001
-  RotAngleThreshold: 0.01
-  ScaleThreshold: 0.01
-  UseQuaternionSynchronization: 0
-  UseQuaternionCompression: 0
-  UseHalfFloatPrecision: 0
-  InLocalSpace: 0
-  SwitchTransformSpaceWhenParented: 0
-  Interpolate: 1
-  SlerpPosition: 0
---- !u!114 &8039378313878841934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6c0be61502bb534f922ebb746851216, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkRigidbody
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkRigidbodyBaseExpanded: 0
-  UseRigidBodyForMotion: 0
-  AutoUpdateKinematicState: 1
-  AutoSetKinematicOnDespawn: 1
 --- !u!114 &2094971008842467673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,7 +334,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f481bdb388bcf0b4187626d2f9d63dc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  ShowTopMostFoldoutHeaderGroup: 1
   visual: {fileID: 2659216813756664191}
 --- !u!114 &5955874572931088088
 MonoBehaviour:
@@ -440,7 +347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6486021da51a7f44083ed9132f8ddbc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
-  ShowTopMostFoldoutHeaderGroup: 1
+  playerId: player1
 --- !u!114 &8274066426944374727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -448,7 +355,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -483,7 +390,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ee3170164d84c8886d395c935e60a44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraController
-  ShowTopMostFoldoutHeaderGroup: 1
   playerCamera: {fileID: 2271572928796922310}
 --- !u!114 &7160480281461452030
 MonoBehaviour:
@@ -497,7 +403,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38873d8a7b9725d4caad0d8af7a39e6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttacks
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &6940527441701923688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,7 +415,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132ddb70b3b984849a69413a8d17e573, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInfo
-  ShowTopMostFoldoutHeaderGroup: 1
   IsAttacking: 0
   Health: 100
   speed: 5
@@ -577,74 +481,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e26874a551e3264d82fb6eae8a43174, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooter
-  ShowTopMostFoldoutHeaderGroup: 1
   playerCamera: {fileID: 2271572928796922310}
   projectilePrefab: {fileID: 3226506910322988314, guid: eccbc655050af0b4f81d8db39f84a58e, type: 3}
   projectileSpawnPoint: {fileID: 8665568184035431113}
-  targetLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
-  _targetRange: 15
-  _enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  _aimWeightMultiplier: 2
   fireRange: 10
   delayToFire: 0.3
---- !u!114 &767411795462939624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8528381223106294173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 706b4b0018494de89666d3798e53472d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OwnerNetworkAnimator
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkAnimatorExpanded: 0
-  AuthorityMode: 1
-  m_Animator: {fileID: 3811023949444918273}
-  TransitionStateInfoList:
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: 1748754976
-    DestinationState: 837774015
-    TransitionDuration: 0.17607993
-    TriggerNameHash: 1080829965
-    TransitionIndex: 1
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: 2081823275
-    DestinationState: 837774015
-    TransitionDuration: 0.90211684
-    TriggerNameHash: 1080829965
-    TransitionIndex: 1
-  AnimatorParameterEntries:
-    ParameterEntries:
-    - name: IsMoving
-      NameHash: 120489994
-      Synchronize: 1
-      ParameterType: 4
-    - name: x
-      NameHash: -1931733373
-      Synchronize: 1
-      ParameterType: 1
-    - name: y
-      NameHash: -69523947
-      Synchronize: 1
-      ParameterType: 1
-    - name: Speed
-      NameHash: -823668238
-      Synchronize: 1
-      ParameterType: 1
-    - name: Attack
-      NameHash: 1080829965
-      Synchronize: 1
-      ParameterType: 9
-  AnimatorParametersExpanded: 0
+  targetRange: 15
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  aimWeightMultiplier: 2
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0

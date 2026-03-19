@@ -1,17 +1,12 @@
-﻿using Unity.Netcode;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class PlayerCameraController : NetworkBehaviour
+public class PlayerCameraController : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
-    
-    public override void OnNetworkSpawn()
+
+    private void Awake()
     {
-        base.OnNetworkSpawn();
-
-        bool isLocalOwner = IsOwner;
-
         if (playerCamera != null)
-            playerCamera.gameObject.SetActive(isLocalOwner);
+            playerCamera.gameObject.SetActive(true);
     }
 }
