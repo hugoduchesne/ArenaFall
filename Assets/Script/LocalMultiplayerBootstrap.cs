@@ -15,6 +15,11 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
         SpawnPlayers();
     }
 
+    public int getPlayerCount()
+    {
+        return playerCount;
+    }
+
     private void SpawnPlayers()
     {
         if (playerPrefab == null)
