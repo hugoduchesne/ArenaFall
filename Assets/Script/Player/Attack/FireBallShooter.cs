@@ -173,7 +173,6 @@ public class FireBallShooter : MonoBehaviour
     private bool IsValidDistance(Vector3 position, Vector3 targetPosition)
     {
         float distance = Vector3.Distance(position, targetPosition);
-        Debug.Log(distance);
         return distance <= fireRange;
     }
 }

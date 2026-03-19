@@ -35,9 +35,21 @@ public partial class NavigationAction : Action
 
     protected override Status OnStart()
     {
-        if (Self?.Value == null || Target?.Value == null || Surface?.Value == null)
+        if (Self?.Value == null)
         {
-            Debug.LogWarning("NavigationAction: Self, Target ou Surface est null.");
+            Debug.LogWarning("NavigationAction: Self est null.");
+            return Status.Failure;
+        }
+
+        if (Target?.Value == null)
+        {
+            Debug.LogWarning("NavigationAction: Target est null.");
+            return Status.Failure;
+        }
+
+        if (Surface?.Value == null)
+        {
+            Debug.LogWarning("NavigationAction: Surface est null.");
             return Status.Failure;
         }
 

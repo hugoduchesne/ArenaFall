@@ -36,7 +36,6 @@ public class FireBallHit : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log(_alreadyHit);
         if (_playerInfo == null)
         {
             Debug.LogError("Erreur: PlayerInfo est null.");

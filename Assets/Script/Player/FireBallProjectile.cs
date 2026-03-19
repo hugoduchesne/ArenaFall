@@ -99,8 +99,7 @@ public class FireBallProjectile : MonoBehaviour
         );
 
         damageable.TakeDamage(damageInfo);
-
-        Debug.Log("FireBall hit target");
+        
         return true;
     }
 

@@ -5,7 +5,10 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyInfo))]
 public class EnemyHealtManager : MonoBehaviour, IDamageable
 {
+    [SerializeField] private GameObject _lastThreat;
+    [SerializeField] private float timeBetweenThreats = 10f;
     private EnemyInfo _enemyInfo;
+    private float _timeSinceLastThreat;
     
     void Awake()
     {
@@ -23,8 +26,16 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
         }
         
         _enemyInfo.SetHealth(healt);
+        HandleThreat(damageInfo);
+    }
 
-        Debug.Log($"Enemy took {damageInfo.damage} damage from {damageInfo.attacker.name}");
+    private void HandleThreat(DamageInfo damageInfo)
+    {
+        if (_lastThreat == null || Time.time - _timeSinceLastThreat >= timeBetweenThreats)
+        {
+            _lastThreat = damageInfo.attacker;
+            _timeSinceLastThreat = Time.time;
+        }
     }
     
     

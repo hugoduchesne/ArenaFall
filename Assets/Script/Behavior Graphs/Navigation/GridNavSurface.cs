@@ -94,9 +94,6 @@ public class GridNavSurface : MonoBehaviour
         int totalLinks = 0;
         foreach (var kvp in _adjacency)
             totalLinks += kvp.Value.Count;
-
-        Debug.Log($"GridNavSurface: nodes built = {_nodes.Count}");
-        Debug.Log($"GridNavSurface: adjacency links total = {totalLinks}");
     }
 
     private void TryConnectNeighbors(Vector2Int coord, int nodeId, Vector2Int[] dirs)
