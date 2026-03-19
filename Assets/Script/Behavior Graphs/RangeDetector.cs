@@ -8,11 +8,17 @@ public class RangeDetector : MonoBehaviour
     
     [SerializeField] private bool showDebugVisuals = true;
 
-
+    private EnemyHealtManager _enemyHealthManager;
+    
     public GameObject target
     {
         get;
         set;
+    }
+
+    private void Awake()
+    {
+        _enemyHealthManager = GetComponent<EnemyHealtManager>();
     }
 
 
@@ -32,10 +38,32 @@ public class RangeDetector : MonoBehaviour
 
     private GameObject HandleSelection(Collider[] colliders, GameObject activeTarget)
     {
-        //ici on cheque en premier que si le collider est celui du joueur initial (pour pas changer a chaque frame de cible)
-        for (int i = 0; i < colliders.Length; i++)
+        GameObject currentThreat = _enemyHealthManager != null ? _enemyHealthManager.GetCurrentThreat() : null;
+
+        if (currentThreat != null)
         {
-            if (colliders[i].transform.root.gameObject == activeTarget) return activeTarget;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                GameObject detectedObject = colliders[i].transform.root.gameObject;
+                if (detectedObject == currentThreat)
+                {
+                    target = currentThreat;
+                    return target;
+                }
+            }
+        }
+        
+        if (activeTarget != null)
+        {
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                GameObject detectedObject = colliders[i].transform.root.gameObject;
+                if (detectedObject == activeTarget)
+                {
+                    target = activeTarget;
+                    return target;
+                }
+            }
         }
 
         if (colliders.Length > 0)

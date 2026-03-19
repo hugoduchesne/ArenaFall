@@ -63,4 +63,9 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
         }
     }
     
+    public GameObject GetCurrentThreat()
+    {
+        return _lastThreat;
+    }
+    
 }
