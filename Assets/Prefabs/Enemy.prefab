@@ -535,6 +535,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 618bb4d17fc037847b800b796a401141, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealtManager
+  _lastThreat: {fileID: 0}
+  timeBetweenThreats: 10
 --- !u!114 &6623450963865845291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,7 +580,7 @@ MonoBehaviour:
           m_Value0: 7210276947149466017
           m_Value1: 18439258197224512104
         Name: Target
-        m_Value: {fileID: 0}
+        m_Value: {fileID: 8528381223106294173, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
     - rid: 6053054859033706994
       type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -745,6 +747,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: -9063589543538667217, guid: b00543a6b9c9b67469aaae9c91ecd8af, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9692223bef63bb14ba3ccd9f4a96b2c9, type: 2}
     - target: {fileID: -8679921383154817045, guid: b00543a6b9c9b67469aaae9c91ecd8af, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
