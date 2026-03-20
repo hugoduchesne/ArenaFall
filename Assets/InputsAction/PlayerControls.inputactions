@@ -124,7 +124,7 @@
                 {
                     "name": "pause",
                     "id": "c1c01d6f-ecf2-4700-a88b-4a6d95c25003",
-                    "path": "<Keyboard>/escape",
+                    "path": "<Keyboard>/p",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -134,7 +134,7 @@
                 },
                 {
                     "name": "stick",
-                    "id": "gamepad-move-stick",
+                    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567801",
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
@@ -145,7 +145,7 @@
                 },
                 {
                     "name": "attack",
-                    "id": "gamepad-attack-x",
+                    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567802",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
@@ -156,7 +156,7 @@
                 },
                 {
                     "name": "fireball",
-                    "id": "gamepad-fireball-rt",
+                    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567803",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
@@ -167,7 +167,7 @@
                 },
                 {
                     "name": "pause",
-                    "id": "gamepad-pause-start",
+                    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567804",
                     "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
