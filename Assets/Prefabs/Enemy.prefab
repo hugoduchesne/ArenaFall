@@ -684,7 +684,7 @@ MonoBehaviour:
           m_Value0: 16427512317169470128
           m_Value1: 7008133801751806618
         Name: Surface
-        m_Value: {fileID: 0}
+        m_Value: {fileID: 6015664311817034689, guid: 5b87d0c6c845dc546836c9bf18dd5344, type: 3}
 --- !u!114 &586359466004345711
 MonoBehaviour:
   m_ObjectHideFlags: 0
