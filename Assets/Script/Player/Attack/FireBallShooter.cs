@@ -166,7 +166,8 @@ public class FireBallShooter : MonoBehaviour
             Destroy(projectileObject);
             return;
         }
-
+        
+        Debug.Log("lance projectile");
         projectile.Initialize(_currentTarget, _playerInfo);
     }
 
