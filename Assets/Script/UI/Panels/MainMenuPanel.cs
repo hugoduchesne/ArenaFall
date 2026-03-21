@@ -10,7 +10,11 @@ public class MainMenuPanel : BasePanel
         var root = GetComponent<UIDocument>().rootVisualElement;
 
         root.Q<Button>("btn-play").clicked += () =>
-            UIManager.Instance.ShowPanel("game-config");
+        {
+            // TODO: Implémenter la configuration de partie (game config)
+            // TODO: Écran de chargement
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Game");
+        };
 
         root.Q<Button>("btn-settings").clicked += () =>
             UIManager.Instance.ShowPanel("settings");

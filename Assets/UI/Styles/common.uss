@@ -87,6 +87,7 @@
     flex-grow: 1;
     border-right-width: var(--border-size);
     border-color: var(--color-border);
+    overflow: hidden;
 }
 
 .settings-column-info {
@@ -103,6 +104,16 @@
 
 .btn:hover,
 .btn--active {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn:focus {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn-settings-category:focus {
     background-color: var(--color-primary);
     color: var(--color-text-on-primary);
 }
@@ -205,6 +216,11 @@
     color: var(--color-text-on-primary);
 }
 
+.keybind-row:focus {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
 .keybind-label {
     font-size: var(--font-size-md);
     flex-grow: 1;
@@ -233,6 +249,11 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.axis-row:focus {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
 }
 
 .axis-label {

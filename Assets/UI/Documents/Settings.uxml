@@ -22,7 +22,7 @@
                 <ui:Button text="Keybinds" name="btn-cat-keybinds" class="btn btn-settings-category"/>
                 <ui:Button text="Axis Settings" name="btn-cat-axis" class="btn btn-settings-category"/>
             </ui:VisualElement>
-            <ui:ScrollView name="column-content" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" mode="Vertical" language-direction="Inherit" enabled="true" class="settings-column-content"/>
+            <ui:ScrollView name="column-content" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" nested-interaction-kind="ForwardScrolling" class="settings-column-content"/>
             <ui:VisualElement name="column-info" class="settings-column-info">
                 <ui:VisualElement name="column-info-container" class="column-info-container">
                     <ui:Label text="TITLE" name="info-title" class="info-title"/>
