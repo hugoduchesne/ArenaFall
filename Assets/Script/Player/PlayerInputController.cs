@@ -20,6 +20,8 @@ public class PlayerInputController : MonoBehaviour
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
 
+    public string PlayerId => playerId;
+
     private void Awake()
     {
         _playerInput = GetComponent<PlayerInput>();
@@ -45,7 +47,9 @@ public class PlayerInputController : MonoBehaviour
 
     private void InitializeLocal()
     {
-        _activeProfile = _saver.Load(playerId);
+        // Détermine le device pour charger le bon profil
+        string deviceId = IsGamepad() ? "gamepad" : "keyboard_mouse";
+        _activeProfile = _saver.Load(deviceId);
 
         if (_playerInput.actions == null)
         {
@@ -124,8 +128,8 @@ public class PlayerInputController : MonoBehaviour
 
         Vector2 raw = _moveAction.ReadValue<Vector2>();
         AxisSettings s = _activeProfile.moveAxisSettings;
-        raw.x *= s.invertX ? -s.sensitivity : s.sensitivity;
-        raw.y *= s.invertY ? -s.sensitivity : s.sensitivity;
+        raw.x *= s.invertX ? -1f : 1f;
+        raw.y *= s.invertY ? -1f : 1f;
         return raw;
     }
 
@@ -213,9 +217,14 @@ public class PlayerInputController : MonoBehaviour
 
     private void SaveProfile()
     {
-        if (_playerInput != null)
-            _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
+         if (_playerInput != null)
+        _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
 
+        string deviceId = IsGamepad() ? "gamepad" : "keyboard_mouse";
+        _activeProfile.deviceId = deviceId;
         _saver.Save(_activeProfile);
+
+        // Sync avec InputManager
+        InputManager.Instance.SaveProfile(_activeProfile);
     }
 }

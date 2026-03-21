@@ -2,7 +2,7 @@
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
     <ui:VisualElement name="root" class="root">
         <ui:VisualElement name="container" class="menu-container">
-            <ui:Button text="START" name="btn-start" class="menu-button"/>
+            <ui:Button text="START" name="btn-start" class="btn btn-menu"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

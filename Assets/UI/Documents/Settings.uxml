@@ -1,0 +1,40 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="header" class="settings-header">
+            <ui:VisualElement name="title" class="settings-title">
+                <ui:Label text="Game Settings" name="title-label" class="label-game-settings"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="tabs" class="settings-header-tabs">
+                <ui:Label text="E" name="label-prev-tab" class="label-prev label-prev--keyboard"/>
+                <ui:ScrollView name="tabs-list" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" mode="Horizontal" style="flex-direction: row; flex-grow: 0; justify-content: center; align-items: center; align-self: center; height: 100%;">
+                    <ui:Button text="GAMEPLAY" name="btn-tab-controls" class="btn btn-tabs"/>
+                    <ui:Button text="VIDEO" name="btn-tab-controls" class="btn btn-tabs"/>
+                    <ui:Button text="SOUND" name="btn-tab-controls" class="btn-tab-controls btn btn-tabs"/>
+                    <ui:Button text="CONTROLS" name="btn-tab-controls" class="btn--active btn-tab-controls btn-tabs" style="border-left-width: 0; border-right-width: 0; border-bottom-width: 0;"/>
+                    <ui:Button text="ACCESSIBILITY" name="btn-tab-controls" class="btn-tab-controls btn btn-tabs"/>
+                </ui:ScrollView>
+                <ui:Label text="R" name="label-next-tab" class="label-next label-next--keyboard"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="main" class="settings-main">
+            <ui:VisualElement name="column-categories" class="settings-column-categories">
+                <ui:Button text="Keybinds" name="btn-cat-keybinds" class="btn btn-settings-category"/>
+                <ui:Button text="Axis Settings" name="btn-cat-axis" class="btn btn-settings-category"/>
+            </ui:VisualElement>
+            <ui:ScrollView name="column-content" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" mode="Vertical" language-direction="Inherit" enabled="true" class="settings-column-content"/>
+            <ui:VisualElement name="column-info" class="settings-column-info">
+                <ui:VisualElement name="column-info-container" class="column-info-container">
+                    <ui:Label text="TITLE" name="info-title" class="info-title"/>
+                    <ui:Label text="Description" name="info-description" class="info-description"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="footer" class="settings-footer">
+            <ui:Button text="Back" name="btn-back" class="btn"/>
+            <ui:VisualElement name="emtpy" style="flex-grow: 1;"/>
+            <ui:Button text="Select" name="btn-select" class="btn"/>
+            <ui:Button text="Reset" name="btn-reset" class="btn"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -13,46 +13,46 @@ public class InputManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        _profiles["player1"] = Load("player1");
-        _profiles["player2"] = Load("player2");
+        _profiles["keyboard_mouse"] = Load("keyboard_mouse");
+        _profiles["gamepad"]        = Load("gamepad");
 
         Debug.Log("InputManager chargé ✓");
     }
 
-    public ControlProfile GetProfile(string playerId)
+    public ControlProfile GetProfile(string deviceId)
     {
-        return _profiles.TryGetValue(playerId, out var p) ? p : null;
+        return _profiles.TryGetValue(deviceId, out var p) ? p : null;
     }
 
     public void SaveProfile(ControlProfile profile)
     {
-        _profiles[profile.playerId] = profile;
-        string key = "input_profile_" + profile.playerId;
+        _profiles[profile.deviceId] = profile;
+        string key = "input_profile_" + profile.deviceId;
         PlayerPrefs.SetString(key, JsonUtility.ToJson(profile));
         PlayerPrefs.Save();
-        Debug.Log($"Profil sauvegardé : {profile.playerId}");
+        Debug.Log($"Profil sauvegardé : {profile.deviceId}");
     }
 
-    public void ResetProfile(string playerId)
+    public void ResetProfile(string deviceId)
     {
-        string key = "input_profile_" + playerId;
+        string key = "input_profile_" + deviceId;
         PlayerPrefs.DeleteKey(key);
-        _profiles[playerId] = new ControlProfile
+        _profiles[deviceId] = new ControlProfile
         {
-            playerId = playerId,
-            moveAxisSettings = new AxisSettings { sensitivity = 1f, deadZone = 0.1f }
+            deviceId = deviceId,
+            moveAxisSettings = new AxisSettings { deadZone = 0.1f }
         };
-        Debug.Log($"Profil réinitialisé : {playerId}");
+        Debug.Log($"Profil réinitialisé : {deviceId}");
     }
 
-    private ControlProfile Load(string playerId)
+    private ControlProfile Load(string deviceId)
     {
-        string key = "input_profile_" + playerId;
+        string key = "input_profile_" + deviceId;
         if (!PlayerPrefs.HasKey(key))
             return new ControlProfile
             {
-                playerId = playerId,
-                moveAxisSettings = new AxisSettings { sensitivity = 1f, deadZone = 0.1f }
+                deviceId = deviceId,
+                moveAxisSettings = new AxisSettings { deadZone = 0.1f }
             };
 
         return JsonUtility.FromJson<ControlProfile>(PlayerPrefs.GetString(key));
