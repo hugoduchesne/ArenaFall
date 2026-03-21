@@ -5,6 +5,7 @@ public class LineOfSightDetector : MonoBehaviour
     [SerializeField] private float detectionRange = 10f;
     [SerializeField] private float detectionHeight = 0.3f;
     [SerializeField] private bool showDebugInfo = true;
+    [SerializeField] private LayerMask lineOfSightMask;
 
     public GameObject PerformDetection(GameObject target)
     {
@@ -21,7 +22,7 @@ public class LineOfSightDetector : MonoBehaviour
         Vector3 direction = target.transform.position - transform.position;
         
         //Debug.Log("LOS Condition: Checking target " + target.name);
-        if (Physics.Raycast(origin, direction, out hit, Mathf.Min(distance, detectionRange)))
+        if (Physics.Raycast(origin, direction, out hit, Mathf.Min(distance, detectionRange), lineOfSightMask))
         {
             //Debug.Log("isRacatcast");
             //Debug.Log("First hit: " + hit.collider.gameObject.name);

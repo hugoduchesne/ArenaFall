@@ -8,6 +8,7 @@ public class PlayerInfo : MonoBehaviour
     [SerializeField] private float rotationSpeed = 12f;
     [SerializeField] private static int comboDamage = 50;
     [SerializeField] private static int fireBallDamage = 5;
+    [SerializeField] private bool isDead = false;
     
 
     public bool GetIsAttacking()
@@ -44,6 +45,22 @@ public class PlayerInfo : MonoBehaviour
     {
         return Health;
     }
+
+    public void SetHealth(int value)
+    {
+        Health = value;
+    }
+    
+    public bool IsDead()
+    {
+        return isDead;
+    }
+    
+    public void SetIsDead(bool value)
+    {
+        isDead = value;
+    }
+    
     
     
 }

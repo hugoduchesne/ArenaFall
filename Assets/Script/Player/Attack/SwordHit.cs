@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FireBallHit : MonoBehaviour
+public class SwordHit : MonoBehaviour
 {
     private PlayerInfo _playerInfo;
 

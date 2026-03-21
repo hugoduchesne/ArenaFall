@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 2730339756735336228}
   - component: {fileID: 6456693303030632273}
   - component: {fileID: 983107092293660795}
+  - component: {fileID: 4271676254116756725}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -372,6 +373,7 @@ MonoBehaviour:
   Health: 100
   speed: 5
   rotationSpeed: 12
+  isDead: 0
 --- !u!136 &2730339756735336228
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -444,6 +446,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   aimWeightMultiplier: 2
+--- !u!114 &4271676254116756725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71ad0d77b2585914db06965f896e2706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealtManager
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0
