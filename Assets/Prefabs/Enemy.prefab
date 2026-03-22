@@ -127,6 +127,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2763426732399567757, guid: 62a2583e2f8bcbd4997baed5dc1c4e3d, type: 3}
   m_PrefabInstance: {fileID: 739133503269287816}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &4346935872681537386 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3896323019028650210, guid: 62a2583e2f8bcbd4997baed5dc1c4e3d, type: 3}
+  m_PrefabInstance: {fileID: 739133503269287816}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1267336560195211662
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -569,6 +574,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2382829769840913768}
+    - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7556436969546343906}
   m_SourcePrefab: {fileID: 100100000, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
 --- !u!4 &4349196085271882506 stripped
 Transform:
@@ -720,6 +728,28 @@ MonoBehaviour:
   lineOfSightMask:
     serializedVersion: 2
     m_Bits: 2816
+--- !u!114 &7556436969546343906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6045811006912326097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 028d7a63c8009f248a1becfbbdc7533c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  renderers:
+  - {fileID: 5301284224282555199}
+  - {fileID: 4346935872681537386}
+  - {fileID: 6339380988631163046}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.12
+  colorProperty: _BaseColor
+  emissionProperty: _EmissionColor
+  useEmission: 1
+  emissionIntensity: 1.5
 --- !u!1001 &5451141975850918416
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1070,6 +1100,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e065d2c0e70fe1f4aa21e1a16af1e36f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationEvents
+--- !u!137 &5301284224282555199 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -9063589543538667217, guid: b00543a6b9c9b67469aaae9c91ecd8af, type: 3}
+  m_PrefabInstance: {fileID: 5451141975850918416}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5489010276117104123 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b00543a6b9c9b67469aaae9c91ecd8af, type: 3}
@@ -1135,5 +1170,10 @@ PrefabInstance:
 --- !u!4 &5165960513169284041 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2763426732399567757, guid: 62a2583e2f8bcbd4997baed5dc1c4e3d, type: 3}
+  m_PrefabInstance: {fileID: 7055034293602023492}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6339380988631163046 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3896323019028650210, guid: 62a2583e2f8bcbd4997baed5dc1c4e3d, type: 3}
   m_PrefabInstance: {fileID: 7055034293602023492}
   m_PrefabAsset: {fileID: 0}

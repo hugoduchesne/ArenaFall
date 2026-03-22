@@ -2,7 +2,7 @@
 using UnityEngine;
 
 
-[RequireComponent(typeof(EnemyInfo))]
+[RequireComponent(typeof(EnemyInfo),typeof(DamageFlash))]
 public class EnemyHealtManager : MonoBehaviour, IDamageable
 {
     [SerializeField] private GameObject _lastThreat;
@@ -19,6 +19,8 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
     {
         if (_enemyInfo.IsDead()) return;
         int healt = _enemyInfo.GetHealth() - damageInfo.damage;
+        
+        GetComponent<DamageFlash>()?.Flash();
         if (healt <= 0)
         {
             Die();

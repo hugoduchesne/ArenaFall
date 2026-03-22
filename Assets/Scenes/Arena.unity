@@ -999,6 +999,14 @@ PrefabInstance:
       propertyPath: managedReferences[6053054905620627656].m_Value
       value: 
       objectReference: {fileID: 1523789110}
+    - target: {fileID: 7556436969546343906, guid: f24292356d3c0db42959d880ed402af4, type: 3}
+      propertyPath: hitBlendProperty
+      value: _EmissionColor
+      objectReference: {fileID: 0}
+    - target: {fileID: 7556436969546343906, guid: f24292356d3c0db42959d880ed402af4, type: 3}
+      propertyPath: hitColorProperty
+      value: _BaseColor
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

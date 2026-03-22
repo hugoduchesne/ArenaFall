@@ -1,13 +1,16 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerInfo))]
+[RequireComponent(typeof(PlayerInfo),  typeof(DamageFlash))]
 public class PlayerHealtManager : MonoBehaviour, IDamageable
 {
     private PlayerInfo _playerInfo;
+    private DamageFlash _damageFlash;
 
     private void Awake()
     {
         _playerInfo = GetComponent<PlayerInfo>();
+        _damageFlash = GetComponent<DamageFlash>();
+        Debug.Log(_damageFlash != null ? "DamageFlash trouvé" : "DamageFlash NULL");
     }
     
     public void TakeDamage(DamageInfo damageInfo)
@@ -15,6 +18,7 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
         if (_playerInfo.IsDead()) return;
         int healt = _playerInfo.GetHealth() - damageInfo.damage;
         Debug.Log($"{gameObject.name} healt {healt}");
+        _damageFlash?.Flash();
         if (healt <= 0)
         {
             Die();

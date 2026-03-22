@@ -251,6 +251,7 @@ GameObject:
   - component: {fileID: 6456693303030632273}
   - component: {fileID: 983107092293660795}
   - component: {fileID: 4271676254116756725}
+  - component: {fileID: 3719721370115341743}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -458,6 +459,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71ad0d77b2585914db06965f896e2706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealtManager
+--- !u!114 &3719721370115341743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 028d7a63c8009f248a1becfbbdc7533c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  renderers:
+  - {fileID: 1596605404984291700}
+  - {fileID: 7396859933993153705}
+  - {fileID: 7591196816007093533}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.12
+  flashIntensity: 15
+  flashMode: 1
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -991,6 +1012,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5591683065643244221}
   m_SourcePrefab: {fileID: 100100000, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+--- !u!137 &1596605404984291700 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8332125051526947044, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &3811023949444918273 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
@@ -999,6 +1025,11 @@ Animator:
 --- !u!4 &7062584038922811003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &7396859933993153705 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8993966264408857287, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
   m_PrefabInstance: {fileID: 7316642672635744656}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &7586461384660364481 stripped
@@ -1049,3 +1080,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRootMotion
   playerRb: {fileID: 6456693303030632273}
   visualRoot: {fileID: 2659216813756664191}
+--- !u!137 &7591196816007093533 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -8299932945082823539, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
