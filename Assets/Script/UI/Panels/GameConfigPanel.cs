@@ -228,9 +228,6 @@ public class GameConfigPanel : BasePanel
     {
         GameSessionManager.Instance.ApplyConfig(_config);
 
-        // TODO: Écran de chargement
-        //UIManager.Instance.ShowPanel("loading");
-
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Game");
+        UIManager.Instance.ShowPanel("loading");
     }
 }

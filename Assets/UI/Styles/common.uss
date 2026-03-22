@@ -6,6 +6,7 @@
     height: 100%;
     flex-grow: 1;
     padding: var(--spacing-md);
+    color: var(--color-text);
 }
 
 .menu-container {
@@ -43,8 +44,18 @@
 
 .btn-menu {
     font-size: var(--font-size-lg);
-    padding: var(--spacing-lg) 0;
-    width: 100%;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-text);
+    min-width: 200px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-bottom: var(--spacing-sm);
+}
+
+.btn-menu:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
 }
 
 .label-menu {
@@ -55,4 +66,19 @@
     padding-bottom: var(--spacing-md);
     border-width: 0 0 var(--border-size) 0;
     border-color: var(--color-border);
+}
+
+.home-background {
+    background-image: url("project://database/Assets/UI/Images/final_image.png");
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.home-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
 }

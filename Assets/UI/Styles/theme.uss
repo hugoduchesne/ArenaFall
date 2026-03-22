@@ -1,24 +1,34 @@
 :root {
     -unity-font-definition: url("project://database/Assets/Fonts/Exo2-VariableFont_wght.ttf?fileID=12800000&guid=33652bf40b790de41b6769212daca94b&type=3#Exo2-VariableFont_wght");
-    --color-background: rgb(255, 255, 255);
-    --color-surface: rgb(211, 211, 211);
-    --color-primary: rgb(0, 0, 0);
-    --color-text: rgb(0, 0, 0);
-    --color-text-muted: rgb(56, 56, 56);
-    --color-text-on-primary: rgb(255, 255, 255);
-    --color-border: rgb(0, 0, 0);
-    --color-error: rgb(200, 60, 60);
-    --color-error-muted: rgb(240, 220, 220);
-    --color-text-on-error: rgb(120, 30, 30);
+
+    /* Couleurs principales */
+    --color-background:      rgb(18, 10, 8);
+    --color-surface:         rgb(35, 20, 15);
+    --color-primary:         rgb(210, 140, 40);
+    --color-text:            rgb(240, 220, 190);
+    --color-text-muted:      rgb(160, 130, 100);
+    --color-text-on-primary: rgb(15, 8, 4);
+    --color-border:          rgb(120, 75, 30);
+
+    /* Erreurs */
+    --color-error:           rgb(200, 60, 60);
+    --color-error-muted:     rgb(80, 25, 25);
+    --color-text-on-error:   rgb(240, 180, 180);
+
+    /* Spacing */
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
     --spacing-xl: 32px;
-    --font-size-sm: 12px;
-    --font-size-md: 16px;
-    --font-size-lg: 24px;
+
+    /* Typographie */
+    --font-size-sm:    12px;
+    --font-size-md:    16px;
+    --font-size-lg:    24px;
     --font-size-title: 32px;
-    --border-size: 2px;
+
+    /* Bordures */
+    --border-size:   2px;
     --border-radius: 0;
 }
