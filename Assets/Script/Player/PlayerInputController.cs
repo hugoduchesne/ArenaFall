@@ -9,6 +9,7 @@ public class PlayerInputController : MonoBehaviour
     private PlayerInput _playerInput;
 
     [SerializeField] private string playerId = "player1";
+    private string _deviceId = "keyboard_mouse";
 
     private ControlProfile _activeProfile;
     private InputProfileSaver _saver;
@@ -17,8 +18,11 @@ public class PlayerInputController : MonoBehaviour
     private InputAction _comboAttackAction;
     private InputAction _fireBallAction;
     private InputAction _pauseAction;
+    private bool _initialized = false;
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
+
+    public string PlayerId => playerId;
 
     private void Awake()
     {
@@ -40,13 +44,20 @@ public class PlayerInputController : MonoBehaviour
 
     private void Start()
     {
+        if (!_initialized)
+            Initialize(playerId, playerId == "player2" ? "gamepad" : "keyboard_mouse");
+    }
+
+    public void Initialize(string pid, string deviceId)
+    {
+        playerId  = pid;
+        _deviceId = deviceId;
+        _initialized = true;
         InitializeLocal();
     }
 
     private void InitializeLocal()
     {
-        _activeProfile = _saver.Load(playerId);
-
         if (_playerInput.actions == null)
         {
             Debug.LogError("PlayerInput.actions est null.");
@@ -56,66 +67,64 @@ public class PlayerInputController : MonoBehaviour
         var clonedActions = Instantiate(_playerInput.actions);
         _playerInput.actions = clonedActions;
 
-        if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
-            _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
+        _activeProfile = new ControlProfile
+        {
+            moveAxisSettings = new AxisSettings { deadZone = 0.1f }
+        };
 
         ApplyDefaultControlScheme();
 
-        _moveAction = _playerInput.actions["Move"];
-        _comboAttackAction = _playerInput.actions["Attack"];
-        _fireBallAction = _playerInput.actions["FireBall"];
-        _pauseAction = _playerInput.actions["Pause"];
+        // Charger le profil sauvegardé (keybinds + axis settings)
+        string profileToLoad = _deviceId == "any"
+            ? GameSessionManager.Instance.Config.player1DeviceId
+            : _deviceId;
 
-        _actions[EAction.Move] = _moveAction;
+        _activeProfile = _saver.Load(profileToLoad);
+
+        if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
+            _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
+
+        // En mode "any", charger aussi les overrides de l'autre device
+        if (_deviceId == "any")
+        {
+            string otherDeviceId = profileToLoad == "keyboard_mouse" ? "gamepad" : "keyboard_mouse";
+            var otherProfile = _saver.Load(otherDeviceId);
+
+            if (!string.IsNullOrEmpty(otherProfile.bindingOverridesJson))
+                _playerInput.actions.LoadBindingOverridesFromJson(otherProfile.bindingOverridesJson);
+        }
+
+        // Référencer les actions
+        _moveAction        = _playerInput.actions["Move"];
+        _comboAttackAction = _playerInput.actions["Attack"];
+        _fireBallAction    = _playerInput.actions["FireBall"];
+        _pauseAction       = _playerInput.actions["Pause"];
+
+        _actions[EAction.Move]        = _moveAction;
         _actions[EAction.ComboAttack] = _comboAttackAction;
-        _actions[EAction.FireBall] = _fireBallAction;
-        _actions[EAction.Pause] = _pauseAction;
+        _actions[EAction.FireBall]    = _fireBallAction;
+        _actions[EAction.Pause]       = _pauseAction;
     }
 
     private void ApplyDefaultControlScheme()
     {
-        if (!string.IsNullOrEmpty(_activeProfile.devicePath))
-        {
-            InputDevice matchedDevice = null;
-
-            foreach (var device in InputSystem.devices)
-            {
-                if (device.path == _activeProfile.devicePath)
-                {
-                    matchedDevice = device;
-                    break;
-                }
-            }
-
-            if (matchedDevice != null)
-            {
-                if (matchedDevice is Gamepad)
-                    _playerInput.SwitchCurrentControlScheme("Gamepad", matchedDevice);
-                else
-                    _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", matchedDevice);
-
-                return;
-            }
-        }
-
-        if (playerId == "player1")
-        {
-            if (Keyboard.current != null && Mouse.current != null)
-                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Keyboard.current, Mouse.current);
-        }
-        else if (playerId == "player2")
+        if (_deviceId == "gamepad")
         {
             if (Gamepad.all.Count > 0)
                 _playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.all[0]);
+            else
+                Debug.LogWarning("[PIC] Aucun gamepad connecté !");
+        }
+        else if (_deviceId == "keyboard_mouse")
+        {
+            if (Keyboard.current != null && Mouse.current != null)
+                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Keyboard.current, Mouse.current);
         }
     }
 
     private void OnDestroy()
     {
-        if (_playerInput != null)
-        {
-            _playerInput.DeactivateInput();
-        }
+        _playerInput?.DeactivateInput();
     }
 
     public Vector2 GetMove()
@@ -124,8 +133,8 @@ public class PlayerInputController : MonoBehaviour
 
         Vector2 raw = _moveAction.ReadValue<Vector2>();
         AxisSettings s = _activeProfile.moveAxisSettings;
-        raw.x *= s.invertX ? -s.sensitivity : s.sensitivity;
-        raw.y *= s.invertY ? -s.sensitivity : s.sensitivity;
+        raw.x *= s.invertX ? -1f : 1f;
+        raw.y *= s.invertY ? -1f : 1f;
         return raw;
     }
 
@@ -147,11 +156,7 @@ public class PlayerInputController : MonoBehaviour
         return inputAction.WasReleasedThisFrame();
     }
 
-    public bool IsGamepad()
-    {
-        if (_playerInput == null) return false;
-        return _playerInput.currentControlScheme == "Gamepad";
-    }
+    public bool IsGamepad() => _deviceId == "gamepad";
 
     public void SetAxisSettings(AxisSettings settings)
     {
@@ -159,10 +164,7 @@ public class PlayerInputController : MonoBehaviour
         SaveProfile();
     }
 
-    public AxisSettings GetAxisSettings()
-    {
-        return _activeProfile.moveAxisSettings;
-    }
+    public AxisSettings GetAxisSettings() => _activeProfile.moveAxisSettings;
 
     public void StartRebind(EAction action, int bindingIndex, Action onComplete = null)
     {
@@ -216,6 +218,10 @@ public class PlayerInputController : MonoBehaviour
         if (_playerInput != null)
             _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
 
+        _activeProfile.deviceId = _deviceId;
         _saver.Save(_activeProfile);
+
+        if (InputManager.Instance != null)
+            InputManager.Instance.SaveProfile(_activeProfile);
     }
 }

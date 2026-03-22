@@ -1,0 +1,85 @@
+.root {
+    background-color: var(--color-background);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    padding: var(--spacing-md);
+    color: var(--color-text);
+}
+
+.menu-container {
+    width: 30%;
+    min-width: 200px;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-header {
+    -unity-font-style: bold;
+    font-size: var(--font-size-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.btn {
+    border-width: 0;
+    -unity-font-style: bold;
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+.btn:hover,
+.btn--active {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn:focus {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn-menu {
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-text);
+    min-width: 200px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+}
+
+.btn-menu:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.label-menu {
+    font-size: var(--font-size-lg);
+    -unity-text-align: upper-center;
+    width: 100%;
+    bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-width: 0 0 var(--border-size) 0;
+    border-color: var(--color-border);
+}
+
+.home-background {
+    background-image: url("project://database/Assets/UI/Images/final_image.png?fileID=2800000&guid=d40ca2d20481de44c912b4d35bcdc254&type=3#final_image");
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.home-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+}
