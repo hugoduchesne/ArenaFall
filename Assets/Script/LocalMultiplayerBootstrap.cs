@@ -4,7 +4,6 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
 {
     [Header("Players")]
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] [Range(1, 2)] private int playerCount = 2;
 
     [Header("Spawn Points")]
     [SerializeField] private Vector3 player1SpawnPosition;
@@ -12,44 +11,31 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
 
     private void Start()
     {
-        SpawnPlayers();
+        var config = GameSessionManager.Instance.Config;
+        SpawnPlayers(config);
     }
 
-    public int getPlayerCount()
+    private void SpawnPlayers(GameSessionConfig config)
     {
-        return playerCount;
-    }
+        if (playerPrefab == null) { Debug.LogError("Player prefab manquant."); return; }
 
-    private void SpawnPlayers()
-    {
-        if (playerPrefab == null)
+        Quaternion rot = Quaternion.identity;
+
+        var p1 = Instantiate(playerPrefab, player1SpawnPosition, rot);
+        p1.GetComponent<PlayerInputController>()
+          .Initialize("player1", config.player1DeviceId);
+        SetupPlayerCamera(p1, 1, config.playerCount);
+
+        if (config.playerCount >= 2)
         {
-            Debug.LogError("Player prefab is missing.");
-            return;
-        }
-        
-        Quaternion rotation = new Quaternion(0, 0, 0, 1);
+            var p2 = Instantiate(playerPrefab, player2SpawnPosition, rot);
+            p2.GetComponent<PlayerInputController>()
+              .Initialize("player2", config.player2DeviceId);
+            SetupPlayerCamera(p2, 2, config.playerCount);
 
-        if (playerCount >= 1)
-        {
-            GameObject p1 = Instantiate(
-                playerPrefab,
-                player1SpawnPosition,
-                rotation
-            );
-
-            SetupPlayerCamera(p1, 1, playerCount);
-        }
-
-        if (playerCount >= 2)
-        {
-            GameObject p2 = Instantiate(
-                playerPrefab,
-                player2SpawnPosition,
-                rotation
-            );
-
-            SetupPlayerCamera(p2, 2, playerCount);
+            // Désactiver l'AudioListener du joueur 2
+            var listener = p2.GetComponentInChildren<AudioListener>();
+            if (listener != null) listener.enabled = false;
         }
     }
 

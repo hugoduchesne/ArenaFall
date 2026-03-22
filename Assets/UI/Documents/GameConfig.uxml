@@ -1,9 +1,9 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Styles/config.uss?fileID=7433441132597879392&amp;guid=a2a94db8868690d4fb97091613af4e57&amp;type=3#config"/>
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
-    <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3"/>
+    <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
     <ui:VisualElement name="root" class="root" style="flex-grow: 1;">
-        <ui:VisualElement name="container" class="config-container">
+        <ui:VisualElement name="container" class="config-container" style="width: 100%;">
             <ui:VisualElement name="header" class="config-header" style="flex-grow: 0;">
                 <ui:Label text="Game Config" name="config-header-title" style="font-size: 24px; -unity-font-style: normal; flex-shrink: 0; flex-grow: 0;"/>
                 <ui:VisualElement name="steps-indicator" class="game-config-steps">
@@ -20,8 +20,8 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="step-controllers" class="config-step" style="display: flex;">
-                <ui:Label text="Assign controllers" name="title" class="config-step-title" style="font-size: 24px; padding-bottom: 8px;"/>
-                <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" nested-interaction-kind="ForwardScrolling" focusable="true" style="width: 100%;">
+                <ui:Label text="Assign controllers" name="title" class="config-step-title"/>
+                <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" nested-interaction-kind="ForwardScrolling" focusable="true" style="width: 100%; max-width: 500px;">
                     <ui:VisualElement name="player1-section" class="config-player-section" style="display: flex;">
                         <ui:Label text="Player 1" name="section-header" class="section-header" style="-unity-text-align: upper-center;"/>
                         <ui:Label text="Keyboard &amp; Mouse" name="label-player1-device" class="config-device-label"/>

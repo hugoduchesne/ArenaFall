@@ -9,6 +9,7 @@ public class PlayerInputController : MonoBehaviour
     private PlayerInput _playerInput;
 
     [SerializeField] private string playerId = "player1";
+    private string _deviceId = "keyboard_mouse";
 
     private ControlProfile _activeProfile;
     private InputProfileSaver _saver;
@@ -17,6 +18,7 @@ public class PlayerInputController : MonoBehaviour
     private InputAction _comboAttackAction;
     private InputAction _fireBallAction;
     private InputAction _pauseAction;
+    private bool _initialized = false;
 
     private readonly Dictionary<EAction, InputAction> _actions = new();
 
@@ -42,6 +44,15 @@ public class PlayerInputController : MonoBehaviour
 
     private void Start()
     {
+        if (!_initialized)
+            Initialize(playerId, playerId == "player2" ? "gamepad" : "keyboard_mouse");
+    }
+
+    public void Initialize(string pid, string deviceId)
+    {
+        playerId  = pid;
+        _deviceId = deviceId;
+        _initialized = true;
         InitializeLocal();
     }
 
@@ -63,13 +74,9 @@ public class PlayerInputController : MonoBehaviour
 
         ApplyDefaultControlScheme();
 
-        // Déduire le deviceId depuis le playerId plutôt que IsGamepad()
-        // car le scheme n'est pas encore fiable à ce stade
-        string deviceId = playerId == "player2" ? "gamepad" : "keyboard_mouse";
-        Debug.Log($"[PIC] DeviceId déduit depuis playerId '{playerId}' : {deviceId}");
-
-        _activeProfile = _saver.Load(deviceId);
-        Debug.Log($"[PIC] BindingOverrides chargés : '{_activeProfile.bindingOverridesJson}'");
+        // Charger le profil sauvegardé (keybinds + axis settings)
+        _activeProfile = _saver.Load(_deviceId);
+        Debug.Log($"[PIC] '{playerId}' ({_deviceId}) — overrides : '{_activeProfile.bindingOverridesJson}'");
 
         if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
         {
@@ -77,6 +84,7 @@ public class PlayerInputController : MonoBehaviour
             Debug.Log($"[PIC] Overrides appliqués ✓");
         }
 
+        // Référencer les actions
         _moveAction        = _playerInput.actions["Move"];
         _comboAttackAction = _playerInput.actions["Attack"];
         _fireBallAction    = _playerInput.actions["FireBall"];
@@ -90,48 +98,23 @@ public class PlayerInputController : MonoBehaviour
 
     private void ApplyDefaultControlScheme()
     {
-        if (!string.IsNullOrEmpty(_activeProfile.devicePath))
-        {
-            InputDevice matchedDevice = null;
-
-            foreach (var device in InputSystem.devices)
-            {
-                if (device.path == _activeProfile.devicePath)
-                {
-                    matchedDevice = device;
-                    break;
-                }
-            }
-
-            if (matchedDevice != null)
-            {
-                if (matchedDevice is Gamepad)
-                    _playerInput.SwitchCurrentControlScheme("Gamepad", matchedDevice);
-                else
-                    _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", matchedDevice);
-
-                return;
-            }
-        }
-
-        if (playerId == "player1")
-        {
-            if (Keyboard.current != null && Mouse.current != null)
-                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Keyboard.current, Mouse.current);
-        }
-        else if (playerId == "player2")
+        if (_deviceId == "gamepad")
         {
             if (Gamepad.all.Count > 0)
                 _playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.all[0]);
+            else
+                Debug.LogWarning("[PIC] Aucun gamepad connecté !");
+        }
+        else
+        {
+            if (Keyboard.current != null && Mouse.current != null)
+                _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Keyboard.current, Mouse.current);
         }
     }
 
     private void OnDestroy()
     {
-        if (_playerInput != null)
-        {
-            _playerInput.DeactivateInput();
-        }
+        _playerInput?.DeactivateInput();
     }
 
     public Vector2 GetMove()
@@ -163,11 +146,7 @@ public class PlayerInputController : MonoBehaviour
         return inputAction.WasReleasedThisFrame();
     }
 
-    public bool IsGamepad()
-    {
-        if (_playerInput == null) return false;
-        return _playerInput.currentControlScheme == "Gamepad";
-    }
+    public bool IsGamepad() => _deviceId == "gamepad";
 
     public void SetAxisSettings(AxisSettings settings)
     {
@@ -175,10 +154,7 @@ public class PlayerInputController : MonoBehaviour
         SaveProfile();
     }
 
-    public AxisSettings GetAxisSettings()
-    {
-        return _activeProfile.moveAxisSettings;
-    }
+    public AxisSettings GetAxisSettings() => _activeProfile.moveAxisSettings;
 
     public void StartRebind(EAction action, int bindingIndex, Action onComplete = null)
     {
@@ -232,11 +208,9 @@ public class PlayerInputController : MonoBehaviour
         if (_playerInput != null)
             _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
 
-        string deviceId = IsGamepad() ? "gamepad" : "keyboard_mouse";
-        _activeProfile.deviceId = deviceId;
+        _activeProfile.deviceId = _deviceId;
         _saver.Save(_activeProfile);
 
-        // Sync avec InputManager si disponible
         if (InputManager.Instance != null)
             InputManager.Instance.SaveProfile(_activeProfile);
     }

@@ -51,6 +51,7 @@
     -unity-text-align: middle-center;
     -unity-font-style: bold;
     margin-bottom: var(--spacing-sm);
+    width: 100%;
 }
 
 .btn-menu:hover {
@@ -69,7 +70,7 @@
 }
 
 .home-background {
-    background-image: url("project://database/Assets/UI/Images/final_image.png");
+    background-image: url("project://database/Assets/UI/Images/final_image.png?fileID=2800000&guid=d40ca2d20481de44c912b4d35bcdc254&type=3#final_image");
     background-size: cover;
     width: 100%;
     height: 100%;
