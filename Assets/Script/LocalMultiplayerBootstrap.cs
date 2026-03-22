@@ -27,32 +27,30 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             Debug.LogError("Player prefab is missing.");
             return;
         }
-        
-        Quaternion rotation = new Quaternion(0, 0, 0, 1);
+
+        Quaternion rotation = Quaternion.identity;
 
         if (playerCount >= 1)
         {
-            GameObject p1 = Instantiate(
-                playerPrefab,
-                player1SpawnPosition,
-                rotation
-            );
-
+            GameObject p1 = Instantiate(playerPrefab, player1SpawnPosition, rotation);
             SetupPlayerCamera(p1, 1, playerCount);
-            
+
+            PlayerRespawn respawn1 = p1.GetComponent<PlayerRespawn>();
+            if (respawn1 != null)
+                respawn1.SetSpawnPoint(player1SpawnPosition, rotation);
+
             GameLoop.Instance?.RegistryPlayer(p1);
         }
 
         if (playerCount >= 2)
         {
-            GameObject p2 = Instantiate(
-                playerPrefab,
-                player2SpawnPosition,
-                rotation
-            );
-
+            GameObject p2 = Instantiate(playerPrefab, player2SpawnPosition, rotation);
             SetupPlayerCamera(p2, 2, playerCount);
-            
+
+            PlayerRespawn respawn2 = p2.GetComponent<PlayerRespawn>();
+            if (respawn2 != null)
+                respawn2.SetSpawnPoint(player2SpawnPosition, rotation);
+
             GameLoop.Instance?.RegistryPlayer(p2);
         }
     }
@@ -74,15 +72,9 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
         else if (totalPlayers == 2)
         {
             if (playerIndex == 1)
-            {
-                // Haut
                 cam.rect = new Rect(0f, 0f, 0.5f, 1f);
-            }
             else
-            {
-                // Bas
                 cam.rect = new Rect(0.5f, 0f, 0.5f, 1f);
-            }
         }
     }
 }

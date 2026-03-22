@@ -34,8 +34,6 @@ public class GameLoop : MonoBehaviour
             spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
         
-        if(_player.Count == 0) Debug.Log("impossible number of players at start");
-        
     }
 
     private void Start()
@@ -76,18 +74,28 @@ public class GameLoop : MonoBehaviour
     private IEnumerator NextRoundRoutine()
     {
         Debug.Log("Round terminé !");
-
-        // 👉 ici tu peux afficher ton UI
+        
         ShowRoundEndUI();
 
         yield return new WaitForSeconds(timeBetweenRounds);
-
-        // 👉 cacher UI
+        
         HideRoundEndUI();
         
-        _isTransitioning = false;
+
+        foreach (GameObject player in _player)
+        {
+            if (player == null) continue;
+            
+            PlayerInfo playerInfo = player.GetComponent<PlayerInfo>();
+            PlayerRespawn playerRespawn = player.GetComponent<PlayerRespawn>();
+            if (playerRespawn != null && playerInfo != null && playerInfo.IsDead())
+            {
+                playerRespawn.Respawn();
+            }
+        }
 
         StartNextRound();
+        _isTransitioning = false;
     }
     
     private void ShowRoundEndUI()

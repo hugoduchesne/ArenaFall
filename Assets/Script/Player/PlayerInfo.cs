@@ -11,6 +11,14 @@ public class PlayerInfo : MonoBehaviour
     [SerializeField] private bool isDead = false;
     
 
+    private int MaxHealth;
+
+    private void Awake()
+    {
+        MaxHealth = Health;
+    }
+    
+
     public bool GetIsAttacking()
     {
         return IsAttacking;
@@ -59,6 +67,11 @@ public class PlayerInfo : MonoBehaviour
     public void SetIsDead(bool value)
     {
         isDead = value;
+    }
+
+    public int GetMaxHealth()
+    {
+        return MaxHealth;
     }
     
     
