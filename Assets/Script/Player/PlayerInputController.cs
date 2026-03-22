@@ -58,12 +58,6 @@ public class PlayerInputController : MonoBehaviour
 
     private void InitializeLocal()
     {
-        if (_playerInput.actions == null)
-        {
-            Debug.LogError("PlayerInput.actions est null.");
-            return;
-        }
-
         var clonedActions = Instantiate(_playerInput.actions);
         _playerInput.actions = clonedActions;
 
@@ -72,27 +66,24 @@ public class PlayerInputController : MonoBehaviour
             moveAxisSettings = new AxisSettings { deadZone = 0.1f }
         };
 
-        ApplyDefaultControlScheme();
-
-        // Charger le profil sauvegardé (keybinds + axis settings)
-        string profileToLoad = _deviceId == "any"
-            ? GameSessionManager.Instance.Config.player1DeviceId
-            : _deviceId;
-
-        _activeProfile = _saver.Load(profileToLoad);
-
-        if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
-            _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
-
-        // En mode "any", charger aussi les overrides de l'autre device
         if (_deviceId == "any")
         {
-            string otherDeviceId = profileToLoad == "keyboard_mouse" ? "gamepad" : "keyboard_mouse";
-            var otherProfile = _saver.Load(otherDeviceId);
+            string primaryId = GameSessionManager.Instance.Config.player1DeviceId;
+            string otherId = primaryId == "keyboard_mouse" ? "gamepad" : "keyboard_mouse";
 
-            if (!string.IsNullOrEmpty(otherProfile.bindingOverridesJson))
-                _playerInput.actions.LoadBindingOverridesFromJson(otherProfile.bindingOverridesJson);
+            var otherProfile = _saver.Load(otherId);
+            ApplyBindingOverrides(otherProfile.bindingOverridesJson);
+
+            _activeProfile = _saver.Load(primaryId);
+            ApplyBindingOverrides(_activeProfile.bindingOverridesJson);
         }
+        else
+        {
+            _activeProfile = _saver.Load(_deviceId);
+            ApplyBindingOverrides(_activeProfile.bindingOverridesJson);
+        }
+
+        ApplyDefaultControlScheme();
 
         // Référencer les actions
         _moveAction        = _playerInput.actions["Move"];
@@ -133,6 +124,10 @@ public class PlayerInputController : MonoBehaviour
 
         Vector2 raw = _moveAction.ReadValue<Vector2>();
         AxisSettings s = _activeProfile.moveAxisSettings;
+
+        if (raw.magnitude < s.deadZone)
+            return Vector2.zero;
+
         raw.x *= s.invertX ? -1f : 1f;
         raw.y *= s.invertY ? -1f : 1f;
         return raw;
@@ -223,5 +218,41 @@ public class PlayerInputController : MonoBehaviour
 
         if (InputManager.Instance != null)
             InputManager.Instance.SaveProfile(_activeProfile);
+    }
+
+    private void ApplyBindingOverrides(string bindingOverridesJson)
+    {
+        if (string.IsNullOrEmpty(bindingOverridesJson)) return;
+
+        var overrideData = JsonUtility.FromJson<BindingOverrideList>(bindingOverridesJson);
+        if (overrideData?.bindings == null) return;
+
+        foreach (var overrideEntry in overrideData.bindings)
+        {
+            foreach (var action in _playerInput.actions)
+            {
+                for (int i = 0; i < action.bindings.Count; i++)
+                {
+                    if (action.bindings[i].id.ToString() == overrideEntry.id)
+                    {
+                        action.ApplyBindingOverride(i, overrideEntry.path);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    [System.Serializable]
+    private class BindingOverrideList
+    {
+        public List<BindingOverrideEntry> bindings;
+    }
+
+    [System.Serializable]
+    private class BindingOverrideEntry
+    {
+        public string id;
+        public string path;
     }
 }

@@ -36,9 +36,9 @@ public class InputManager : MonoBehaviour
     {
         _profiles[profile.deviceId] = profile;
         string key = "input_profile_" + profile.deviceId;
+        Debug.Log($"[InputManager] Sauvegarde profil '{profile.deviceId}' — clé: '{key}' — overrides: '{profile.bindingOverridesJson}'");
         PlayerPrefs.SetString(key, JsonUtility.ToJson(profile));
         PlayerPrefs.Save();
-        Debug.Log($"Profil sauvegardé : {profile.deviceId}");
     }
 
     public void ResetProfile(string deviceId)

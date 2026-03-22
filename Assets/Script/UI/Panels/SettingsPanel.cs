@@ -243,16 +243,19 @@ public class SettingsPanel : BasePanel
         var profile = InputManager.Instance.GetProfile(playerId);
         var s = profile.moveAxisSettings;
 
-        _columnContent.Add(CreateSliderRow("Dead Zone", 0f, 0.5f, s.deadZone,
-            val =>
-            {
-                var p = InputManager.Instance.GetProfile(playerId);
-                var ax = p.moveAxisSettings;
-                ax.deadZone = val;
-                p.moveAxisSettings = ax;
-                InputManager.Instance.SaveProfile(p);
-            },
-            "Dead Zone", "Dead zone of the stick — ignores small unintentional movements."));
+        if (playerId == "gamepad")
+        {
+            _columnContent.Add(CreateSliderRow("Dead Zone", 0f, 0.5f, s.deadZone,
+                val =>
+                {
+                    var p = InputManager.Instance.GetProfile(playerId);
+                    var ax = p.moveAxisSettings;
+                    ax.deadZone = val;
+                    p.moveAxisSettings = ax;
+                    InputManager.Instance.SaveProfile(p);
+                },
+                "Dead Zone", "Dead zone of the stick — ignores small unintentional movements."));
+        }
 
         _columnContent.Add(CreateToggleRow("Inverser X", s.invertX,
             val =>
@@ -289,14 +292,26 @@ public class SettingsPanel : BasePanel
         var lbl = new Label(label);
         lbl.AddToClassList("axis-label");
 
-        var slider = new Slider(min, max);
-        slider.value = initialValue;
-        slider.focusable = false;
-        slider.tabIndex = -1;
+        var slider = new Slider(min, max)
+        {
+            value = initialValue,
+            focusable = false,
+            tabIndex = -1
+        };
         slider.RegisterValueChangedCallback(evt => onChange(evt.newValue));
 
         row.RegisterCallback<MouseEnterEvent>(_ => SetInfo(infoTitle, infoDesc));
+
         row.RegisterCallback<FocusEvent>(_ => SetInfo(infoTitle, infoDesc));
+
+        row.RegisterCallback<PointerEnterEvent>(_ => {
+            row.AddToClassList("axis-row--hover");
+            SetInfo(infoTitle, infoDesc);
+        });
+        row.RegisterCallback<PointerLeaveEvent>(_ => {
+            row.RemoveFromClassList("axis-row--hover");
+        });
+
 
         row.Add(lbl);
         row.Add(slider);
@@ -314,14 +329,25 @@ public class SettingsPanel : BasePanel
         var lbl = new Label(label);
         lbl.AddToClassList("axis-label");
 
-        var toggle = new Toggle();
-        toggle.value = initialValue;
-        toggle.focusable = false;
-        toggle.tabIndex = -1;
+        var toggle = new Toggle
+        {
+            value = initialValue,
+            focusable = false,
+            tabIndex = -1
+        };
         toggle.RegisterValueChangedCallback(evt => onChange(evt.newValue));
 
         row.RegisterCallback<MouseEnterEvent>(_ => SetInfo(infoTitle, infoDesc));
+
         row.RegisterCallback<FocusEvent>(_ => SetInfo(infoTitle, infoDesc));
+
+        row.RegisterCallback<PointerEnterEvent>(_ => {
+            row.AddToClassList("axis-row--hover");
+            SetInfo(infoTitle, infoDesc);
+        });
+        row.RegisterCallback<PointerLeaveEvent>(_ => {
+            row.RemoveFromClassList("axis-row--hover");
+        });
 
         row.Add(lbl);
         row.Add(toggle);
