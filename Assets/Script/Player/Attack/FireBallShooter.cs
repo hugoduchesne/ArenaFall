@@ -34,6 +34,7 @@ public class FireBallShooter : MonoBehaviour
 
     private void Update()
     {
+        if (_playerInfo.IsDead()) return;
         HandleTargetSelectionAndShoot();
     }
 
@@ -166,7 +167,8 @@ public class FireBallShooter : MonoBehaviour
             Destroy(projectileObject);
             return;
         }
-
+        
+        Debug.Log("lance projectile");
         projectile.Initialize(_currentTarget, _playerInfo);
     }
 

@@ -7,21 +7,21 @@ public class InputProfileSaver : MonoBehaviour
 
     public void Save(ControlProfile profile)
     {
-        string key = "input_profile_" + profile.playerId;
+        string key = "input_profile_" + profile.deviceId;
         PlayerPrefs.SetString(key, JsonUtility.ToJson(profile));
         PlayerPrefs.Save();
     }
 
-    public ControlProfile Load(string playerId)
+    public ControlProfile Load(string deviceId)
     {
-        string key = "input_profile_" + playerId;
+        string key = "input_profile_" + deviceId;
         if (!PlayerPrefs.HasKey(key))
-            return new ControlProfile { playerId = playerId, moveAxisSettings = new AxisSettings { sensitivity = 1f } };
+            return new ControlProfile { deviceId = deviceId, moveAxisSettings = new AxisSettings { deadZone = 0.1f } };
         return JsonUtility.FromJson<ControlProfile>(PlayerPrefs.GetString(key));
     }
 
-    public void Delete(string playerId)
+    public void Delete(string deviceId)
     {
-        PlayerPrefs.DeleteKey("input_profile_" + playerId);
+        PlayerPrefs.DeleteKey("input_profile_" + deviceId);
     }
 }

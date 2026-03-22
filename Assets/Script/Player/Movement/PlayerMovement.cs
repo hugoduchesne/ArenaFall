@@ -23,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-
+        if (_playerInfo.IsDead()) return;
         HandleMovement();
     }
 

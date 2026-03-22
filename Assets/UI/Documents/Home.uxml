@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
+    <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
+    <ui:VisualElement name="root" class="root" style="padding-bottom: 0; padding-top: 0; padding-right: 0; padding-left: 0;">
+        <ui:VisualElement class="home-background" style="flex-grow: 1; width: 100%; justify-content: center; align-items: center; background-position-y: center; -unity-background-scale-mode: stretch-to-fill;">
+            <ui:VisualElement class="home-overlay" style="flex-grow: 1; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <ui:VisualElement name="container" class="menu-container">
+                    <ui:Button text="START" name="btn-start" class="btn btn-menu"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

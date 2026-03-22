@@ -11,16 +11,16 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Terrain
   - Water
   - UI
   - Enemy
   - DeadEnemy
   - Player
-  - 
-  - 
-  - 
-  - 
+  - Obstacle
+  - Projectile
+  - Arena
+  - EnemyWeapon
   - 
   - 
   - 

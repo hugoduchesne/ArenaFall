@@ -2,15 +2,20 @@ using UnityEngine;
 
 public class EnemyAnimationEvents : MonoBehaviour
 {
-    private HitTarget hitTarget;
+    private EnemyHit _enemyHit;
 
     private void Awake()
     {
-        hitTarget = GetComponentInParent<HitTarget>();
+        _enemyHit = GetComponentInChildren<EnemyHit>();
     }
 
     public void AttackHit()
     {
-        hitTarget.PerformHit();
+        _enemyHit.StartHitWindow();
+    }
+
+    public void StopHit()
+    {
+        _enemyHit.EndHitWindow();
     }
 }

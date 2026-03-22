@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3067369517402271286}
   - component: {fileID: 2667752880045269500}
   - component: {fileID: 742305831215813209}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: aura2 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4859,7 +4859,7 @@ GameObject:
   - component: {fileID: 3906464906130771057}
   - component: {fileID: 542391796986823915}
   - component: {fileID: 3900540430719473066}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: aura2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9707,7 +9707,7 @@ GameObject:
   - component: {fileID: 4166738765605205911}
   - component: {fileID: 8741732395083559949}
   - component: {fileID: 1323896715154858783}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Particle_up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14532,7 +14532,7 @@ GameObject:
   - component: {fileID: 5296249192594254347}
   - component: {fileID: 5931928242422071855}
   - component: {fileID: 257128766823572683}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: aura2 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19383,7 +19383,7 @@ GameObject:
   - component: {fileID: 964879801018406453}
   - component: {fileID: 1579556052486526021}
   - component: {fileID: 6102869435603681033}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24297,7 +24297,7 @@ GameObject:
   - component: {fileID: 2425430945103058921}
   - component: {fileID: 8527562875225685579}
   - component: {fileID: 7929132480889063692}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: half
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29203,7 +29203,7 @@ GameObject:
   - component: {fileID: 3992205193293528876}
   - component: {fileID: 2858883760009139387}
   - component: {fileID: 8635808439228718157}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Particle_up (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34037,7 +34037,7 @@ GameObject:
   - component: {fileID: 7792518307477856611}
   - component: {fileID: 9168973182059760506}
   - component: {fileID: 6277370136945191000}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38873,7 +38873,7 @@ GameObject:
   - component: {fileID: 5766914147170118968}
   - component: {fileID: 4284659849919341581}
   - component: {fileID: 2361404879804832311}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43730,7 +43730,7 @@ GameObject:
   - component: {fileID: 5095277423847788103}
   - component: {fileID: 8976685302304934119}
   - component: {fileID: 2802722903185577676}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: aura2 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48578,7 +48578,7 @@ GameObject:
   - component: {fileID: 6173339186322913293}
   - component: {fileID: 6734234008983521502}
   - component: {fileID: 7391110366410814904}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

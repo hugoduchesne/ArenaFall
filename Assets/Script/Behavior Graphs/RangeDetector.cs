@@ -1,14 +1,15 @@
 using UnityEngine;
 
+[RequireComponent(typeof(EnemyInfo))]
 public class RangeDetector : MonoBehaviour
 {
-
-    [SerializeField] private float detectionRadius = 10f;
+    
     [SerializeField] private LayerMask targetLayerMask;
     
     [SerializeField] private bool showDebugVisuals = true;
 
     private EnemyHealtManager _enemyHealthManager;
+    private EnemyInfo _enemyInfo;
     
     public GameObject target
     {
@@ -19,12 +20,13 @@ public class RangeDetector : MonoBehaviour
     private void Awake()
     {
         _enemyHealthManager = GetComponent<EnemyHealtManager>();
+        _enemyInfo = GetComponent<EnemyInfo>();
     }
 
 
     public GameObject UpdateDetector(GameObject activeTarget)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.position, detectionRadius, targetLayerMask);
+        Collider[] colliders = Physics.OverlapSphere(transform.position, _enemyInfo.GetDetectionRange(), targetLayerMask);
         
         return HandleSelection(colliders, activeTarget);
     }
@@ -32,7 +34,7 @@ public class RangeDetector : MonoBehaviour
     private void OnDrawGizmos()
     {
         if (!showDebugVisuals || this.enabled == false) return;
-        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+        Gizmos.DrawWireSphere(transform.position, _enemyInfo.GetDetectionRange());
     }
 
 

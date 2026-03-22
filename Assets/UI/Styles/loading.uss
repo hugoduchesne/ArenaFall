@@ -1,0 +1,39 @@
+.loading-container {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.loading-title {
+    font-size: var(--font-size-title);
+    -unity-font-style: bold;
+    margin-bottom: var(--spacing-lg);
+}
+
+.loading-status {
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-sm);
+}
+
+.unity-progress-bar {
+    width: 400px;
+    height: 8px;
+}
+
+.unity-progress-bar__background {
+    background-color: var(--color-background);
+    border-radius: 4px;
+    border-width: var(--border-size);
+    border-color: var(--color-border);
+}
+
+.unity-progress-bar__progress {
+    background-color: var(--color-primary);
+    border-radius: 2px;
+}
+
+.unity-progress-bar__title {
+    visibility: hidden;
+}

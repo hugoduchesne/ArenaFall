@@ -10,6 +10,7 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/[Uu][Ii][Ee]lements[Ss]chema/
 *.log
 
 # MemoryCaptures can get excessive in size.

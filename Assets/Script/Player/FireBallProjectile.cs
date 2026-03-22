@@ -70,6 +70,8 @@ public class FireBallProjectile : MonoBehaviour
 
         if (!isEnemy)
         {
+            Debug.Log(other.gameObject.layer);
+            Debug.Log(other.gameObject.name);
             DestroyProjectile();
             return;
         }
