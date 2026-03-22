@@ -83,6 +83,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 9375f4a92caedc346ba9362dc76c9c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: de75bd2ec7b45c748bcd1c692422fc7b, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 9375f4a92caedc346ba9362dc76c9c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 209a37c48f22ae942a8b40259d1d630c, type: 2}
     - target: {fileID: 919132149155446097, guid: 9375f4a92caedc346ba9362dc76c9c0d, type: 3}
       propertyPath: m_Name
       value: ColumnBig_001
@@ -142,7 +150,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerEnemy
   enemyPrefab: {fileID: 6045811006912326097, guid: f24292356d3c0db42959d880ed402af4, type: 3}
   spawnPoint: {fileID: 7689994359494484896}
-  spawn: 0
 --- !u!4 &777521845541780889 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9375f4a92caedc346ba9362dc76c9c0d, type: 3}
