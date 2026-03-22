@@ -1392,6 +1392,10 @@ PrefabInstance:
       value: GameLoop
       objectReference: {fileID: 0}
     - target: {fileID: 8371450828621076294, guid: 2c81c2d37109c834dbfce38f5e0606dd, type: 3}
+      propertyPath: difficulty
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371450828621076294, guid: 2c81c2d37109c834dbfce38f5e0606dd, type: 3}
       propertyPath: baseEnemiesPerRound
       value: 1
       objectReference: {fileID: 0}

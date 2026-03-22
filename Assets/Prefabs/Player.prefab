@@ -252,6 +252,7 @@ GameObject:
   - component: {fileID: 983107092293660795}
   - component: {fileID: 4271676254116756725}
   - component: {fileID: 3719721370115341743}
+  - component: {fileID: 818148432425865118}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -477,8 +478,24 @@ MonoBehaviour:
   - {fileID: 7591196816007093533}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.12
-  flashIntensity: 15
-  flashMode: 1
+  useEmission: 1
+  emissionIntensity: 1.5
+  hitColorProperty: _HitColor
+  hitBlendProperty: _HitBlend
+--- !u!114 &818148432425865118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db7976a31f8433b9a8931b0327a5323, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
+  visualRoot: {fileID: 2659216813756664191}
+  animator: {fileID: 3811023949444918273}
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0
