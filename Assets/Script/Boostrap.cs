@@ -6,6 +6,7 @@ public class Bootstrap : MonoBehaviour
 {
     [SerializeField] private GameObject uiManagerPrefab;
     [SerializeField] private GameObject inputManagerPrefab;
+    [SerializeField] private GameObject gameSessionManagerPrefab;
 
     private IEnumerator Start()
     {
@@ -13,6 +14,7 @@ public class Bootstrap : MonoBehaviour
 
         Instantiate(uiManagerPrefab);
         Instantiate(inputManagerPrefab);
+        Instantiate(gameSessionManagerPrefab);
 
         yield return SceneManager.LoadSceneAsync("MainMenu");
     }

@@ -182,7 +182,7 @@ public class SettingsPanel : BasePanel
 
             if (requestingGamepad != activeIsGamepad)
             {
-                SetInfo("Wrong device",
+                SetError("Wrong device",
                     requestingGamepad
                         ? "Connect a gamepad to rebind gamepad controls."
                         : "Use keyboard & mouse to rebind these controls.");
@@ -330,13 +330,29 @@ public class SettingsPanel : BasePanel
 
     // ─── INFO PANEL ───────────────────────────────────────────────────
 
+    private void SetError(string title, string description)
+    {
+        if (_infoTitle == null || _infoDescription == null) return;
+
+        _infoTitle.text = title.ToUpper();
+        _infoTitle.AddToClassList("info-title--error");
+
+        _infoDescription.text = description;
+        _infoDescription.AddToClassList("info-description--error");
+    }
+
     private void SetInfo(string title, string description)
     {
         if (_infoTitle == null || _infoDescription == null)
         {
-            Debug.LogWarning("info-title ou info-description introuvable dans le UXML !");
+            Debug.LogWarning("info-title or info-description not found in UXML!");
             return;
         }
+
+        // Retirer les classes d'erreur si présentes
+        _infoTitle.RemoveFromClassList("info-title--error");
+        _infoDescription.RemoveFromClassList("info-description--error");
+
         _infoTitle.text = title.ToUpper();
         _infoDescription.text = description;
     }

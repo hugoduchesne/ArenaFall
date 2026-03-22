@@ -1,5 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
+    <Style src="project://database/Assets/UI/Styles/settings.uss?fileID=7433441132597879392&amp;guid=888ee50c97af0d64d9e4292150babd4f&amp;type=3#settings"/>
     <ui:VisualElement name="root" class="root">
         <ui:VisualElement name="header" class="settings-header">
             <ui:VisualElement name="title" class="settings-title">
@@ -8,11 +10,11 @@
             <ui:VisualElement name="tabs" class="settings-header-tabs">
                 <ui:Label text="E" name="label-prev-tab" class="label-prev label-prev--keyboard"/>
                 <ui:ScrollView name="tabs-list" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" mode="Horizontal" style="flex-direction: row; flex-grow: 0; justify-content: center; align-items: center; align-self: center; height: 100%;">
-                    <ui:Button text="GAMEPLAY" name="btn-tab-controls" class="btn btn-tabs"/>
-                    <ui:Button text="VIDEO" name="btn-tab-controls" class="btn btn-tabs"/>
-                    <ui:Button text="SOUND" name="btn-tab-controls" class="btn-tab-controls btn btn-tabs"/>
+                    <ui:Button text="GAMEPLAY" name="btn-tab-controls" enabled="false" class="btn btn-tabs"/>
+                    <ui:Button text="VIDEO" name="btn-tab-controls" enabled="false" class="btn btn-tabs"/>
+                    <ui:Button text="SOUND" name="btn-tab-controls" enabled="false" class="btn-tab-controls btn btn-tabs"/>
                     <ui:Button text="CONTROLS" name="btn-tab-controls" class="btn--active btn-tab-controls btn-tabs" style="border-left-width: 0; border-right-width: 0; border-bottom-width: 0;"/>
-                    <ui:Button text="ACCESSIBILITY" name="btn-tab-controls" class="btn-tab-controls btn btn-tabs"/>
+                    <ui:Button text="ACCESSIBILITY" name="btn-tab-controls" enabled="false" class="btn-tab-controls btn btn-tabs"/>
                 </ui:ScrollView>
                 <ui:Label text="R" name="label-next-tab" class="label-next label-next--keyboard"/>
             </ui:VisualElement>
@@ -33,8 +35,8 @@
         <ui:VisualElement name="footer" class="settings-footer">
             <ui:Button text="Back" name="btn-back" class="btn"/>
             <ui:VisualElement name="emtpy" style="flex-grow: 1;"/>
-            <ui:Button text="Select" name="btn-select" class="btn"/>
-            <ui:Button text="Reset" name="btn-reset" class="btn"/>
+            <ui:Button text="Select" name="btn-select" enabled="false" class="btn"/>
+            <ui:Button text="Reset" name="btn-reset" enabled="false" class="btn"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

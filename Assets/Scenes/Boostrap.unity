@@ -287,6 +287,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bootstrap
   uiManagerPrefab: {fileID: 5315598016801365959, guid: 71137ab7fe7ebb64a807d0e1609ed836, type: 3}
   inputManagerPrefab: {fileID: 3167528744929845236, guid: a0c62185da3dab3468e1a5f9a7e127af, type: 3}
+  gameSessionManagerPrefab: {fileID: 6471065324845114943, guid: 4188f272b53fe404c9876a3b657e77f6, type: 3}
 --- !u!4 &387174205
 Transform:
   m_ObjectHideFlags: 0

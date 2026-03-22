@@ -10,6 +10,7 @@ public class InputManager : MonoBehaviour
     [SerializeField] private InputActionAsset inputActionAsset;
 
     private readonly Dictionary<string, ControlProfile> _profiles = new();
+    private readonly Dictionary<string, RebindController> _rebindControllers = new();
     private RebindController _rebindController;
 
     private void Awake()
@@ -49,11 +50,15 @@ public class InputManager : MonoBehaviour
             deviceId = deviceId,
             moveAxisSettings = new AxisSettings { deadZone = 0.1f }
         };
-        Debug.Log($"Profil réinitialisé : {deviceId}");
 
-        // Refresh le RebindController si actif
-        if (_rebindController != null)
-            InitRebindController(deviceId);
+        // Reset le RebindController du device
+        if (_rebindControllers.TryGetValue(deviceId, out var rc) && rc != null)
+        {
+            Destroy(rc.gameObject);
+            _rebindControllers.Remove(deviceId);
+        }
+
+        Debug.Log($"Profile reset: {deviceId}");
     }
 
     private ControlProfile Load(string deviceId)
@@ -89,20 +94,20 @@ public class InputManager : MonoBehaviour
     {
         EnsureRebindController(deviceId);
         string group = deviceId == "gamepad" ? "Gamepad" : "Keyboard&Mouse";
-        return _rebindController.GetBindingDisplayString(action, bindingIndex, group);
+        return _rebindControllers[deviceId].GetBindingDisplayString(action, bindingIndex, group);
     }
 
     public void StartRebind(string deviceId, EAction action, int bindingIndex,
-    Action onComplete, Action onCancel = null)
+        Action onComplete, Action onCancel = null)
     {
         EnsureRebindController(deviceId);
         string group = deviceId == "gamepad" ? "Gamepad" : "Keyboard&Mouse";
 
-        _rebindController.StartRebind(action, bindingIndex,
+        _rebindControllers[deviceId].StartRebind(action, bindingIndex,
             onComplete: () =>
             {
                 var profile = GetProfile(deviceId);
-                profile.bindingOverridesJson = _rebindController.SaveOverrides();
+                profile.bindingOverridesJson = _rebindControllers[deviceId].SaveOverrides();
                 SaveProfile(profile);
                 onComplete?.Invoke();
             },
@@ -123,7 +128,13 @@ public class InputManager : MonoBehaviour
 
     private void EnsureRebindController(string deviceId)
     {
-        if (_rebindController == null)
-            InitRebindController(deviceId);
+        if (_rebindControllers.ContainsKey(deviceId) && _rebindControllers[deviceId] != null)
+            return;
+
+        var go = new GameObject($"RebindController_{deviceId}");
+        go.transform.SetParent(transform);
+        var controller = go.AddComponent<RebindController>();
+        controller.Initialize(inputActionAsset, _profiles[deviceId].bindingOverridesJson);
+        _rebindControllers[deviceId] = controller;
     }
 }

@@ -47,10 +47,6 @@ public class PlayerInputController : MonoBehaviour
 
     private void InitializeLocal()
     {
-        // Détermine le device pour charger le bon profil
-        string deviceId = IsGamepad() ? "gamepad" : "keyboard_mouse";
-        _activeProfile = _saver.Load(deviceId);
-
         if (_playerInput.actions == null)
         {
             Debug.LogError("PlayerInput.actions est null.");
@@ -60,20 +56,36 @@ public class PlayerInputController : MonoBehaviour
         var clonedActions = Instantiate(_playerInput.actions);
         _playerInput.actions = clonedActions;
 
-        if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
-            _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
+        _activeProfile = new ControlProfile
+        {
+            moveAxisSettings = new AxisSettings { deadZone = 0.1f }
+        };
 
         ApplyDefaultControlScheme();
 
-        _moveAction = _playerInput.actions["Move"];
-        _comboAttackAction = _playerInput.actions["Attack"];
-        _fireBallAction = _playerInput.actions["FireBall"];
-        _pauseAction = _playerInput.actions["Pause"];
+        // Déduire le deviceId depuis le playerId plutôt que IsGamepad()
+        // car le scheme n'est pas encore fiable à ce stade
+        string deviceId = playerId == "player2" ? "gamepad" : "keyboard_mouse";
+        Debug.Log($"[PIC] DeviceId déduit depuis playerId '{playerId}' : {deviceId}");
 
-        _actions[EAction.Move] = _moveAction;
+        _activeProfile = _saver.Load(deviceId);
+        Debug.Log($"[PIC] BindingOverrides chargés : '{_activeProfile.bindingOverridesJson}'");
+
+        if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
+        {
+            _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
+            Debug.Log($"[PIC] Overrides appliqués ✓");
+        }
+
+        _moveAction        = _playerInput.actions["Move"];
+        _comboAttackAction = _playerInput.actions["Attack"];
+        _fireBallAction    = _playerInput.actions["FireBall"];
+        _pauseAction       = _playerInput.actions["Pause"];
+
+        _actions[EAction.Move]        = _moveAction;
         _actions[EAction.ComboAttack] = _comboAttackAction;
-        _actions[EAction.FireBall] = _fireBallAction;
-        _actions[EAction.Pause] = _pauseAction;
+        _actions[EAction.FireBall]    = _fireBallAction;
+        _actions[EAction.Pause]       = _pauseAction;
     }
 
     private void ApplyDefaultControlScheme()
@@ -217,14 +229,15 @@ public class PlayerInputController : MonoBehaviour
 
     private void SaveProfile()
     {
-         if (_playerInput != null)
-        _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
+        if (_playerInput != null)
+            _activeProfile.bindingOverridesJson = _playerInput.actions.SaveBindingOverridesAsJson();
 
         string deviceId = IsGamepad() ? "gamepad" : "keyboard_mouse";
         _activeProfile.deviceId = deviceId;
         _saver.Save(_activeProfile);
 
-        // Sync avec InputManager
-        InputManager.Instance.SaveProfile(_activeProfile);
+        // Sync avec InputManager si disponible
+        if (InputManager.Instance != null)
+            InputManager.Instance.SaveProfile(_activeProfile);
     }
 }
