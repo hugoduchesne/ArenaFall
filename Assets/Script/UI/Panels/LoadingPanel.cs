@@ -27,7 +27,7 @@ public class LoadingPanel : BasePanel
         if (_labelStatus != null) _labelStatus.text = "Loading...";
         if (_progressBar != null) _progressBar.value = 0f;
 
-        var operation = SceneManager.LoadSceneAsync("Game");
+        var operation = SceneManager.LoadSceneAsync("Arena");
         operation.allowSceneActivation = false;
 
         while (operation.progress < 0.9f)

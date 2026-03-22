@@ -26,10 +26,11 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             .Initialize("player1", config.playerCount == 1 ? "any" : config.player1DeviceId);
         SetupPlayerCamera(p1, 1, config.playerCount);
         
+        /*respawn logic pls fix
         PlayerRespawn respawn1 = p1.GetComponent<PlayerRespawn>();
         if (respawn1 != null)
             respawn1.SetSpawnPoint(player1SpawnPosition, rotation);
-
+        */
         GameLoop.Instance?.RegistryPlayer(p1);
 
         if (config.playerCount >= 2)
@@ -43,10 +44,11 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             var listener = p2.GetComponentInChildren<AudioListener>();
             if (listener != null) listener.enabled = false;
             
+            /* --respawn logic pls fix
             PlayerRespawn respawn2 = p2.GetComponent<PlayerRespawn>();
             if (respawn2 != null)
-                respawn2.SetSpawnPoint(player2SpawnPosition, rotation);
-
+                respawn2.SetSpawnPoint(player2SpawnPosition, rotation);*/
+            
             GameLoop.Instance?.RegistryPlayer(p2);
         }
     }

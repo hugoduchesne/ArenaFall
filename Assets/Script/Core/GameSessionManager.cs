@@ -1,7 +1,5 @@
 using UnityEngine;
 
-public enum Difficulty { Normal, Hard }
-
 public class GameSessionConfig
 {
     public int playerCount        = 1;
