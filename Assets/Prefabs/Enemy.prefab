@@ -577,6 +577,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7556436969546343906}
+    - targetCorrespondingSourceObject: {fileID: 4787734284849576031, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8536495649529817307}
   m_SourcePrefab: {fileID: 100100000, guid: 2168ec5b709db7143a5b56353dd71ea8, type: 3}
 --- !u!4 &4349196085271882506 stripped
 Transform:
@@ -603,6 +606,8 @@ MonoBehaviour:
   Health: 100
   isDead: 0
   isAttacking: 0
+  damage: 10
+  detectionRange: 7
 --- !u!114 &8708481030590061988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -705,7 +710,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cd9827163965d94b97140d1a4b8f23b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeDetector
-  detectionRadius: 7
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 256
@@ -722,7 +726,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48235420a5b81bd4a9677589ae2b5b78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  detectionRange: 10
   detectionHeight: 0.3
   showDebugInfo: 1
   lineOfSightMask:
@@ -746,10 +749,23 @@ MonoBehaviour:
   - {fileID: 6339380988631163046}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.12
-  colorProperty: _BaseColor
-  emissionProperty: _EmissionColor
   useEmission: 1
   emissionIntensity: 1.5
+  hitColorProperty: _HitColor
+  hitBlendProperty: _HitBlend
+--- !u!114 &8536495649529817307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6045811006912326097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aadbab7cc1b849449a617f0e2ba641cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDifficulty
+  enemyInfo: {fileID: 395441585704927932}
 --- !u!1001 &5451141975850918416
 PrefabInstance:
   m_ObjectHideFlags: 0

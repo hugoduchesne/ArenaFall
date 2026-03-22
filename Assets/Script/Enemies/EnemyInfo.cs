@@ -5,7 +5,8 @@ public class EnemyInfo : MonoBehaviour
     [SerializeField] private int Health = 200;
     [SerializeField] private bool isDead = false;
     [SerializeField] private bool isAttacking = false;
-    [SerializeField] private static int damage = 10;
+    [SerializeField] private int damage = 10;
+    [SerializeField] private int detectionRange = 7;
     
     
     public int GetHealth() { return Health; }
@@ -19,4 +20,9 @@ public class EnemyInfo : MonoBehaviour
    public void SetIsAttacking(bool value) { isAttacking = value; }
    
    public int GetDamage() { return damage; }
+   
+   public void SetDamage(int value) { damage = value; }
+   
+   public int GetDetectionRange() { return detectionRange; }
+   public void SetDetectionRange(int value) { detectionRange = value; }
 }

@@ -1,32 +1,34 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class SpawnerEnemy : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform spawnPoint;
-    [SerializeField] private bool spawn;
-    
-    public UnityEvent OnSpawnEvent;
 
-    private void Update()
+    public void SpawnEnemy(Difficulty difficulty)
     {
-        if (spawn)
+        if (enemyPrefab == null || spawnPoint == null)
         {
-            spawn = false;
-            SpawnEnemy();
+            Debug.LogWarning($"{name} : enemyPrefab ou spawnPoint est null.");
+            return;
+        }
+
+        GameObject enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+
+        if (GameLoop.Instance != null)
+        {
+            enemy.transform.SetParent(GameLoop.Instance.transform);
+            GameLoop.Instance.RegistryEnemy(enemy);
+        }
+
+        EnemyDifficulty enemyDifficulty = enemy.GetComponent<EnemyDifficulty>();
+        if (enemyDifficulty != null)
+        {
+            enemyDifficulty.ApplyDifficulty(difficulty);
+        }
+        else
+        {
+            Debug.LogWarning($"{enemy.name} n'a pas de composant EnemyDifficulty.");
         }
     }
-    
-    private void Awake()
-    {
-        OnSpawnEvent.AddListener(SpawnEnemy);
-    }
-
-    private void SpawnEnemy()
-    {
-        Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
-    }
-    
-    
 }

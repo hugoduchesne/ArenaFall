@@ -53,6 +53,7 @@ public class EnemyHealtManager : MonoBehaviour, IDamageable
             behaviorAgent.enabled = false;
 
         Debug.Log($"{gameObject.name} died");
+        GameLoop.Instance.UnregistryEnemy(gameObject);
     }
     
     private void DisableColliders()
