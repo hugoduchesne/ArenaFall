@@ -75,13 +75,23 @@ public class PlayerInputController : MonoBehaviour
         ApplyDefaultControlScheme();
 
         // Charger le profil sauvegardé (keybinds + axis settings)
-        _activeProfile = _saver.Load(_deviceId);
-        Debug.Log($"[PIC] '{playerId}' ({_deviceId}) — overrides : '{_activeProfile.bindingOverridesJson}'");
+        string profileToLoad = _deviceId == "any"
+            ? GameSessionManager.Instance.Config.player1DeviceId
+            : _deviceId;
+
+        _activeProfile = _saver.Load(profileToLoad);
 
         if (!string.IsNullOrEmpty(_activeProfile.bindingOverridesJson))
-        {
             _playerInput.actions.LoadBindingOverridesFromJson(_activeProfile.bindingOverridesJson);
-            Debug.Log($"[PIC] Overrides appliqués ✓");
+
+        // En mode "any", charger aussi les overrides de l'autre device
+        if (_deviceId == "any")
+        {
+            string otherDeviceId = profileToLoad == "keyboard_mouse" ? "gamepad" : "keyboard_mouse";
+            var otherProfile = _saver.Load(otherDeviceId);
+
+            if (!string.IsNullOrEmpty(otherProfile.bindingOverridesJson))
+                _playerInput.actions.LoadBindingOverridesFromJson(otherProfile.bindingOverridesJson);
         }
 
         // Référencer les actions
@@ -105,7 +115,7 @@ public class PlayerInputController : MonoBehaviour
             else
                 Debug.LogWarning("[PIC] Aucun gamepad connecté !");
         }
-        else
+        else if (_deviceId == "keyboard_mouse")
         {
             if (Keyboard.current != null && Mouse.current != null)
                 _playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Keyboard.current, Mouse.current);

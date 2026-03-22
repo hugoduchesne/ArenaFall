@@ -23,7 +23,7 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
 
         var p1 = Instantiate(playerPrefab, player1SpawnPosition, rot);
         p1.GetComponent<PlayerInputController>()
-          .Initialize("player1", config.player1DeviceId);
+            .Initialize("player1", config.playerCount == 1 ? "any" : config.player1DeviceId);
         SetupPlayerCamera(p1, 1, config.playerCount);
 
         if (config.playerCount >= 2)
