@@ -19,7 +19,7 @@ public class PlayerAttacks : MonoBehaviour
     
     void Update()
     {
-        
+        if (_playerInfo.IsDead()) return;
         HandleComboAttack();
     }
 

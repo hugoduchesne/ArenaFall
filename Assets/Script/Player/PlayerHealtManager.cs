@@ -32,8 +32,19 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
     {
         _playerInfo.SetHealth(0);
         _playerInfo.SetIsDead(true);
-        // Ajouter dead screen UI
         Debug.Log($"{gameObject.name} died");
+        ResetAnimationsOnDeath();
+        
+        GameLoop.Instance.UnregistryPlayer(gameObject);
+    }
+    
+    private void ResetAnimationsOnDeath()
+    {
+        Animator animator = GetComponentInChildren<Animator>();
+        if (animator == null) return;
+
+        animator.SetFloat("Speed", 0f);
+        animator.SetBool("IsMoving", false);
     }
     
     

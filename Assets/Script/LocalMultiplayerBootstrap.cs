@@ -39,6 +39,8 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             );
 
             SetupPlayerCamera(p1, 1, playerCount);
+            
+            GameLoop.Instance?.RegistryPlayer(p1);
         }
 
         if (playerCount >= 2)
@@ -50,6 +52,8 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             );
 
             SetupPlayerCamera(p2, 2, playerCount);
+            
+            GameLoop.Instance?.RegistryPlayer(p2);
         }
     }
 

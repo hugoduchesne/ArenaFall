@@ -13,6 +13,7 @@ public class GameLoop : MonoBehaviour
     public static GameLoop Instance;
     
     private List<GameObject> _enemies = new List<GameObject>();
+    private List<GameObject> _player = new List<GameObject>();
     private int _currentRound;
     private bool _isTransitioning = false; //lock au cas ou bug
     
@@ -30,13 +31,30 @@ public class GameLoop : MonoBehaviour
         
         if (spawners.Count == 0)
         {
-            spawners.AddRange(FindObjectsOfType<SpawnerEnemy>());
+            spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
+        
+        if(_player.Count == 0) Debug.Log("impossible number of players at start");
+        
     }
 
     private void Start()
     {
         StartRound();
+    }
+
+    public void RegistryPlayer(GameObject player)
+    {
+        if (player != null && !_player.Contains(player))
+        {
+            _player.Add(player);
+        }
+    }
+
+    public void UnregistryPlayer(GameObject player)
+    {
+        //Pourrait afficher UI ici de mort d'un joueur
+        //ne jamais remove un player de la liste
     }
     
     
