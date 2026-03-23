@@ -443,6 +443,11 @@ MonoBehaviour:
   projectileSpawnPoint: {fileID: 8665568184035431113}
   fireRange: 10
   delayToFire: 0.3
+  maxChargeDuration: 1.5
+  maxScaleMultiplier: 2
+  maxDamageMultiplier: 2
+  chargePreviewPrefab: {fileID: 3226506910322988314, guid: 602a31d4eeee78c4facd1ccc0a0de45f, type: 3}
+  previewOffset: {x: 0, y: 2, z: 0}
   targetRange: 15
   enemyLayer:
     serializedVersion: 2
