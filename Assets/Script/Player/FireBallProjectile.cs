@@ -12,11 +12,19 @@ public class FireBallProjectile : MonoBehaviour
     private Transform _target;
     private SphereCollider _collider;
 
+    private float _damageMultiplier = 1f;
+    private float _scaleMultiplier = 1f;
+
+    private Vector3 _baseScale;
+    private float _baseColliderRadius;
+
     private readonly HashSet<IDamageable> _alreadyHit = new();
 
     private void Awake()
     {
         _collider = GetComponent<SphereCollider>();
+        _baseScale = transform.localScale;
+        _baseColliderRadius = _collider.radius;
     }
 
     private void Start()
@@ -24,10 +32,21 @@ public class FireBallProjectile : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    public void Initialize(Transform target, PlayerInfo ownerPlayerInfo)
+    public void Initialize(
+        Transform target,
+        PlayerInfo ownerPlayerInfo,
+        float damageMultiplier = 1f,
+        float scaleMultiplier = 1f
+    )
     {
         _target = target;
         _ownerPlayerInfo = ownerPlayerInfo;
+
+        _damageMultiplier = Mathf.Clamp(damageMultiplier, 1f, 2f);
+        _scaleMultiplier = Mathf.Clamp(scaleMultiplier, 1f, 2f);
+
+        transform.localScale = _baseScale * _scaleMultiplier;
+        _collider.radius = _baseColliderRadius * _scaleMultiplier;
     }
 
     private void Update()
@@ -70,8 +89,6 @@ public class FireBallProjectile : MonoBehaviour
 
         if (!isEnemy)
         {
-            Debug.Log(other.gameObject.layer);
-            Debug.Log(other.gameObject.name);
             DestroyProjectile();
             return;
         }
@@ -91,17 +108,18 @@ public class FireBallProjectile : MonoBehaviour
 
         _alreadyHit.Add(damageable);
 
-        int damage = _ownerPlayerInfo != null ? _ownerPlayerInfo.GetFireBallDamage() : 0;
+        int baseDamage = _ownerPlayerInfo != null ? _ownerPlayerInfo.GetFireBallDamage() : 0;
+        int finalDamage = Mathf.RoundToInt(baseDamage * _damageMultiplier);
+
         GameObject attacker = _ownerPlayerInfo != null ? _ownerPlayerInfo.gameObject : null;
 
         DamageInfo damageInfo = DamageInfo.NewDamageInfo(
-            damage,
+            finalDamage,
             transform.position,
             attacker
         );
 
         damageable.TakeDamage(damageInfo);
-        
         return true;
     }
 
