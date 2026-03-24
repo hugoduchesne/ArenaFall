@@ -14,31 +14,31 @@ public class PlayerAttacks : MonoBehaviour
         _playerInfo = GetComponent<PlayerInfo>();
         _animator = GetComponentInChildren<Animator>();
     }
-    
-    
-    
+
+
+
     void Update()
     {
-        if (_playerInfo.IsDead()) return;
+        if (_playerInfo.IsDead() || GameSessionManager.Instance.State != GameState.Playing) return;
         HandleComboAttack();
     }
 
     private void HandleComboAttack()
     {
         if (_playerInfo.GetIsAttacking()) return;
-        
+
         if (_input.IsDown(EAction.ComboAttack))
         {
             Debug.Log("Attack start");
             _animator.SetTrigger(AttackHash);
-            
+
         }
     }
 
     public void StartAttack()
     {
         if (_playerInfo.GetIsAttacking()) return;
-        
+
         _playerInfo.SetIsAttacking(true);
     }
 

@@ -51,11 +51,10 @@ public class InputManager : MonoBehaviour
             moveAxisSettings = new AxisSettings { deadZone = 0.1f }
         };
 
-        // Reset le RebindController du device
         if (_rebindControllers.TryGetValue(deviceId, out var rc) && rc != null)
         {
             Destroy(rc.gameObject);
-            _rebindControllers.Remove(deviceId);
+            _rebindControllers.Remove(deviceId); // ← important, forcer recréation
         }
 
         Debug.Log($"Profile reset: {deviceId}");
@@ -130,6 +129,9 @@ public class InputManager : MonoBehaviour
     {
         if (_rebindControllers.ContainsKey(deviceId) && _rebindControllers[deviceId] != null)
             return;
+
+        // Recharger le profil frais depuis PlayerPrefs
+        _profiles[deviceId] = Load(deviceId);
 
         var go = new GameObject($"RebindController_{deviceId}");
         go.transform.SetParent(transform);
