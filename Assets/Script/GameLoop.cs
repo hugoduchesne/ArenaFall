@@ -40,6 +40,13 @@ public class GameLoop : MonoBehaviour
 
     private void Start()
     {
+        StartCoroutine(StartWithDelay());
+    }
+
+    private IEnumerator StartWithDelay()
+    {
+        // Attendre un frame pour que tous les autres Start() s'exécutent
+        yield return null;
         StartRound();
     }
 
@@ -144,8 +151,6 @@ public class GameLoop : MonoBehaviour
 
         ++_currentRound;
         StartRound();
-
-
     }
 
     private void SpawnEnemies(int amount)
