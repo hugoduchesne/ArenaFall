@@ -5,7 +5,7 @@
     <ui:VisualElement name="overlay">
         <ui:VisualElement name="container">
             <ui:Label text="GAME OVER" name="label-title" class="label-menu"/>
-            <ui:Label text="" name="label-subtitle"/>
+            <ui:Label text="" name="label-subtitle" class="subtitle"/>
             <ui:Button text="Main Menu" name="btn-main-menu" focusable="true" tabindex="0" class="btn btn-menu"/>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -13,4 +13,7 @@
     min-width: 300px;
 }
 
-
+.subtitle {
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text);
+}

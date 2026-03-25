@@ -8,6 +8,7 @@ public class GameOverPanel : BasePanel
 
     private Label _titleLabel;
     private Label _subtitleLabel;
+    private bool _victory;
 
     private void OnEnable()
     {
@@ -19,7 +20,6 @@ public class GameOverPanel : BasePanel
         var btnMainMenu = root.Q<Button>("btn-main-menu");
         btnMainMenu.clicked += OnMainMenu;
 
-        // Focus automatique sur le bouton quand le panel s'affiche
         root.schedule.Execute(() =>
         {
             btnMainMenu?.Focus();
@@ -28,11 +28,7 @@ public class GameOverPanel : BasePanel
 
     public void Setup(bool victory)
     {
-        if (_titleLabel != null)
-            _titleLabel.text = victory ? "VICTORY!" : "GAME OVER";
-
-        if (_subtitleLabel != null)
-            _subtitleLabel.text = victory ? "You survived all rounds!" : "You have been defeated.";
+        _victory = victory;
     }
 
     private void OnMainMenu()
@@ -49,8 +45,14 @@ public class GameOverPanel : BasePanel
 
     protected override void OnShow()
     {
-        // Geler le jeu
         Time.timeScale = 0f;
+
+        // Appliquer ici — les labels sont garantis initialisés
+        if (_titleLabel != null)
+            _titleLabel.text = _victory ? "VICTORY!" : "GAME OVER";
+
+        if (_subtitleLabel != null)
+            _subtitleLabel.text = _victory ? "You survived all rounds!" : "You have been defeated.";
     }
 
     protected override void OnHide()
