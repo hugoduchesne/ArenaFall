@@ -70,7 +70,6 @@ public class GameSessionManager : MonoBehaviour
     public void QuitToMainMenu()
     {
         Time.timeScale = 0f;
-        // SceneManager.UnloadSceneAsync("Arena");
     }
 
     public void NotifyPlayersReady()

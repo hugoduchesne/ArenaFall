@@ -171,6 +171,8 @@
     border-color: var(--color-primary);
 }
 
+/* ─── AXIS ROW ───────────────────────────────────────────────────── */
+
 .axis-row {
     flex-direction: row;
     align-items: center;
@@ -183,10 +185,94 @@
     color: var(--color-text-on-primary);
 }
 
+.axis-row--hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
 .axis-label {
     font-size: var(--font-size-md);
     flex-grow: 1;
 }
+
+/* ─── TOGGLE ────────────────────────────────────────────────────── */
+
+.unity-toggle__input {
+    align-items: center;
+    justify-content: center;
+}
+
+.unity-toggle__checkmark {
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-surface);
+    border-width: var(--border-size);
+    border-color: var(--color-border);
+    border-radius: 0;
+}
+
+.unity-toggle:checked .unity-toggle__checkmark {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.axis-row--hover .unity-toggle__checkmark, .axis-row:focus .unity-toggle__checkmark {
+    background-color: var(--color-text-on-primary);
+    border-color: var(--color-text-on-primary);
+}
+
+.axis-row--hover .unity-toggle:checked .unity-toggle__checkmark, .axis-row:focus .unity-toggle:checked .unity-toggle__checkmark {
+    background-color: var(--color-text-on-primary);
+    border-color: var(--color-primary);
+    -unity-background-image-tint-color: var(--color-primary);
+}
+
+/* ─── SLIDER ────────────────────────────────────────────────────── */
+
+.unity-base-slider--horizontal {
+    min-width: 120px;
+    margin: 0;
+}
+
+.unity-base-slider__drag-container {
+    height: 20px;
+    align-items: center;
+}
+
+.unity-base-slider__tracker {
+    height: 4px;
+    background-color: var(--color-surface);
+    border-width: var(--border-size);
+    border-color: var(--color-border);
+    border-radius: 0;
+    margin: 0;
+}
+
+.unity-base-slider__progress {
+    height: 4px;
+    background-color: var(--color-primary);
+    border-radius: 0;
+}
+
+.unity-base-slider__dragger {
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-primary);
+    border-width: 0;
+    border-radius: 0;
+    top: 15px;
+    left: 0;
+}
+
+.axis-row--hover .unity-base-slider__dragger, .axis-row:focus .unity-base-slider__dragger {
+    background-color: var(--color-text);
+}
+
+.unity-base-slider__label {
+    display: none;
+}
+
+/* ─── INFO PANEL ─────────────────────────────────────────────────── */
 
 .info-title {
     font-size: var(--font-size-lg);
