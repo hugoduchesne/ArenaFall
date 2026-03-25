@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class GameOverPanel : BasePanel
 {
@@ -36,15 +37,14 @@ public class GameOverPanel : BasePanel
 
     private void OnMainMenu()
     {
-        // Réinitialiser l'état complètement — pas de Continue possible
         GameSessionManager.Instance.SetState(GameState.None);
+        Time.timeScale = 1f;
 
-        var arenaScene = UnityEngine.SceneManagement.SceneManager
-            .GetSceneByName("Arena");
+        Hide();
+
+        var arenaScene = UnityEngine.SceneManagement.SceneManager.GetSceneByName("Arena");
         if (arenaScene.isLoaded)
             UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync("Arena");
-
-        UIManager.Instance.GoToRoot("home");
     }
 
     protected override void OnShow()
