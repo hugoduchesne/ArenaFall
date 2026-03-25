@@ -15,6 +15,17 @@ public class PausePanel : BasePanel
         root.Q<Button>("btn-quit").clicked += OnQuitToMainMenu;
     }
 
+    protected override void OnShow()
+    {
+        var root = GetComponent<UIDocument>().rootVisualElement;
+
+        // Attendre un frame pour que UI Toolkit soit prêt
+        root.schedule.Execute(() =>
+        {
+            root.Q<Button>("btn-resume")?.Focus();
+        }).StartingIn(50);
+    }
+
     private void OnResume()
     {
         GameSessionManager.Instance.ResumeGame();

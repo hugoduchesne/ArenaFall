@@ -1,13 +1,13 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/Styles/Pause.uss?fileID=7433441132597879392&amp;guid=4f7cb710a0cf35c4ea755645cd250298&amp;type=3#Pause"/>
+    <Style src="project://database/Assets/UI/Styles/pause.uss?fileID=7433441132597879392&amp;guid=4f7cb710a0cf35c4ea755645cd250298&amp;type=3#pause"/>
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
     <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
-    <ui:VisualElement name="pause-overlay">
-        <ui:VisualElement name="pause-container" style="width: 30%; height: 100%; justify-content: center; min-width: 300px;">
+    <ui:VisualElement name="overlay">
+        <ui:VisualElement name="container" style="width: 30%; height: 100%; justify-content: center; min-width: 300px;">
             <ui:Label text="PAUSED" name="pause-title" class="label-menu"/>
-            <ui:Button text="RESUME" name="btn-resume" class="btn btn-menu"/>
-            <ui:Button text="SETTINGS" name="btn-settings" class="btn btn-menu"/>
-            <ui:Button text="EXIT" name="btn-quit" class="btn btn-menu"/>
+            <ui:Button text="RESUME" name="btn-resume" focusable="true" tabindex="0" class="btn btn-menu"/>
+            <ui:Button text="SETTINGS" name="btn-settings" focusable="true" tabindex="1" class="btn btn-menu"/>
+            <ui:Button text="EXIT" name="btn-quit" focusable="true" tabindex="2" class="btn btn-menu"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

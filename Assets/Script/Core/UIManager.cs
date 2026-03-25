@@ -56,8 +56,14 @@ public class UIManager : MonoBehaviour
 
         _navigationStack.Clear();
 
-        if (scene.name == "Arena" && GameSessionManager.Instance.State == GameState.Paused)
-            ShowPanel("main-menu");
+        if (scene.name == "Arena")
+        {
+            if (GameSessionManager.Instance.State == GameState.Paused)
+                ShowPanel("main-menu");
+            else if (GameSessionManager.Instance.State == GameState.None
+                    && !GameSessionManager.Instance.IsRestarting)
+                ShowPanel("home");
+        }
 
         Debug.Log($"[UIManager] Scène déchargée : {scene.name}");
     }
@@ -102,5 +108,10 @@ public class UIManager : MonoBehaviour
         while (_navigationStack.Count > 0)
             _navigationStack.Pop().Hide();
         ShowPanel(rootId);
+    }
+
+    public BasePanel GetPanel(string id)
+    {
+        return _panels.TryGetValue(id, out var panel) ? panel : null;
     }
 }

@@ -35,10 +35,7 @@
             </ui:VisualElement>
             <ui:VisualElement name="step-difficulty" class="config-step" style="display: none;">
                 <ui:Label text="Select difficulty" name="title" class="config-step-title"/>
-                <ui:VisualElement name="btn-group" class="config-btn-group">
-                    <ui:Button text="Normal" name="btn-difficulty-normal" class="btn" style="aspect-ratio: auto;"/>
-                    <ui:Button text="Hard" name="btn-difficulty-hard" class="btn" style="aspect-ratio: auto;"/>
-                </ui:VisualElement>
+                <ui:VisualElement name="btn-group" class="config-btn-group"/>
             </ui:VisualElement>
             <ui:VisualElement name="footer" class="config-footer" style="flex-shrink: 0;">
                 <ui:Button text="Back" name="btn-back" class="btn"/>

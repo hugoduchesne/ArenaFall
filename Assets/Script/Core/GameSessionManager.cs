@@ -15,7 +15,10 @@ public class GameSessionManager : MonoBehaviour
 
     public GameSessionConfig Config { get; private set; }
     public GameState State { get; private set; } = GameState.None;
+    public bool IsRestarting { get; private set; } = false;
+
     public event System.Action OnPlayersReady;
+    public event System.Action<GameState> OnStateChanged;
 
     private void Awake()
     {
@@ -39,7 +42,8 @@ public class GameSessionManager : MonoBehaviour
     {
         State = state;
         Time.timeScale = state == GameState.Playing ? 1f :
-                         state == GameState.None    ? 1f : 0f;
+                        state == GameState.None    ? 1f : 0f;
+        OnStateChanged?.Invoke(state);
         Debug.Log($"GameState → {state} (timeScale={Time.timeScale})");
     }
 
@@ -75,6 +79,11 @@ public class GameSessionManager : MonoBehaviour
     public void NotifyPlayersReady()
     {
         OnPlayersReady?.Invoke();
+    }
+
+    public void SetRestarting(bool value)
+    {
+        IsRestarting = value;
     }
 }
 

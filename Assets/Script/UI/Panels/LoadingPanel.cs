@@ -75,6 +75,7 @@ public class LoadingPanel : BasePanel
         Debug.Log($"[Loading] Joueurs prêts !");
 
         yield return new WaitForSeconds(0.2f);
+        GameSessionManager.Instance.SetRestarting(false);
         Hide();
     }
 }

@@ -7,6 +7,8 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager Instance { get; private set; }
 
+    public event System.Action<ControlProfile> OnProfileSaved;
+
     [SerializeField] private InputActionAsset inputActionAsset;
 
     private readonly Dictionary<string, ControlProfile> _profiles = new();
@@ -38,6 +40,7 @@ public class InputManager : MonoBehaviour
         string key = "input_profile_" + profile.deviceId;
         PlayerPrefs.SetString(key, JsonUtility.ToJson(profile));
         PlayerPrefs.Save();
+        OnProfileSaved?.Invoke(profile);
         Debug.Log($"Profil sauvegardé : {profile.deviceId}");
     }
 
