@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameSessionConfig
 {
@@ -13,6 +14,8 @@ public class GameSessionManager : MonoBehaviour
     public static GameSessionManager Instance { get; private set; }
 
     public GameSessionConfig Config { get; private set; }
+    public GameState State { get; private set; } = GameState.None;
+    public event System.Action OnPlayersReady;
 
     private void Awake()
     {
@@ -20,9 +23,7 @@ public class GameSessionManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // Config fraîche à chaque lancement — pas de sauvegarde
         Config = new GameSessionConfig();
-
         Debug.Log("GameSessionManager chargé ✓");
     }
 
@@ -33,4 +34,47 @@ public class GameSessionManager : MonoBehaviour
                   $"P1: {config.player1DeviceId}, " +
                   $"Difficulty: {config.difficulty}");
     }
+
+    public void SetState(GameState state)
+    {
+        State = state;
+        Time.timeScale = state == GameState.Playing ? 1f :
+                         state == GameState.None    ? 1f : 0f;
+        Debug.Log($"GameState → {state} (timeScale={Time.timeScale})");
+    }
+
+    public void StartGame()
+    {
+        SetState(GameState.Playing);
+
+        var mainCam = Camera.main;
+        if (mainCam != null)
+        {
+            var listener = mainCam.GetComponent<AudioListener>();
+            if (listener != null) listener.enabled = false;
+        }
+    }
+
+    public void PauseGame()
+    {
+        if (State == GameState.Playing)
+            SetState(GameState.Paused);
+    }
+
+    public void ResumeGame()
+    {
+        if (State == GameState.Paused)
+            SetState(GameState.Playing);
+    }
+
+    public void QuitToMainMenu()
+    {
+        Time.timeScale = 0f;
+    }
+
+    public void NotifyPlayersReady()
+    {
+        OnPlayersReady?.Invoke();
+    }
 }
+

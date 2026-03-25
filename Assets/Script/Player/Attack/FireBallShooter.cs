@@ -52,7 +52,7 @@ public class FireBallShooter : MonoBehaviour
 
     private void Update()
     {
-        if (_playerInfo.IsDead())
+        if (_playerInfo.IsDead() || GameSessionManager.Instance.State != GameState.Playing)
         {
             CancelCharge();
             return;

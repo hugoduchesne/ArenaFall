@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator _animator;
     private PlayerInfo _playerInfo;
     private Rigidbody _rb;
-    
+
     [SerializeField] private Transform visual;
 
     private Vector2 _lastMoveDirection = Vector2.down;
@@ -23,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (_playerInfo.IsDead()) return;
+        if (_playerInfo.IsDead() || GameSessionManager.Instance.State != GameState.Playing) return;
         HandleMovement();
     }
 
@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
             UpdateAnimator(false, _lastMoveDirection);
             return;
         }
-        
+
         Vector2 input = _input.GetMove();
         bool isMoving = input.sqrMagnitude > 0.0001f;
 

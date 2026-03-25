@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -13,6 +14,52 @@ public class UIManager : MonoBehaviour
         if (Instance != null) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
+    }
+
+    private void Start()
+    {
+        ShowPanel("home");
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode == LoadSceneMode.Additive)
+        {
+            Debug.Log($"[UIManager] Scène additive chargée : {scene.name}");
+            return;
+        }
+
+        _navigationStack.Clear();
+
+        Debug.Log($"[UIManager] Scène chargée : {scene.name}");
+    }
+
+    private void OnSceneUnloaded(Scene scene)
+    {
+        var keysToRemove = new List<string>();
+        foreach (var kvp in _panels)
+        {
+            if (kvp.Value == null)
+                keysToRemove.Add(kvp.Key);
+        }
+        foreach (var key in keysToRemove)
+            _panels.Remove(key);
+
+        _navigationStack.Clear();
+
+        if (scene.name == "Arena" && GameSessionManager.Instance.State == GameState.Paused)
+            ShowPanel("main-menu");
+
+        Debug.Log($"[UIManager] Scène déchargée : {scene.name}");
     }
 
     public void RegisterPanel(string id, BasePanel panel)
@@ -35,6 +82,12 @@ public class UIManager : MonoBehaviour
         var next = _panels[id];
         _navigationStack.Push(next);
         next.Show();
+    }
+
+    public void HidePanel(string id)
+    {
+        if (!_panels.ContainsKey(id)) return;
+        _panels[id].Hide();
     }
 
     public void GoBack()

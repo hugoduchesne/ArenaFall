@@ -9,6 +9,7 @@ public class LoadingPanel : BasePanel
 
     private ProgressBar _progressBar;
     private Label _labelStatus;
+    private bool _playersReady = false;
 
     private void OnEnable()
     {
@@ -19,6 +20,8 @@ public class LoadingPanel : BasePanel
 
     protected override void OnShow()
     {
+        _playersReady = false;
+        GameSessionManager.Instance.OnPlayersReady += () => _playersReady = true;
         StartCoroutine(LoadGameScene());
     }
 
@@ -27,13 +30,37 @@ public class LoadingPanel : BasePanel
         if (_labelStatus != null) _labelStatus.text = "Loading...";
         if (_progressBar != null) _progressBar.value = 0f;
 
-        var operation = SceneManager.LoadSceneAsync("Arena");
-        operation.allowSceneActivation = false;
+        yield return null;
+        yield return null;
 
-        while (operation.progress < 0.9f)
+        // Décharger Arena si déjà chargée (cas Restart)
+        var arenaScene = SceneManager.GetSceneByName("Arena");
+        if (arenaScene.isLoaded)
+        {
+            var unload = SceneManager.UnloadSceneAsync("Arena");
+            while (!unload.isDone)
+            {
+                if (_progressBar != null)
+                    _progressBar.value = unload.progress * 50f;
+                yield return null;
+            }
+        }
+
+        // Charger Arena en additif
+        var load = SceneManager.LoadSceneAsync("Arena", LoadSceneMode.Additive);
+        load.allowSceneActivation = false;
+
+        // Définir Arena comme scène active dès qu'elle est chargée
+        load.completed += _ =>
+        {
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName("Arena"));
+            Debug.Log($"[Loading] Scène active : {SceneManager.GetActiveScene().name}");
+        };
+
+        while (load.progress < 0.9f)
         {
             if (_progressBar != null)
-                _progressBar.value = operation.progress * 100f;
+                _progressBar.value = 50f + load.progress * 50f;
             yield return null;
         }
 
@@ -42,6 +69,12 @@ public class LoadingPanel : BasePanel
 
         yield return new WaitForSeconds(0.5f);
 
-        operation.allowSceneActivation = true;
+        load.allowSceneActivation = true;
+
+        yield return new WaitUntil(() => _playersReady);
+        Debug.Log($"[Loading] Joueurs prêts !");
+
+        yield return new WaitForSeconds(0.2f);
+        Hide();
     }
 }

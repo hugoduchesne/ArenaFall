@@ -16,6 +16,6 @@ public class Bootstrap : MonoBehaviour
         Instantiate(inputManagerPrefab);
         Instantiate(gameSessionManagerPrefab);
 
-        yield return SceneManager.LoadSceneAsync("MainMenu");
+        yield break;
     }
 }

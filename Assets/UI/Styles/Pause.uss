@@ -1,0 +1,16 @@
+#pause-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+#pause-container {
+    padding: var(--spacing-xl);
+    align-items: center;
+    min-width: 300px;
+}
+
+
