@@ -5,9 +5,9 @@
     <ui:VisualElement name="pause-overlay">
         <ui:VisualElement name="pause-container" style="width: 30%; height: 100%; justify-content: center; min-width: 300px;">
             <ui:Label text="PAUSED" name="pause-title" class="label-menu"/>
-            <ui:Button text="RESUME" name="btn-resume" class="btn btn-menu"/>
-            <ui:Button text="SETTINGS" name="btn-settings" class="btn btn-menu"/>
-            <ui:Button text="EXIT" name="btn-quit" class="btn btn-menu"/>
+            <ui:Button text="RESUME" name="btn-resume" class="btn btn-menu" focusable="true" tabindex="0"/>
+            <ui:Button text="SETTINGS" name="btn-settings" class="btn btn-menu" focusable="true" tabindex="1"/>
+            <ui:Button text="EXIT" name="btn-quit" class="btn btn-menu" focusable="true" tabindex="2"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
