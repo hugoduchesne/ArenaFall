@@ -1,11 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
     <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
+    <Style src="project://database/Assets/UI/Styles/wave.uss?fileID=7433441132597879392&amp;guid=4a6dfce7f987f404fb999420e5cff43d&amp;type=3#wave"/>
     <ui:VisualElement name="wave-hud">
         <ui:VisualElement name="wave-progress-container">
-            <ui:Label text="WAVE" name="wave-label" />
-            <ui:ProgressBar name="wave-progress" />
+            <ui:Label text="WAVE" name="wave-label"/>
+            <ui:ProgressBar name="wave-progress"/>
         </ui:VisualElement>
-        <ui:Label text="" name="wave-announcement" />
+        <ui:Label text="" name="wave-announcement"/>
     </ui:VisualElement>
 </ui:UXML>
