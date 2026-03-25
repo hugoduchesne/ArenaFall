@@ -11,12 +11,12 @@ public class GameLoop : MonoBehaviour
     [SerializeField] private float timeBetweenRounds = 3f;
 
     public static GameLoop Instance;
-    
+
     private List<GameObject> _enemies = new List<GameObject>();
     private List<GameObject> _player = new List<GameObject>();
     private int _currentRound;
     private bool _isTransitioning = false; //lock au cas ou bug
-    
+
 
     private void Awake()
     {
@@ -25,15 +25,15 @@ public class GameLoop : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        
+
         Instance = this;
         _currentRound = 1;
-        
+
         if (spawners.Count == 0)
         {
             spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
-        
+
     }
 
     private void Start()
@@ -51,16 +51,29 @@ public class GameLoop : MonoBehaviour
 
     public void UnregistryPlayer(GameObject player)
     {
-        //Pourrait afficher UI ici de mort d'un joueur
-        //ne jamais remove un player de la liste
+        // Vérifier si tous les joueurs sont morts
+        bool allDead = true;
+        foreach (var p in _player)
+        {
+            if (p == null) continue;
+            var info = p.GetComponent<PlayerInfo>();
+            if (info != null && !info.IsDead())
+            {
+                allDead = false;
+                break;
+            }
+        }
+
+        if (allDead)
+            TriggerGameOver();
     }
-    
-    
+
+
     public void RegistryEnemy(GameObject e)
     {
         _enemies.Add(e);
     }
-    
+
     public void UnregistryEnemy(GameObject e)
     {
         _enemies.Remove(e);
@@ -70,22 +83,22 @@ public class GameLoop : MonoBehaviour
             StartCoroutine(NextRoundRoutine());
         }
     }
-    
+
     private IEnumerator NextRoundRoutine()
     {
         Debug.Log("Round terminé !");
-        
+
         ShowRoundEndUI();
 
         yield return new WaitForSeconds(timeBetweenRounds);
-        
+
         HideRoundEndUI();
-        
+
 
         foreach (GameObject player in _player)
         {
             if (player == null) continue;
-            
+
             PlayerInfo playerInfo = player.GetComponent<PlayerInfo>();
             PlayerRespawn playerRespawn = player.GetComponent<PlayerRespawn>();
             if (playerRespawn != null && playerInfo != null && playerInfo.IsDead())
@@ -97,7 +110,7 @@ public class GameLoop : MonoBehaviour
         StartNextRound();
         _isTransitioning = false;
     }
-    
+
     private void ShowRoundEndUI()
     {
         // met tes choses de ui icite
@@ -109,8 +122,8 @@ public class GameLoop : MonoBehaviour
         // hide tes choses de ui icite
         Debug.Log("Cacher UI");
     }
-    
-    
+
+
     private void StartRound()
     {
 
@@ -126,13 +139,13 @@ public class GameLoop : MonoBehaviour
             EndGameLoop();
             return;
         }
-        
+
         ++_currentRound;
         StartRound();
-        
-        
+
+
     }
-    
+
     private void SpawnEnemies(int amount)
     {
         if (spawners.Count == 0)
@@ -150,6 +163,24 @@ public class GameLoop : MonoBehaviour
 
     private void EndGameLoop()
     {
-        Debug.Log("Game Over");
+        Debug.Log("Game Over — Victory !");
+        ShowGameOverUI(victory: true);
+    }
+
+    public void TriggerGameOver()
+    {
+        if (_isTransitioning) return;
+        _isTransitioning = true;
+        ShowGameOverUI(victory: false);
+    }
+
+    private void ShowGameOverUI(bool victory)
+    {
+        GameSessionManager.Instance.SetState(GameState.GameOver);
+
+        var panel = UIManager.Instance.GetPanel("game-over") as GameOverPanel;
+        if (panel != null) panel.Setup(victory);
+
+        UIManager.Instance.ShowPanel("game-over");
     }
 }

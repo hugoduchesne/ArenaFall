@@ -103,4 +103,9 @@ public class UIManager : MonoBehaviour
             _navigationStack.Pop().Hide();
         ShowPanel(rootId);
     }
+
+    public BasePanel GetPanel(string id)
+    {
+        return _panels.TryGetValue(id, out var panel) ? panel : null;
+    }
 }
