@@ -60,7 +60,8 @@ public class UIManager : MonoBehaviour
         {
             if (GameSessionManager.Instance.State == GameState.Paused)
                 ShowPanel("main-menu");
-            else if (GameSessionManager.Instance.State == GameState.None)
+            else if (GameSessionManager.Instance.State == GameState.None
+                    && !GameSessionManager.Instance.IsRestarting)
                 ShowPanel("home");
         }
 

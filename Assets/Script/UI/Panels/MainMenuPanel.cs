@@ -58,6 +58,7 @@ public class MainMenuPanel : BasePanel
 
     private void OnRestart()
     {
+        GameSessionManager.Instance.SetRestarting(true);
         GameSessionManager.Instance.SetState(GameState.None);
         var arenaScene = SceneManager.GetSceneByName("Arena");
         if (arenaScene.isLoaded)

@@ -12,6 +12,8 @@ public class GameLoop : MonoBehaviour
 
     public static GameLoop Instance;
 
+    public event System.Action<int, int> OnWaveChanged;
+
     private List<GameObject> _enemies = new List<GameObject>();
     private List<GameObject> _player = new List<GameObject>();
     private int _currentRound;
@@ -128,7 +130,7 @@ public class GameLoop : MonoBehaviour
     {
 
         Debug.Log($"Round {_currentRound} started with {baseEnemiesPerRound} enemies.");
-
+        OnWaveChanged?.Invoke(_currentRound, maxNumberOfRounds);
         SpawnEnemies(baseEnemiesPerRound);
     }
 
