@@ -24,10 +24,6 @@ public class GameConfigPanel : BasePanel
     private Label _player2DeviceLabel;
     private VisualElement _player2Section;
 
-    // Difficulty
-    private Button _btnNormal;
-    private Button _btnHard;
-
     // Footer
     private Button _btnBack;
     private Button _btnNext;
@@ -55,10 +51,6 @@ public class GameConfigPanel : BasePanel
         _player2DeviceLabel = root.Q<Label>("label-player2-device");
         _player2Section     = root.Q("player2-section");
 
-        // Difficulty
-        _btnNormal = root.Q<Button>("btn-difficulty-normal");
-        _btnHard   = root.Q<Button>("btn-difficulty-hard");
-
         // Footer
         _btnBack = root.Q<Button>("btn-back");
         _btnNext = root.Q<Button>("btn-next");
@@ -70,10 +62,6 @@ public class GameConfigPanel : BasePanel
         // Bindings — Swap
         root.Q<Button>("btn-swap").clicked += SwapControllers;
 
-        // Bindings — Difficulty
-        _btnNormal.clicked += () => SetDifficulty(Difficulty.Normal);
-        _btnHard.clicked   += () => SetDifficulty(Difficulty.Hard);
-
         // Bindings — Footer
         _btnBack.clicked += OnBack;
         _btnNext.clicked += OnNext;
@@ -82,7 +70,7 @@ public class GameConfigPanel : BasePanel
         RefreshStep();
         RefreshPlayerCount();
         RefreshDeviceLabels();
-        RefreshDifficulty();
+        BuildDifficultyButtons();
     }
 
     // ─── NAVIGATION ───────────────────────────────────────────────────
@@ -210,16 +198,38 @@ public class GameConfigPanel : BasePanel
 
     // ─── DIFFICULTY ───────────────────────────────────────────────────
 
-    private void SetDifficulty(Difficulty difficulty)
+    private void BuildDifficultyButtons()
     {
-        _config.difficulty = difficulty;
+        var btnGroup = _stepDifficulty.Q("btn-group");
+        btnGroup.Clear();
+
+        foreach (Difficulty difficulty in System.Enum.GetValues(typeof(Difficulty)))
+        {
+            var btn = new Button();
+            btn.text = difficulty.ToString();
+            btn.AddToClassList("btn");
+
+            var captured = difficulty;
+            btn.clicked += () =>
+            {
+                _config.difficulty = captured;
+                RefreshDifficulty();
+            };
+
+            btnGroup.Add(btn);
+        }
+
         RefreshDifficulty();
     }
 
     private void RefreshDifficulty()
     {
-        _btnNormal.EnableInClassList("btn--active", _config.difficulty == Difficulty.Normal);
-        _btnHard.EnableInClassList("btn--active",   _config.difficulty == Difficulty.Hard);
+        var btnGroup = _stepDifficulty.Q("btn-group");
+        foreach (var btn in btnGroup.Query<Button>().ToList())
+        {
+            if (System.Enum.TryParse<Difficulty>(btn.text, out var d))
+                btn.EnableInClassList("btn--active", d == _config.difficulty);
+        }
     }
 
     // ─── CONFIRM ──────────────────────────────────────────────────────
