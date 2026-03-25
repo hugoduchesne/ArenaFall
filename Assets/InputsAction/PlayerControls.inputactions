@@ -37,7 +37,7 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "5b0d75f0-4ef6-4a26-b0a0-5b1d1a4f3003",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -124,7 +124,7 @@
                 {
                     "name": "pause",
                     "id": "c1c01d6f-ecf2-4700-a88b-4a6d95c25003",
-                    "path": "<Keyboard>/p",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
