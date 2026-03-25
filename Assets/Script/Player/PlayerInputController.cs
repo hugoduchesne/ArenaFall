@@ -6,6 +6,19 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerInputController : MonoBehaviour
 {
+    [System.Serializable]
+    private class BindingOverrideList
+    {
+        public List<BindingOverrideEntry> bindings;
+    }
+
+    [System.Serializable]
+    private class BindingOverrideEntry
+    {
+        public string id;
+        public string path;
+    }
+
     private PlayerInput _playerInput;
 
     [SerializeField] private string playerId = "player1";
@@ -46,6 +59,8 @@ public class PlayerInputController : MonoBehaviour
     {
         if (!_initialized)
             Initialize(playerId, playerId == "player2" ? "gamepad" : "keyboard_mouse");
+
+        InputManager.Instance.OnProfileSaved += OnProfileUpdated;
     }
 
     public void Initialize(string pid, string deviceId)
@@ -123,6 +138,8 @@ public class PlayerInputController : MonoBehaviour
     private void OnDestroy()
     {
         _playerInput?.DeactivateInput();
+        if (InputManager.Instance != null)
+            InputManager.Instance.OnProfileSaved -= OnProfileUpdated;
     }
 
     public Vector2 GetMove()
@@ -246,16 +263,43 @@ public class PlayerInputController : MonoBehaviour
         }
     }
 
-    [System.Serializable]
-    private class BindingOverrideList
+    private void OnProfileUpdated(ControlProfile profile)
     {
-        public List<BindingOverrideEntry> bindings;
+        // Recharger seulement si c'est notre device
+        if (_deviceId == "any")
+        {
+            string primaryId = GameSessionManager.Instance.Config.player1DeviceId;
+            if (profile.deviceId == primaryId ||
+                profile.deviceId == (primaryId == "keyboard_mouse" ? "gamepad" : "keyboard_mouse"))
+            {
+                ReloadBindings();
+            }
+        }
+        else if (profile.deviceId == _deviceId)
+        {
+            ReloadBindings();
+        }
     }
 
-    [System.Serializable]
-    private class BindingOverrideEntry
+    private void ReloadBindings()
     {
-        public string id;
-        public string path;
-    }
+        if (_deviceId == "any")
+        {
+            string primaryId = GameSessionManager.Instance.Config.player1DeviceId;
+            string otherId = primaryId == "keyboard_mouse" ? "gamepad" : "keyboard_mouse";
+
+            var otherProfile = _saver.Load(otherId);
+            ApplyBindingOverrides(otherProfile.bindingOverridesJson);
+
+            _activeProfile = _saver.Load(primaryId);
+            ApplyBindingOverrides(_activeProfile.bindingOverridesJson);
+        }
+        else
+        {
+            _activeProfile = _saver.Load(_deviceId);
+            ApplyBindingOverrides(_activeProfile.bindingOverridesJson);
+        }
+
+        Debug.Log($"[PIC] Bindings rechargés pour {_deviceId}");
+}
 }
