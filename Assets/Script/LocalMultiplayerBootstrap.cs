@@ -67,6 +67,8 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
                 respawn2.SetSpawnPoint(player2SpawnPosition, rotation);*/
 
             GameLoop.Instance?.RegistryPlayer(p2);
+
+            CreateSplitScreenDivider();
         }
     }
 
@@ -99,5 +101,17 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
         }
 
         Debug.Log($"[Camera P{playerIndex}] rect:{cam.rect} active:{cam.gameObject.activeInHierarchy} enabled:{cam.enabled} depth:{cam.depth}");
+    }
+
+    private void CreateSplitScreenDivider()
+    {
+        var go = new GameObject("SplitScreenDivider");
+        var cam = go.AddComponent<Camera>();
+
+        cam.rect = new Rect(0.499f, 0f, 0.002f, 1f);
+        cam.backgroundColor = Color.black;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.cullingMask = 0;
+        cam.depth = 10;
     }
 }
