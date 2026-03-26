@@ -1137,7 +1137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4023804997124587569, guid: 80954c3181a2cdc49aae933b53126aa2, type: 3}
       propertyPath: player1SpawnPosition.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4023804997124587569, guid: 80954c3181a2cdc49aae933b53126aa2, type: 3}
       propertyPath: player1SpawnPosition.z
@@ -1149,7 +1149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4023804997124587569, guid: 80954c3181a2cdc49aae933b53126aa2, type: 3}
       propertyPath: player2SpawnPosition.y
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4023804997124587569, guid: 80954c3181a2cdc49aae933b53126aa2, type: 3}
       propertyPath: player2SpawnPosition.z

@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: de75bd2ec7b45c748bcd1c692422fc7b, type: 2}
     - target: {fileID: 919132149155446097, guid: 19d7d23e8ac360940a3d064908727b76, type: 3}
       propertyPath: m_Name
-      value: RockBig_004
+      value: RockBig
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83,6 +83,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 19d7d23e8ac360940a3d064908727b76, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2222388509542089726}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 19d7d23e8ac360940a3d064908727b76, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3868637098914607516}
   m_SourcePrefab: {fileID: 100100000, guid: 19d7d23e8ac360940a3d064908727b76, type: 3}
 --- !u!1 &1355977002518439953 stripped
 GameObject:
@@ -106,8 +109,29 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7768824794425748028, guid: 19d7d23e8ac360940a3d064908727b76, type: 3}
+--- !u!65 &3868637098914607516
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355977002518439953}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 29.13, y: 38.158993, z: 25.2}
+  m_Center: {x: 1.5061069, y: 18.738977, z: -0.16546011}
