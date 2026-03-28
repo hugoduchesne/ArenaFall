@@ -150,7 +150,6 @@ public class GameConfigPanel : BasePanel
         });
 
         RefreshStep();
-        RefreshPlayerCount();
         RefreshDeviceLabels();
         BuildDifficultyButtons();
     }
@@ -314,8 +313,6 @@ public class GameConfigPanel : BasePanel
 
             btnGroup.Add(btn);
         }
-
-        RefreshDifficulty();
     }
 
     private void RefreshDifficulty()
