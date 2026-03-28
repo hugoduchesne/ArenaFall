@@ -29,13 +29,13 @@ public class GameLoop : MonoBehaviour
         }
 
         Instance = this;
+        difficulty = GameSessionManager.Instance.Config.difficulty;
         _currentRound = 1;
 
         if (spawners.Count == 0)
         {
             spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
-
     }
 
     private void Start()
@@ -135,7 +135,6 @@ public class GameLoop : MonoBehaviour
 
     private void StartRound()
     {
-
         Debug.Log($"Round {_currentRound} started with {baseEnemiesPerRound} enemies.");
         OnWaveChanged?.Invoke(_currentRound, maxNumberOfRounds);
         SpawnEnemies(baseEnemiesPerRound);

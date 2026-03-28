@@ -19,13 +19,23 @@ public partial class RangeDetectorAction : Action
             return Status.Failure;
         }
 
-        Target.Value = Detector.Value.UpdateDetector(Target.Value);
-
-        if (Target.Value == null)
+        GameObject potentialTarget = Detector.Value.UpdateDetector(Target.Value);
+        
+        if (potentialTarget == null)
         {
+            Target.Value = null;
             return Status.Failure;
         }
         
+        PlayerInfo playerInfo = potentialTarget.GetComponent<PlayerInfo>();
+        
+        if (playerInfo != null && playerInfo.IsDead())
+        {
+            Target.Value = null;
+            return Status.Failure;
+        }
+
+        Target.Value = potentialTarget;
         return Status.Success;
     }
     
