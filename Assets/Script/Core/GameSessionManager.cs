@@ -18,6 +18,7 @@ public class GameSessionManager : MonoBehaviour
     public bool IsRestarting { get; private set; } = false;
 
     public event System.Action OnPlayersReady;
+    public event System.Action OnResumed;
     public event System.Action<GameState> OnStateChanged;
 
     private void Awake()
@@ -68,7 +69,10 @@ public class GameSessionManager : MonoBehaviour
     public void ResumeGame()
     {
         if (State == GameState.Paused)
+        {
             SetState(GameState.Playing);
+            OnResumed?.Invoke();
+        }
     }
 
     public void QuitToMainMenu()
@@ -85,5 +89,7 @@ public class GameSessionManager : MonoBehaviour
     {
         IsRestarting = value;
     }
+
+
 }
 

@@ -26,7 +26,11 @@ public class WaveHUDPanel : MonoBehaviour
     private IEnumerator SubscribeWhenReady()
     {
         yield return new WaitUntil(() => GameLoop.Instance != null);
+
+        GameLoop.Instance.OnWaveChanged -= OnWaveChanged;
         GameLoop.Instance.OnWaveChanged += OnWaveChanged;
+
+        GameSessionManager.Instance.OnStateChanged -= OnStateChanged;
         GameSessionManager.Instance.OnStateChanged += OnStateChanged;
     }
 

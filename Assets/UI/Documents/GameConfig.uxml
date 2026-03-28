@@ -21,7 +21,7 @@
             </ui:VisualElement>
             <ui:VisualElement name="step-controllers" class="config-step" style="display: flex;">
                 <ui:Label text="Assign controllers" name="title" class="config-step-title"/>
-                <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" nested-interaction-kind="ForwardScrolling" focusable="true" style="width: 100%; max-width: 500px;">
+                <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" nested-interaction-kind="ForwardScrolling" focusable="false" style="width: 100%; max-width: 500px;">
                     <ui:VisualElement name="player1-section" class="config-player-section" style="display: flex;">
                         <ui:Label text="Player 1" name="section-header" class="section-header" style="-unity-text-align: upper-center;"/>
                         <ui:Label text="Keyboard &amp; Mouse" name="label-player1-device" class="config-device-label"/>
@@ -38,8 +38,8 @@
                 <ui:VisualElement name="btn-group" class="config-btn-group"/>
             </ui:VisualElement>
             <ui:VisualElement name="footer" class="config-footer" style="flex-shrink: 0;">
-                <ui:Button text="Back" name="btn-back" class="btn"/>
-                <ui:Button text="Next" name="btn-next" class="btn"/>
+                <ui:Button text="Back" name="btn-back" class="btn" focusable="true" tabindex="1"/>
+                <ui:Button text="Next" name="btn-next" class="btn" focusable="true" tabindex="0"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

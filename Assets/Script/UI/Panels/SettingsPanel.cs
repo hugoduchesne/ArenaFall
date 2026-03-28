@@ -21,6 +21,16 @@ public class SettingsPanel : BasePanel
         { EAction.Pause,       ("Pause",    "Pauses the game.") },
     };
 
+    private void Update()
+    {
+        // Bouton B gamepad = retour
+        if (UnityEngine.InputSystem.Gamepad.current != null &&
+            UnityEngine.InputSystem.Gamepad.current.buttonEast.wasPressedThisFrame)
+        {
+            UIManager.Instance.GoBack();
+        }
+    }
+
     private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
