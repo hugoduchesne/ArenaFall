@@ -52,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
 
             RotateVisual(worldDirection);
         }
-        _sound.HandleRunningSound(isMoving);
+        _sound.HandleRunningSound(isMoving, _playerInfo.IsDead());
         UpdateAnimator(isMoving, input);
     }
 

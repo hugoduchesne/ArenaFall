@@ -6,12 +6,11 @@ public class EnemyActionSound : MonoBehaviour
     [SerializeField] private AudioClip axeHitClip;
 
     [Header("3D Sound")]
-    [SerializeField] private float minSoundDistance = 1f;
-    [SerializeField] private float maxSoundDistance = 20f;
+    [SerializeField] private float minSoundDistance = 2f;
+    [SerializeField] private float maxSoundDistance = 50f;
 
     private GameLoopSoundSetting _soundSetting;
     private AudioSource _audioSource;
-    private bool _isRunningSoundPlaying = false;
 
     private void Awake()
     {

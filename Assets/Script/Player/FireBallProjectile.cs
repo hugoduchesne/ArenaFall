@@ -11,8 +11,8 @@ public class FireBallProjectile : MonoBehaviour
     [Header("SFX")]
     [SerializeField] private AudioClip startFireBallClip;
     [SerializeField] private AudioClip destroyFireBallClip;
-    [SerializeField] private float minSoundDistance = 1f;
-    [SerializeField] private float maxSoundDistance = 20f;
+    [SerializeField] private float minSoundDistance = 2f;
+    [SerializeField] private float maxSoundDistance = 50f;
 
     private PlayerInfo _ownerPlayerInfo;
     private Transform _target;

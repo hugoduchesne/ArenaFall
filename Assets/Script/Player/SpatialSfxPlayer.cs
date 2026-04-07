@@ -6,8 +6,8 @@ public static class SpatialSfxPlayer
         AudioClip clip,
         Vector3 position,
         float volume,
-        float minDistance = 1f,
-        float maxDistance = 20f
+        float minDistance = 2f,
+        float maxDistance = 50f
     )
     {
         if (clip == null || volume <= 0f)

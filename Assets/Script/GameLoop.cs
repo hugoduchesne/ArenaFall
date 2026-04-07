@@ -18,6 +18,7 @@ public class GameLoop : MonoBehaviour
     private List<GameObject> _player = new List<GameObject>();
     private int _currentRound;
     private bool _isTransitioning = false; //lock au cas ou bug
+    private GameLoopSound _gameLoopSound;
 
 
     private void Awake()
@@ -36,6 +37,8 @@ public class GameLoop : MonoBehaviour
         {
             spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
+        
+        _gameLoopSound = GetComponent<GameLoopSound>();
     }
 
     private void Start()
@@ -147,8 +150,9 @@ public class GameLoop : MonoBehaviour
             EndGameLoop();
             return;
         }
-
+        
         ++_currentRound;
+        _gameLoopSound.HandleMusicForRound(_currentRound);
         StartRound();
     }
 

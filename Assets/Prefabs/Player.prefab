@@ -105,7 +105,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5041711277246145890}
   - component: {fileID: 2271572928796922310}
-  - component: {fileID: 7301498230319494473}
   - component: {fileID: 7078920164934072309}
   m_Layer: 8
   m_Name: Camera
@@ -180,14 +179,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &7301498230319494473
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7297758444057558866}
-  m_Enabled: 1
 --- !u!114 &7078920164934072309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255,6 +246,7 @@ GameObject:
   - component: {fileID: 818148432425865118}
   - component: {fileID: 2076711246920568207}
   - component: {fileID: 6491141891004141378}
+  - component: {fileID: 4836111294625499722}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -616,6 +608,14 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!81 &4836111294625499722
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0

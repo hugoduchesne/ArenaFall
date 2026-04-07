@@ -8,8 +8,8 @@ public class PlayerActionSound : MonoBehaviour
     [SerializeField] private AudioClip swordHitClip;
 
     [Header("3D Sound")]
-    [SerializeField] private float minSoundDistance = 1f;
-    [SerializeField] private float maxSoundDistance = 20f;
+    [SerializeField] private float minSoundDistance = 2f;
+    [SerializeField] private float maxSoundDistance = 50f;
 
     private GameLoopSoundSetting _soundSetting;
     private AudioSource _audioSource;
@@ -35,7 +35,7 @@ public class PlayerActionSound : MonoBehaviour
         }
     }
 
-    public void HandleRunningSound(bool isMoving)
+    public void HandleRunningSound(bool isMoving, bool isDead)
     {
         if (runningClip == null)
             return;
@@ -44,6 +44,11 @@ public class PlayerActionSound : MonoBehaviour
             return;
 
         float volume = _soundSetting.GetPlayerRunningVolumeNormalized();
+
+        if (isDead)
+        {
+            StopRunningSound();
+        }
 
         if (isMoving)
         {
@@ -70,9 +75,6 @@ public class PlayerActionSound : MonoBehaviour
 
     public void StopRunningSound()
     {
-        if (!_isRunningSoundPlaying)
-            return;
-
         _audioSource.Stop();
         _isRunningSoundPlaying = false;
     }
