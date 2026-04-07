@@ -253,6 +253,7 @@ GameObject:
   - component: {fileID: 4271676254116756725}
   - component: {fileID: 3719721370115341743}
   - component: {fileID: 818148432425865118}
+  - component: {fileID: 2076711246920568207}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -501,6 +502,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
   visualRoot: {fileID: 2659216813756664191}
   animator: {fileID: 3811023949444918273}
+--- !u!114 &2076711246920568207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909be745a09600247b38b3e1c7ed708a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerActionSound
+  runningClip: {fileID: 8300000, guid: c18093d45338ee840a69f8495fe253ba, type: 3}
+  minSoundDistance: 1
+  maxSoundDistance: 20
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -9,6 +9,9 @@ public class GameLoopSoundSetting : MonoBehaviour
     [Header("Combat")]
     [Range(0, 100)][SerializeField] private int swordAttackVolume = 100;
     [Range(0, 100)][SerializeField] private int enemyAttackVolume = 100;
+    
+    [Header("Player Mouvement")]
+    [Range(0, 100)][SerializeField] private int playerRunningVolume = 100;
 
     public void SetFireBallStartVolume(int value)
     {
@@ -48,5 +51,16 @@ public class GameLoopSoundSetting : MonoBehaviour
     public float GetEnemyAttackVolumeNormalized()
     {
         return enemyAttackVolume / 100f;
+    }
+    
+    
+    public void SetPlayerRunningVolume(int value)
+    {
+        playerRunningVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetPlayerRunningVolumeNormalized()
+    {
+        return playerRunningVolume / 100f;
     }
 }
