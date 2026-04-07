@@ -10,6 +10,7 @@ public class FireBallProjectile : MonoBehaviour
 
     [Header("SFX")]
     [SerializeField] private AudioClip startFireBallClip;
+    [SerializeField] private AudioClip destroyFireBallClip;
     [SerializeField] private float minSoundDistance = 1f;
     [SerializeField] private float maxSoundDistance = 20f;
 
@@ -26,12 +27,14 @@ public class FireBallProjectile : MonoBehaviour
     private readonly HashSet<IDamageable> _alreadyHit = new();
 
     private bool _hasStartedMoving = false;
+    private GameLoopSoundSetting _soundSetting;
 
     private void Awake()
     {
         _collider = GetComponent<SphereCollider>();
         _baseScale = transform.localScale;
         _baseColliderRadius = _collider.radius;
+        _soundSetting = GameLoop.Instance.GetComponent<GameLoopSoundSetting>();
     }
 
     private void Start()
@@ -145,8 +148,29 @@ public class FireBallProjectile : MonoBehaviour
 
     private void DestroyProjectile()
     {
+        HandleDestroyFireBallSound();
         Destroy(gameObject);
     }
+
+    private void HandleDestroyFireBallSound()
+    {
+        if ( destroyFireBallClip == null)
+            return;
+        
+        if (_soundSetting == null)
+            return;
+        
+        float volume = _soundSetting.GetFireBallStartVolumeNormalized();
+        SpatialSfxPlayer.PlayClipAtPosition(
+            destroyFireBallClip,
+            transform.position,
+            volume,
+            minSoundDistance,
+            maxSoundDistance
+        );
+        
+    }
+    
     private void HandleStartFireBallSound()
     {
         if (_hasStartedMoving)
@@ -154,14 +178,13 @@ public class FireBallProjectile : MonoBehaviour
 
         _hasStartedMoving = true;
 
-        if (startFireBallClip == null || GameLoop.Instance == null)
+        if (startFireBallClip == null)
+            return;
+        
+        if (_soundSetting == null)
             return;
 
-        GameLoopSoundSetting soundSetting = GameLoop.Instance.GetComponent<GameLoopSoundSetting>();
-        if (soundSetting == null)
-            return;
-
-        float volume = soundSetting.GetFireBallStartVolumeNormalized();
+        float volume = _soundSetting.GetFireBallStartVolumeNormalized();
 
         SpatialSfxPlayer.PlayClipAtPosition(
             startFireBallClip,
