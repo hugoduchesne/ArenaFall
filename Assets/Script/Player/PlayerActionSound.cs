@@ -5,6 +5,7 @@ public class PlayerActionSound : MonoBehaviour
 {
     [Header("Clips")]
     [SerializeField] private AudioClip runningClip;
+    [SerializeField] private AudioClip swordHitClip;
 
     [Header("3D Sound")]
     [SerializeField] private float minSoundDistance = 1f;
@@ -74,5 +75,22 @@ public class PlayerActionSound : MonoBehaviour
 
         _audioSource.Stop();
         _isRunningSoundPlaying = false;
+    }
+
+
+    public void HandleSwordHitSound()
+    {
+        if (_soundSetting == null) return;
+
+        if (swordHitClip == null) return;
+
+        float volume = _soundSetting.GetSwordAttackVolumeNormalized();
+        SpatialSfxPlayer.PlayClipAtPosition(
+            swordHitClip,
+            transform.position,
+            volume,
+            minSoundDistance,
+            maxSoundDistance
+            );
     }
 }
