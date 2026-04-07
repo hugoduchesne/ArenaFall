@@ -1,0 +1,52 @@
+using UnityEngine;
+
+public class GameLoopSoundSetting : MonoBehaviour
+{
+    [Header("Fireball")]
+    [Range(0, 100)][SerializeField] private int fireBallStartVolume = 100;
+    [Range(0, 100)][SerializeField] private int fireBallImpactVolume = 100;
+
+    [Header("Combat")]
+    [Range(0, 100)][SerializeField] private int swordAttackVolume = 100;
+    [Range(0, 100)][SerializeField] private int enemyAttackVolume = 100;
+
+    public void SetFireBallStartVolume(int value)
+    {
+        fireBallStartVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetFireBallStartVolumeNormalized()
+    {
+        return fireBallStartVolume / 100f;
+    }
+
+    public void SetFireBallImpactVolume(int value)
+    {
+        fireBallImpactVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetFireBallImpactVolumeNormalized()
+    {
+        return fireBallImpactVolume / 100f;
+    }
+
+    public void SetSwordAttackVolume(int value)
+    {
+        swordAttackVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetSwordAttackVolumeNormalized()
+    {
+        return swordAttackVolume / 100f;
+    }
+
+    public void SetEnemyAttackVolume(int value)
+    {
+        enemyAttackVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetEnemyAttackVolumeNormalized()
+    {
+        return enemyAttackVolume / 100f;
+    }
+}

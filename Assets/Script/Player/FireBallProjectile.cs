@@ -8,6 +8,11 @@ public class FireBallProjectile : MonoBehaviour
     [SerializeField] private float lifetime = 5f;
     [SerializeField] private LayerMask enemyLayerMask;
 
+    [Header("SFX")]
+    [SerializeField] private AudioClip startFireBallClip;
+    [SerializeField] private float minSoundDistance = 1f;
+    [SerializeField] private float maxSoundDistance = 20f;
+
     private PlayerInfo _ownerPlayerInfo;
     private Transform _target;
     private SphereCollider _collider;
@@ -19,6 +24,8 @@ public class FireBallProjectile : MonoBehaviour
     private float _baseColliderRadius;
 
     private readonly HashSet<IDamageable> _alreadyHit = new();
+
+    private bool _hasStartedMoving = false;
 
     private void Awake()
     {
@@ -56,6 +63,8 @@ public class FireBallProjectile : MonoBehaviour
             DestroyProjectile();
             return;
         }
+
+        HandleStartFireBallSound();
 
         Vector3 targetPosition = GetTargetCenter(_target);
 
@@ -137,5 +146,29 @@ public class FireBallProjectile : MonoBehaviour
     private void DestroyProjectile()
     {
         Destroy(gameObject);
+    }
+    private void HandleStartFireBallSound()
+    {
+        if (_hasStartedMoving)
+            return;
+
+        _hasStartedMoving = true;
+
+        if (startFireBallClip == null || GameLoop.Instance == null)
+            return;
+
+        GameLoopSoundSetting soundSetting = GameLoop.Instance.GetComponent<GameLoopSoundSetting>();
+        if (soundSetting == null)
+            return;
+
+        float volume = soundSetting.GetFireBallStartVolumeNormalized();
+
+        SpatialSfxPlayer.PlayClipAtPosition(
+            startFireBallClip,
+            transform.position,
+            volume,
+            minSoundDistance,
+            maxSoundDistance
+        );
     }
 }

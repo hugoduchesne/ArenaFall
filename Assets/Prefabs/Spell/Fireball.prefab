@@ -24286,6 +24286,9 @@ MonoBehaviour:
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  startFireBallClip: {fileID: 8300000, guid: 16d8af432f6464546b5875de2c21637a, type: 3}
+  minSoundDistance: 1
+  maxSoundDistance: 20
 --- !u!1 &3263346866027687831
 GameObject:
   m_ObjectHideFlags: 0

@@ -507,6 +507,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1844986330485207723, guid: 86fab799a7bd869438764f7494335b70, type: 3}
   m_PrefabInstance: {fileID: 649417098}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &656643659 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3600893057402162052, guid: 2c81c2d37109c834dbfce38f5e0606dd, type: 3}
+  m_PrefabInstance: {fileID: 3111832582439879896}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &656643662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656643659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c96e8d809be93914686d327db660b73e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameLoopSoundSetting
+  fireBallStartVolume: 100
+  fireBallImpactVolume: 100
+  swordAttackVolume: 100
+  enemyAttackVolume: 100
 --- !u!4 &675296129 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 777521845541780889, guid: b19e15e9657bf6740b05fdfdfd1d9c00, type: 3}
@@ -1388,7 +1409,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3600893057402162052, guid: 2c81c2d37109c834dbfce38f5e0606dd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 656643662}
   m_SourcePrefab: {fileID: 100100000, guid: 2c81c2d37109c834dbfce38f5e0606dd, type: 3}
 --- !u!1001 &4872281275556863502
 PrefabInstance:
