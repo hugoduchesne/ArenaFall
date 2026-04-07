@@ -283,7 +283,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55cc4ecae998a7b4a8ed8f23506863a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLoopSound
-  round1MusicClip: {fileID: 8300000, guid: 52d00a12ef2a3f9498e7778f67862c11, type: 3}
-  round2MusicClip: {fileID: 8300000, guid: 11a47a782ae268c40843787d04e2d828, type: 3}
-  round3MusicClip: {fileID: 8300000, guid: 81fefa2633e0e9a4c8e22db891ffde0f, type: 3}
+  round1BaseClip: {fileID: 8300000, guid: d3d4f98141993a8448a31fa17cd4dae6, type: 3}
+  round1TensionClip: {fileID: 8300000, guid: 95945d5e2014a8845bb62cdc3279291a, type: 3}
+  round1CombatClip: {fileID: 8300000, guid: 02200278eaf6b284aa5b41455a6aaaca, type: 3}
+  round2BaseClip: {fileID: 8300000, guid: 1eab5f2aeed9a75448560bd48375a5d8, type: 3}
+  round2TensionClip: {fileID: 8300000, guid: 26bfe6f50c09bef4f92efff6c2db7520, type: 3}
+  round2CombatClip: {fileID: 8300000, guid: f5607ce48c2cae94c844fbaf5b91f20e, type: 3}
+  round3BaseClip: {fileID: 8300000, guid: 4d886c47130d7694bb746f0841b7292a, type: 3}
+  round3TensionClip: {fileID: 8300000, guid: 9a36340634f6bae43bab1e3552585fb3, type: 3}
+  round3CombatClip: {fileID: 8300000, guid: 2e6ac0060050edb4b83dcf4782c62de5, type: 3}
   ambientClip: {fileID: 8300000, guid: 038ac05f8df02e04dba57a742dfcdd1f, type: 3}
+  musicFadeDuration: 1.5
+  channelLerpSpeed: 1.5
