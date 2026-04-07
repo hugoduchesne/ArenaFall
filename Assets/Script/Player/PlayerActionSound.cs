@@ -84,7 +84,7 @@ public class PlayerActionSound : MonoBehaviour
 
         if (swordHitClip == null) return;
 
-        float volume = _soundSetting.GetSwordAttackVolumeNormalized();
+        float volume = _soundSetting.GetEnemyAttackVolumeNormalized();
         SpatialSfxPlayer.PlayClipAtPosition(
             swordHitClip,
             transform.position,
