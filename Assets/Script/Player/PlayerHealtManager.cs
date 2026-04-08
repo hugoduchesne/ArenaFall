@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerInfo),  typeof(DamageFlash))]
+[RequireComponent(typeof(PlayerInfo), typeof(DamageFlash))]
 public class PlayerHealtManager : MonoBehaviour, IDamageable
 {
     private PlayerInfo _playerInfo;
@@ -16,9 +16,14 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
     public void TakeDamage(DamageInfo damageInfo)
     {
         if (_playerInfo.IsDead()) return;
+
+        GameLoop.Instance?.NotifyPlayerDamaged();
+
         int healt = _playerInfo.GetHealth() - damageInfo.damage;
         Debug.Log($"{gameObject.name} healt {healt}");
+
         _damageFlash?.Flash();
+
         if (healt <= 0)
         {
             Die();
@@ -46,6 +51,4 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
         animator.SetFloat("Speed", 0f);
         animator.SetBool("IsMoving", false);
     }
-    
-    
 }

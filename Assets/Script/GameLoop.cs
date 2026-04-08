@@ -10,6 +10,9 @@ public class GameLoop : MonoBehaviour
     [SerializeField] private Difficulty difficulty = Difficulty.Normal;
     [SerializeField] private float timeBetweenRounds = 3f;
 
+    [Header("Dynamic Music")]
+    [SerializeField] private float combatMusicHoldDuration = 10f;
+
     public static GameLoop Instance;
 
     public event System.Action<int, int> OnWaveChanged;
@@ -17,8 +20,20 @@ public class GameLoop : MonoBehaviour
     private List<GameObject> _enemies = new List<GameObject>();
     private List<GameObject> _player = new List<GameObject>();
     private int _currentRound;
-    private bool _isTransitioning = false; //lock au cas ou bug
+    private bool _isTransitioning = false;
+    private GameLoopSound _gameLoopSound;
 
+    private bool _inCombat = false;
+    private float _lastPlayerDamagedTime = -999f;
+
+    private enum MusicState
+    {
+        Calm,
+        Tension,
+        Combat
+    }
+
+    private MusicState _currentMusicState = MusicState.Calm;
 
     private void Awake()
     {
@@ -36,6 +51,8 @@ public class GameLoop : MonoBehaviour
         {
             spawners.AddRange(FindObjectsByType<SpawnerEnemy>(FindObjectsSortMode.None));
         }
+
+        _gameLoopSound = GetComponent<GameLoopSound>();
     }
 
     private void Start()
@@ -43,11 +60,71 @@ public class GameLoop : MonoBehaviour
         StartCoroutine(StartWithDelay());
     }
 
+    private void Update()
+    {
+        UpdateCombatStatusFromTimer();
+        UpdateMusicState();
+    }
+
     private IEnumerator StartWithDelay()
     {
-        // Attendre un frame pour que tous les autres Start() s'exécutent
         yield return null;
         StartRound();
+    }
+
+    private void UpdateCombatStatusFromTimer()
+    {
+        if (_inCombat && Time.time - _lastPlayerDamagedTime >= combatMusicHoldDuration)
+        {
+            _inCombat = false;
+        }
+    }
+
+    private void UpdateMusicState()
+    {
+        if (_gameLoopSound == null || _isTransitioning)
+            return;
+
+        MusicState targetState;
+
+        if (_inCombat)
+        {
+            targetState = MusicState.Combat;
+        }
+        else if (_enemies.Count <= 2)
+        {
+            targetState = MusicState.Tension;
+        }
+        else
+        {
+            targetState = MusicState.Calm;
+        }
+
+        if (targetState == _currentMusicState)
+            return;
+
+        _currentMusicState = targetState;
+
+        switch (_currentMusicState)
+        {
+            case MusicState.Calm:
+                _gameLoopSound.SetCalmMix();
+                break;
+
+            case MusicState.Tension:
+                _gameLoopSound.SetTensionMix();
+                break;
+
+            case MusicState.Combat:
+                _gameLoopSound.SetCombatMix();
+                break;
+        }
+    }
+
+    public void NotifyPlayerDamaged()
+    {
+        _inCombat = true;
+        _lastPlayerDamagedTime = Time.time;
     }
 
     public void RegistryPlayer(GameObject player)
@@ -60,7 +137,6 @@ public class GameLoop : MonoBehaviour
 
     public void UnregistryPlayer(GameObject player)
     {
-        // Vérifier si tous les joueurs sont morts
         bool allDead = true;
         foreach (var p in _player)
         {
@@ -77,7 +153,6 @@ public class GameLoop : MonoBehaviour
             TriggerGameOver();
     }
 
-
     public void RegistryEnemy(GameObject e)
     {
         _enemies.Add(e);
@@ -86,6 +161,7 @@ public class GameLoop : MonoBehaviour
     public void UnregistryEnemy(GameObject e)
     {
         _enemies.Remove(e);
+
         if (_enemies.Count == 0 && !_isTransitioning)
         {
             _isTransitioning = true;
@@ -103,7 +179,6 @@ public class GameLoop : MonoBehaviour
 
         HideRoundEndUI();
 
-
         foreach (GameObject player in _player)
         {
             if (player == null) continue;
@@ -116,28 +191,36 @@ public class GameLoop : MonoBehaviour
             }
         }
 
+        _inCombat = false;
+        _lastPlayerDamagedTime = -999f;
+        _currentMusicState = MusicState.Calm;
+
         StartNextRound();
         _isTransitioning = false;
     }
 
     private void ShowRoundEndUI()
     {
-        // met tes choses de ui icite
         Debug.Log("Afficher UI de fin de round");
     }
 
     private void HideRoundEndUI()
     {
-        // hide tes choses de ui icite
         Debug.Log("Cacher UI");
     }
-
 
     private void StartRound()
     {
         Debug.Log($"Round {_currentRound} started with {baseEnemiesPerRound} enemies.");
         OnWaveChanged?.Invoke(_currentRound, maxNumberOfRounds);
         SpawnEnemies(baseEnemiesPerRound);
+
+        if (_gameLoopSound != null)
+        {
+            _gameLoopSound.SetCalmMix();
+        }
+
+        _currentMusicState = MusicState.Calm;
     }
 
     private void StartNextRound()
@@ -149,6 +232,13 @@ public class GameLoop : MonoBehaviour
         }
 
         ++_currentRound;
+
+        if (_gameLoopSound != null)
+        {
+            _gameLoopSound.HandleMusicForRound(_currentRound);
+            _gameLoopSound.SetCalmMix();
+        }
+
         StartRound();
     }
 
@@ -188,5 +278,15 @@ public class GameLoop : MonoBehaviour
         if (panel != null) panel.Setup(victory);
 
         UIManager.Instance.ShowPanel("game-over");
+    }
+
+    public void SetIsInCombat(bool isInCombat)
+    {
+        _inCombat = isInCombat;
+
+        if (isInCombat)
+        {
+            _lastPlayerDamagedTime = Time.time;
+        }
     }
 }

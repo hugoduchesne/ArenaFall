@@ -9,6 +9,7 @@ public class EnemyHit : MonoBehaviour
     
     private EnemyInfo  _enemyInfo;
     private HashSet<IDamageable> _alreadyHit;
+    private EnemyActionSound  _soundSetting;
     
     private void Awake()
     {
@@ -17,6 +18,8 @@ public class EnemyHit : MonoBehaviour
         if (weaponCollider == null)
             weaponCollider = GetComponent<Collider>();
         weaponCollider.enabled = false;
+        _soundSetting = GetComponentInParent<EnemyActionSound>();
+
     }
     
     public void StartHitWindow()
@@ -58,6 +61,9 @@ public class EnemyHit : MonoBehaviour
             _enemyInfo.gameObject);
 
         damageable.TakeDamage(damageInfo);
+        
+        _soundSetting.HandleAxeHitSound();
+        
 
         Debug.Log("Axe hit Player");
     }

@@ -2,12 +2,14 @@ using UnityEngine;
 
 [RequireComponent(typeof(PlayerInfo))]
 [RequireComponent(typeof(PlayerInputController))]
+[RequireComponent(typeof(PlayerActionSound))]
 public class PlayerMovement : MonoBehaviour
 {
     private PlayerInputController _input;
     private Animator _animator;
     private PlayerInfo _playerInfo;
     private Rigidbody _rb;
+    private PlayerActionSound _sound;
 
     [SerializeField] private Transform visual;
 
@@ -19,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
         _animator = GetComponentInChildren<Animator>();
         _playerInfo = GetComponent<PlayerInfo>();
         _rb = GetComponent<Rigidbody>();
+        _sound = GetComponent<PlayerActionSound>();
     }
 
     private void Update()
@@ -49,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
 
             RotateVisual(worldDirection);
         }
-
+        _sound.HandleRunningSound(isMoving, _playerInfo.IsDead());
         UpdateAnimator(isMoving, input);
     }
 

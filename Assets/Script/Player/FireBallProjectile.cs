@@ -8,6 +8,12 @@ public class FireBallProjectile : MonoBehaviour
     [SerializeField] private float lifetime = 5f;
     [SerializeField] private LayerMask enemyLayerMask;
 
+    [Header("SFX")]
+    [SerializeField] private AudioClip startFireBallClip;
+    [SerializeField] private AudioClip destroyFireBallClip;
+    [SerializeField] private float minSoundDistance = 2f;
+    [SerializeField] private float maxSoundDistance = 50f;
+
     private PlayerInfo _ownerPlayerInfo;
     private Transform _target;
     private SphereCollider _collider;
@@ -20,11 +26,15 @@ public class FireBallProjectile : MonoBehaviour
 
     private readonly HashSet<IDamageable> _alreadyHit = new();
 
+    private bool _hasStartedMoving = false;
+    private GameLoopSoundSetting _soundSetting;
+
     private void Awake()
     {
         _collider = GetComponent<SphereCollider>();
         _baseScale = transform.localScale;
         _baseColliderRadius = _collider.radius;
+        _soundSetting = GameLoop.Instance.GetComponent<GameLoopSoundSetting>();
     }
 
     private void Start()
@@ -56,6 +66,8 @@ public class FireBallProjectile : MonoBehaviour
             DestroyProjectile();
             return;
         }
+
+        HandleStartFireBallSound();
 
         Vector3 targetPosition = GetTargetCenter(_target);
 
@@ -136,6 +148,50 @@ public class FireBallProjectile : MonoBehaviour
 
     private void DestroyProjectile()
     {
+        HandleDestroyFireBallSound();
         Destroy(gameObject);
+    }
+
+    private void HandleDestroyFireBallSound()
+    {
+        if ( destroyFireBallClip == null)
+            return;
+        
+        if (_soundSetting == null)
+            return;
+        
+        float volume = _soundSetting.GetFireBallStartVolumeNormalized();
+        SpatialSfxPlayer.PlayClipAtPosition(
+            destroyFireBallClip,
+            transform.position,
+            volume,
+            minSoundDistance,
+            maxSoundDistance
+        );
+        
+    }
+    
+    private void HandleStartFireBallSound()
+    {
+        if (_hasStartedMoving)
+            return;
+
+        _hasStartedMoving = true;
+
+        if (startFireBallClip == null)
+            return;
+        
+        if (_soundSetting == null)
+            return;
+
+        float volume = _soundSetting.GetFireBallStartVolumeNormalized();
+
+        SpatialSfxPlayer.PlayClipAtPosition(
+            startFireBallClip,
+            transform.position,
+            volume,
+            minSoundDistance,
+            maxSoundDistance
+        );
     }
 }

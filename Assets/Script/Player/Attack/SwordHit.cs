@@ -6,11 +6,14 @@ public class SwordHit : MonoBehaviour
     private PlayerInfo _playerInfo;
 
     private HashSet<IDamageable> _alreadyHit;
+    
+    private PlayerActionSound  _playerActionSound;
 
     private void Awake()
     {
         _playerInfo = GetComponentInParent<PlayerInfo>();
         _alreadyHit = new HashSet<IDamageable>();
+        _playerActionSound = GetComponentInParent<PlayerActionSound>();
 
         if (_playerInfo == null)
         {
@@ -54,12 +57,13 @@ public class SwordHit : MonoBehaviour
             Debug.Log(_alreadyHit.Contains(damageable));
             return;
         }
-
+        
         _alreadyHit.Add(damageable);
 
         DamageInfo damageInfo = DamageInfo.NewDamageInfo(_playerInfo.GetComboDamage(), transform.position, _playerInfo.gameObject);
 
         damageable.TakeDamage(damageInfo);
+        _playerActionSound.HandleSwordHitSound();
 
         Debug.Log("Sword hit enemy");
     }
