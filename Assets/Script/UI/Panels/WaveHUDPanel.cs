@@ -7,6 +7,8 @@ public class WaveHUDPanel : MonoBehaviour
     private ProgressBar _progressBar;
     private Label _waveAnnouncement;
 
+    private Coroutine _subscribeCoroutine;
+
     private void Awake()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
@@ -19,14 +21,31 @@ public class WaveHUDPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        // S'abonner le plus tôt possible
-        StartCoroutine(SubscribeWhenReady());
+        // s'abonner quand GameLoop est prêt
+        _subscribeCoroutine = StartCoroutine(SubscribeWhenReady());
+    }
+
+    private void OnDisable()
+    {
+        if (_subscribeCoroutine != null)
+        {
+            StopCoroutine(_subscribeCoroutine);
+            _subscribeCoroutine = null;
+        }
+
+        Unsubscribe();
     }
 
     private IEnumerator SubscribeWhenReady()
     {
-        yield return new WaitUntil(() => GameLoop.Instance != null);
+        yield return new WaitUntil(() => GameLoop.Instance != null && GameSessionManager.Instance != null);
+        Subscribe();
+        _subscribeCoroutine = null;
+    }
 
+    private void Subscribe()
+    {
+        // "idempotent": on retire puis on remet
         GameLoop.Instance.OnWaveChanged -= OnWaveChanged;
         GameLoop.Instance.OnWaveChanged += OnWaveChanged;
 
@@ -34,31 +53,25 @@ public class WaveHUDPanel : MonoBehaviour
         GameSessionManager.Instance.OnStateChanged += OnStateChanged;
     }
 
-    private void Start()
-    {
-        GameLoop.Instance.OnWaveChanged += OnWaveChanged;
-        GameSessionManager.Instance.OnStateChanged += OnStateChanged;
-    }
-
-    private void OnDestroy()
+    private void Unsubscribe()
     {
         if (GameLoop.Instance != null)
             GameLoop.Instance.OnWaveChanged -= OnWaveChanged;
+
         if (GameSessionManager.Instance != null)
             GameSessionManager.Instance.OnStateChanged -= OnStateChanged;
     }
 
     private void OnWaveChanged(int current, int total)
     {
-        // Progress bar
         if (_progressBar != null)
         {
             _progressBar.highValue = total;
             _progressBar.value     = current;
         }
 
-        // Annonce
         StartCoroutine(ShowWaveAnnouncement(current));
+        Debug.Log($"WaveHUDPanel OnWaveChanged called: {current}");
     }
 
     private IEnumerator ShowWaveAnnouncement(int wave)
@@ -67,7 +80,6 @@ public class WaveHUDPanel : MonoBehaviour
 
         _waveAnnouncement.text = $"WAVE {wave}";
 
-        // Fade in
         float t = 0f;
         while (t < 1f)
         {
@@ -78,7 +90,6 @@ public class WaveHUDPanel : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(1.5f);
 
-        // Fade out
         t = 1f;
         while (t > 0f)
         {
@@ -91,8 +102,7 @@ public class WaveHUDPanel : MonoBehaviour
     private void OnStateChanged(GameState state)
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
-        root.style.display = state == GameState.Playing
-            ? DisplayStyle.Flex
-            : DisplayStyle.None;
+        root.style.display = state == GameState.Playing ? DisplayStyle.Flex : DisplayStyle.None;
+        
     }
 }

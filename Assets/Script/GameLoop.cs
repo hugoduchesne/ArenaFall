@@ -13,6 +13,13 @@ public class GameLoop : MonoBehaviour
     [Header("Dynamic Music")]
     [SerializeField] private float combatMusicHoldDuration = 10f;
 
+    [Header("Spawn Smoothing")]
+    [Tooltip("Nombre d'ennemis spawnés par frame. 1 = max lissage (recommandé).")]
+    [SerializeField] private int enemiesPerFrame = 1;
+
+    [Tooltip("Optionnel: pré-spawn (warmup) au lancement pour charger assets/shaders/anim et réduire les spikes en jeu.")]
+    [SerializeField] private int warmupEnemyCount = 0;
+
     public static GameLoop Instance;
 
     public event System.Action<int, int> OnWaveChanged;
@@ -25,6 +32,8 @@ public class GameLoop : MonoBehaviour
 
     private bool _inCombat = false;
     private float _lastPlayerDamagedTime = -999f;
+
+    private Coroutine _spawnCoroutine;
 
     private enum MusicState
     {
@@ -69,7 +78,27 @@ public class GameLoop : MonoBehaviour
     private IEnumerator StartWithDelay()
     {
         yield return null;
+
+        // Warmup optionnel: décale les coûts lourds (Instantiate + Awake/Start + shaders) hors du gameplay
+        if (warmupEnemyCount > 0)
+            yield return StartCoroutine(WarmupEnemies(warmupEnemyCount));
+
         StartRound();
+    }
+
+    private IEnumerator WarmupEnemies(int count)
+    {
+        if (spawners.Count == 0) yield break;
+
+        int spawned = 0;
+        while (spawned < count)
+        {
+            var chosenSpawner = spawners[Random.Range(0, spawners.Count)];
+            chosenSpawner.SpawnEnemy(difficulty);
+            spawned++;
+
+            yield return null;
+        }
     }
 
     private void UpdateCombatStatusFromTimer()
@@ -171,14 +200,39 @@ public class GameLoop : MonoBehaviour
 
     private IEnumerator NextRoundRoutine()
     {
-        Debug.Log("Round terminé !");
+        // ============================
+        // TEST POINT A (début transition)
+        // Si tu vois un gros trou AVANT même WaitForSeconds, c'est ici/ailleurs.
+        // ============================
+        float t0 = Time.realtimeSinceStartup;
 
+        Debug.Log("Round terminé !");
         ShowRoundEndUI();
+
+        float t1 = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] A) After ShowRoundEndUI: {(t1 - t0) * 1000f:F2} ms");
 
         yield return new WaitForSeconds(timeBetweenRounds);
 
+        // ============================
+        // TEST POINT B (juste après l'attente)
+        // Normalement ~0ms. Si ça spike ici: autre système en parallèle.
+        // ============================
+        float t2 = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] B) After WaitForSeconds: {(t2 - t1) * 1000f:F2} ms (ignore si tu as alt-tab / pause)");
+
         HideRoundEndUI();
 
+        float t3 = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] C) HideRoundEndUI: {(t3 - t2) * 1000f:F2} ms");
+
+        // ============================
+        // TEST POINT D (RESPAWN)
+        // Très gros suspect: Respawn() peut Instantiate, FindObjects, reset Animator, etc.
+        // ============================
+        float respawnStart = Time.realtimeSinceStartup;
+
+        int respawnCount = 0;
         foreach (GameObject player in _player)
         {
             if (player == null) continue;
@@ -187,16 +241,33 @@ public class GameLoop : MonoBehaviour
             PlayerRespawn playerRespawn = player.GetComponent<PlayerRespawn>();
             if (playerRespawn != null && playerInfo != null && playerInfo.IsDead())
             {
+                respawnCount++;
                 playerRespawn.Respawn();
             }
         }
+
+        float respawnEnd = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] D) Respawn total: {(respawnEnd - respawnStart) * 1000f:F2} ms (count={respawnCount})");
 
         _inCombat = false;
         _lastPlayerDamagedTime = -999f;
         _currentMusicState = MusicState.Calm;
 
+        // ============================
+        // TEST POINT E (StartNextRound)
+        // Ça inclut HandleMusicForRound + StartRound (et donc spawn smoothed)
+        // ============================
+        float nextRoundStart = Time.realtimeSinceStartup;
         StartNextRound();
+        float nextRoundEnd = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] E) StartNextRound(): {(nextRoundEnd - nextRoundStart) * 1000f:F2} ms");
+
+        // ============================
+        // TEST POINT F (fin transition)
+        // ============================
         _isTransitioning = false;
+        float tEnd = Time.realtimeSinceStartup;
+        Debug.Log($"[BetweenWaves] F) NextRoundRoutine TOTAL: {(tEnd - t0) * 1000f:F2} ms");
     }
 
     private void ShowRoundEndUI()
@@ -211,16 +282,38 @@ public class GameLoop : MonoBehaviour
 
     private void StartRound()
     {
+        // ============================
+        // TEST POINT G (StartRound)
+        // On mesure: HUD event + lancement spawn coroutine + musique
+        // ============================
+        float t0 = Time.realtimeSinceStartup;
+
         Debug.Log($"Round {_currentRound} started with {baseEnemiesPerRound} enemies.");
         OnWaveChanged?.Invoke(_currentRound, maxNumberOfRounds);
-        SpawnEnemies(baseEnemiesPerRound);
+
+        float t1 = Time.realtimeSinceStartup;
+
+        if (_spawnCoroutine != null)
+            StopCoroutine(_spawnCoroutine);
+
+        _spawnCoroutine = StartCoroutine(SpawnEnemiesSmoothed(baseEnemiesPerRound));
+
+        float t2 = Time.realtimeSinceStartup;
 
         if (_gameLoopSound != null)
         {
             _gameLoopSound.SetCalmMix();
         }
 
+        float t3 = Time.realtimeSinceStartup;
+
         _currentMusicState = MusicState.Calm;
+
+        Debug.Log(
+            $"[StartRound] HUD event: {(t1 - t0) * 1000f:F2} ms, " +
+            $"Start spawn coroutine: {(t2 - t1) * 1000f:F2} ms, " +
+            $"Music SetCalmMix: {(t3 - t2) * 1000f:F2} ms"
+        );
     }
 
     private void StartNextRound()
@@ -233,28 +326,58 @@ public class GameLoop : MonoBehaviour
 
         ++_currentRound;
 
+        // ============================
+        // TEST POINT H (music round switch)
+        // ============================
+        float t0 = Time.realtimeSinceStartup;
+
         if (_gameLoopSound != null)
         {
             _gameLoopSound.HandleMusicForRound(_currentRound);
             _gameLoopSound.SetCalmMix();
         }
 
+        float t1 = Time.realtimeSinceStartup;
+        Debug.Log($"[StartNextRound] Music ops: {(t1 - t0) * 1000f:F2} ms");
+
         StartRound();
     }
 
-    private void SpawnEnemies(int amount)
+    private IEnumerator SpawnEnemiesSmoothed(int amount)
     {
         if (spawners.Count == 0)
         {
             Debug.LogWarning("Aucun SpawnerEnemy trouvé dans GameLoop.");
-            return;
+            yield break;
         }
 
-        for (int i = 0; i < amount; i++)
+        int perFrame = Mathf.Max(1, enemiesPerFrame);
+        int spawned = 0;
+
+        while (spawned < amount)
         {
-            SpawnerEnemy chosenSpawner = spawners[Random.Range(0, spawners.Count)];
-            chosenSpawner.SpawnEnemy(difficulty);
+            // ============================
+            // TEST POINT I (spawn batch par frame)
+            // Si tu vois un frame qui explose, tu le verras ici.
+            // ============================
+            float frameStart = Time.realtimeSinceStartup;
+
+            int batch = Mathf.Min(perFrame, amount - spawned);
+
+            for (int i = 0; i < batch; i++)
+            {
+                SpawnerEnemy chosenSpawner = spawners[Random.Range(0, spawners.Count)];
+                chosenSpawner.SpawnEnemy(difficulty);
+                spawned++;
+            }
+
+            float frameEnd = Time.realtimeSinceStartup;
+            Debug.Log($"[SpawnSmoothed] Spawned {batch} this frame, cost: {(frameEnd - frameStart) * 1000f:F2} ms (totalSpawned={spawned}/{amount})");
+
+            yield return null;
         }
+
+        _spawnCoroutine = null;
     }
 
     private void EndGameLoop()
