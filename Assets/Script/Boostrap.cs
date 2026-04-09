@@ -10,7 +10,6 @@ public class Bootstrap : MonoBehaviour
 
     private IEnumerator Start()
     {
-        Debug.Log("Bootstrap chargé");
 
         Instantiate(uiManagerPrefab);
         Instantiate(inputManagerPrefab);

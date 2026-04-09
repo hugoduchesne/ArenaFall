@@ -94,11 +94,11 @@ public class GameLoopSoundSetting : MonoBehaviour
     
     public void SetAmbientLavaSoundVolume(int value)
     {
-        ambientWindSoundVolume = Mathf.Clamp(value, 0, 100);
+        ambientLavaSoundVolume = Mathf.Clamp(value, 0, 100);
     }
 
     public float GetAmbientLavaSoundVolumeNormalized()
     {
-        return ambientWindSoundVolume / 100f;
+        return ambientLavaSoundVolume / 100f;
     }
 }

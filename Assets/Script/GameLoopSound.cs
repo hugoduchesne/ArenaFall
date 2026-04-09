@@ -235,7 +235,6 @@ public class GameLoopSound : MonoBehaviour
 
     public void SetCalmMix()
     {
-        Debug.Log("Setting calm mix");
         _baseTarget = 1f;
         _tensionTarget = 0f;
         _combatTarget = 0f;
@@ -243,7 +242,6 @@ public class GameLoopSound : MonoBehaviour
 
     public void SetTensionMix()
     {
-        Debug.Log("Setting tension mix");
         _baseTarget = 0.2f;
         _tensionTarget = 1f;
         _combatTarget = 0f;
@@ -251,7 +249,6 @@ public class GameLoopSound : MonoBehaviour
 
     public void SetCombatMix()
     {
-        Debug.Log("Setting combat mix");
         _baseTarget = 0.2f;
         _tensionTarget = 0.7f;
         _combatTarget = 1f;

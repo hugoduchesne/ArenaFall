@@ -10,7 +10,6 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
     {
         _playerInfo = GetComponent<PlayerInfo>();
         _damageFlash = GetComponent<DamageFlash>();
-        Debug.Log(_damageFlash != null ? "DamageFlash trouvé" : "DamageFlash NULL");
     }
     
     public void TakeDamage(DamageInfo damageInfo)
@@ -20,7 +19,6 @@ public class PlayerHealtManager : MonoBehaviour, IDamageable
         GameLoop.Instance?.NotifyPlayerDamaged();
 
         int healt = _playerInfo.GetHealth() - damageInfo.damage;
-        Debug.Log($"{gameObject.name} healt {healt}");
 
         _damageFlash?.Flash();
 

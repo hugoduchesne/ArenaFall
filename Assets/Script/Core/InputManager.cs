@@ -23,8 +23,7 @@ public class InputManager : MonoBehaviour
 
         _profiles["keyboard_mouse"] = Load("keyboard_mouse");
         _profiles["gamepad"]        = Load("gamepad");
-
-        Debug.Log("InputManager chargé ✓");
+        
     }
 
     // ─── PROFILES ─────────────────────────────────────────────────────
@@ -59,8 +58,7 @@ public class InputManager : MonoBehaviour
             Destroy(rc.gameObject);
             _rebindControllers.Remove(deviceId); // ← important, forcer recréation
         }
-
-        Debug.Log($"Profile reset: {deviceId}");
+        
     }
 
     private ControlProfile Load(string deviceId)

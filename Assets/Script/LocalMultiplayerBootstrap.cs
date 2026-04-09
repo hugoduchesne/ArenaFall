@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LocalMultiplayerBootstrap : MonoBehaviour
 {
@@ -9,14 +10,73 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
     [SerializeField] private Vector3 player1SpawnPosition;
     [SerializeField] private Vector3 player2SpawnPosition;
 
+    private Scene _arenaScene;
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
+    }
+
     private void Start()
     {
-        Debug.Log("[Bootstrap] Start() appelé");
         var config = GameSessionManager.Instance.Config;
-        Debug.Log($"[Bootstrap] Config: {config.playerCount} joueurs, P1: {config.player1DeviceId}");
-        Debug.Log($"[Bootstrap] playerPrefab: {(playerPrefab != null ? playerPrefab.name : "NULL")}");
         SpawnPlayers(config);
         GameSessionManager.Instance.NotifyPlayersReady();
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "Arena")
+            return;
+
+        _arenaScene = scene;
+
+        // Désactive tous les AudioListener qui ne sont pas dans Arena (ex: celui de Bootstrap)
+        DisableAudioListenersNotInScene(_arenaScene);
+    }
+
+    private void OnSceneUnloaded(Scene scene)
+    {
+        if (scene.name != "Arena")
+            return;
+
+        // Optionnel: si Arena est déchargée (retour menu), on peut réactiver les listeners hors Arena
+        EnableAudioListenersNotInScene(scene);
+
+        _arenaScene = default;
+    }
+
+    private void DisableAudioListenersNotInScene(Scene allowedScene)
+    {
+        var listeners = FindObjectsByType<AudioListener>(FindObjectsSortMode.None);
+        foreach (var l in listeners)
+        {
+            if (l == null) continue;
+
+            // Si le listener n'est pas dans la scène Arena -> on le coupe
+            if (l.gameObject.scene != allowedScene)
+                l.enabled = false;
+        }
+    }
+
+    private void EnableAudioListenersNotInScene(Scene excludedScene)
+    {
+        var listeners = FindObjectsByType<AudioListener>(FindObjectsSortMode.None);
+        foreach (var l in listeners)
+        {
+            if (l == null) continue;
+
+            // Si le listener n'est pas dans l'ancienne scène Arena -> on le remet
+            if (l.gameObject.scene != excludedScene)
+                l.enabled = true;
+        }
     }
 
     private void SetActiveCamera()
@@ -43,7 +103,6 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
             .Initialize("player1", config.playerCount == 1 ? "any" : config.player1DeviceId);
         SetupPlayerCamera(p1, 1, config.playerCount);
 
-
         PlayerRespawn respawn1 = p1.GetComponent<PlayerRespawn>();
         if (respawn1 != null)
             respawn1.SetSpawnPoint(player1SpawnPosition, rot);
@@ -57,7 +116,7 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
               .Initialize("player2", config.player2DeviceId);
             SetupPlayerCamera(p2, 2, config.playerCount);
 
-            // Désactiver l'AudioListener du joueur 2
+            // Désactiver l'AudioListener du joueur 2 (1 seul listener pour éviter le warning Unity)
             var listener = p2.GetComponentInChildren<AudioListener>();
             if (listener != null) listener.enabled = false;
 
@@ -89,17 +148,14 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
         {
             if (playerIndex == 1)
             {
-                // Haut
                 cam.rect = new Rect(0f, 0f, 0.5f, 1f);
             }
             else
             {
-                // Bas
                 cam.rect = new Rect(0.5f, 0f, 0.5f, 1f);
             }
         }
-
-        Debug.Log($"[Camera P{playerIndex}] rect:{cam.rect} active:{cam.gameObject.activeInHierarchy} enabled:{cam.enabled} depth:{cam.depth}");
+        
     }
 
     private void CreateSplitScreenDivider()

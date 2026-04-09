@@ -28,7 +28,6 @@ public class GameSessionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         Config = new GameSessionConfig();
-        Debug.Log("GameSessionManager chargé ✓");
     }
 
     public void ApplyConfig(GameSessionConfig config)

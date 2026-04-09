@@ -24,7 +24,6 @@ public class EnemyHit : MonoBehaviour
     
     public void StartHitWindow()
     {
-        Debug.Log("Hit window start");
         _alreadyHit.Clear();
         _enemyInfo.SetIsAttacking(true);
         weaponCollider.enabled = true;
@@ -35,7 +34,6 @@ public class EnemyHit : MonoBehaviour
     {
         _enemyInfo.SetIsAttacking(false);
         weaponCollider.enabled = false;
-        Debug.Log("Hit window end");
     }
 
     private void OnTriggerEnter(Collider other)
@@ -64,7 +62,6 @@ public class EnemyHit : MonoBehaviour
         
         _soundSetting.HandleAxeHitSound();
         
-
-        Debug.Log("Axe hit Player");
+        
     }
 }

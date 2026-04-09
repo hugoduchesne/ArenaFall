@@ -45,6 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkUI
   playerPrefab: {fileID: 8528381223106294173, guid: 571593700a8d39c4195c58cf2e19977b, type: 3}
-  playerCount: 1
   player1SpawnPosition: {x: -2, y: 1, z: 2}
   player2SpawnPosition: {x: 5, y: 1, z: 5}
+  bootstrapCamera: {fileID: 8715170405530846709}

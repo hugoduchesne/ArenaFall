@@ -34,13 +34,10 @@ public class UIManager : MonoBehaviour
     {
         if (mode == LoadSceneMode.Additive)
         {
-            Debug.Log($"[UIManager] Scène additive chargée : {scene.name}");
             return;
         }
 
         _navigationStack.Clear();
-
-        Debug.Log($"[UIManager] Scène chargée : {scene.name}");
     }
 
     private void OnSceneUnloaded(Scene scene)
@@ -71,7 +68,6 @@ public class UIManager : MonoBehaviour
     public void RegisterPanel(string id, BasePanel panel)
     {
         _panels[id] = panel;
-        Debug.Log($"Panel enregistré : {id}");
     }
 
     public void ShowPanel(string id)
