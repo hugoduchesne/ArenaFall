@@ -14,11 +14,10 @@ public class GameLoop : MonoBehaviour
     [SerializeField] private float combatMusicHoldDuration = 10f;
 
     [Header("Spawn Smoothing")]
-    [Tooltip("Nombre d'ennemis spawnés par frame. 1 = max lissage (recommandé).")]
     [SerializeField] private int enemiesPerFrame = 1;
 
     [Tooltip("Optionnel: pré-spawn (warmup) au lancement pour charger assets/shaders/anim et réduire les spikes en jeu.")]
-    [SerializeField] private int warmupEnemyCount = 0;
+    [SerializeField] private int warmupEnemyCount = 12;
 
     public static GameLoop Instance;
 
@@ -79,7 +78,6 @@ public class GameLoop : MonoBehaviour
     {
         yield return null;
 
-        // Warmup optionnel: décale les coûts lourds (Instantiate + Awake/Start + shaders) hors du gameplay
         if (warmupEnemyCount > 0)
             yield return StartCoroutine(WarmupEnemies(warmupEnemyCount));
 
@@ -104,9 +102,7 @@ public class GameLoop : MonoBehaviour
     private void UpdateCombatStatusFromTimer()
     {
         if (_inCombat && Time.time - _lastPlayerDamagedTime >= combatMusicHoldDuration)
-        {
             _inCombat = false;
-        }
     }
 
     private void UpdateMusicState()
@@ -117,17 +113,11 @@ public class GameLoop : MonoBehaviour
         MusicState targetState;
 
         if (_inCombat)
-        {
             targetState = MusicState.Combat;
-        }
         else if (_enemies.Count <= 2)
-        {
             targetState = MusicState.Tension;
-        }
         else
-        {
             targetState = MusicState.Calm;
-        }
 
         if (targetState == _currentMusicState)
             return;
@@ -139,11 +129,9 @@ public class GameLoop : MonoBehaviour
             case MusicState.Calm:
                 _gameLoopSound.SetCalmMix();
                 break;
-
             case MusicState.Tension:
                 _gameLoopSound.SetTensionMix();
                 break;
-
             case MusicState.Combat:
                 _gameLoopSound.SetCombatMix();
                 break;
@@ -159,9 +147,7 @@ public class GameLoop : MonoBehaviour
     public void RegistryPlayer(GameObject player)
     {
         if (player != null && !_player.Contains(player))
-        {
             _player.Add(player);
-        }
     }
 
     public void UnregistryPlayer(GameObject player)
@@ -200,18 +186,13 @@ public class GameLoop : MonoBehaviour
 
     private IEnumerator NextRoundRoutine()
     {
-
         Debug.Log("Round terminé !");
         ShowRoundEndUI();
-        
 
         yield return new WaitForSeconds(timeBetweenRounds);
 
         HideRoundEndUI();
-        
-        
 
-        int respawnCount = 0;
         foreach (GameObject player in _player)
         {
             if (player == null) continue;
@@ -219,50 +200,38 @@ public class GameLoop : MonoBehaviour
             PlayerInfo playerInfo = player.GetComponent<PlayerInfo>();
             PlayerRespawn playerRespawn = player.GetComponent<PlayerRespawn>();
             if (playerRespawn != null && playerInfo != null && playerInfo.IsDead())
-            {
-                respawnCount++;
                 playerRespawn.Respawn();
-            }
         }
-        
 
         _inCombat = false;
         _lastPlayerDamagedTime = -999f;
         _currentMusicState = MusicState.Calm;
-        
+
         StartNextRound();
-        
+
         _isTransitioning = false;
     }
 
-    private void ShowRoundEndUI()
-    {
-        Debug.Log("Afficher UI de fin de round");
-    }
-
-    private void HideRoundEndUI()
-    {
-        Debug.Log("Cacher UI");
-    }
+    private void ShowRoundEndUI() => Debug.Log("Afficher UI de fin de round");
+    private void HideRoundEndUI() => Debug.Log("Cacher UI");
 
     private void StartRound()
     {
-
         Debug.Log($"Round {_currentRound} started with {baseEnemiesPerRound} enemies.");
         OnWaveChanged?.Invoke(_currentRound, maxNumberOfRounds);
-        
 
         if (_spawnCoroutine != null)
             StopCoroutine(_spawnCoroutine);
 
         _spawnCoroutine = StartCoroutine(SpawnEnemiesSmoothed(baseEnemiesPerRound));
-        
 
         if (_gameLoopSound != null)
         {
             _gameLoopSound.SetCalmMix();
+
+            if (_currentRound == 1)
+                _gameLoopSound.PlayRoundStartJingle(1);
         }
-        
 
         _currentMusicState = MusicState.Calm;
     }
@@ -276,14 +245,13 @@ public class GameLoop : MonoBehaviour
         }
 
         ++_currentRound;
-        
 
         if (_gameLoopSound != null)
         {
+            _gameLoopSound.PlayRoundStartJingle(_currentRound);
             _gameLoopSound.HandleMusicForRound(_currentRound);
             _gameLoopSound.SetCalmMix();
         }
-        
 
         StartRound();
     }
@@ -301,7 +269,6 @@ public class GameLoop : MonoBehaviour
 
         while (spawned < amount)
         {
-
             int batch = Mathf.Min(perFrame, amount - spawned);
 
             for (int i = 0; i < batch; i++)
@@ -310,7 +277,6 @@ public class GameLoop : MonoBehaviour
                 chosenSpawner.SpawnEnemy(difficulty);
                 spawned++;
             }
-            
 
             yield return null;
         }
@@ -321,6 +287,15 @@ public class GameLoop : MonoBehaviour
     private void EndGameLoop()
     {
         Debug.Log("Game Over — Victory !");
+        if (_gameLoopSound != null) _gameLoopSound.PlayYouWinJingle();
+        foreach (GameObject player in _player)
+        {
+            if (player == null) continue;
+            PlayerActionSound playerActionSound = player.GetComponent<PlayerActionSound>();
+            if (playerActionSound != null)
+                playerActionSound.StopRunningSound();
+            
+        }
         ShowGameOverUI(victory: true);
     }
 
@@ -328,6 +303,8 @@ public class GameLoop : MonoBehaviour
     {
         if (_isTransitioning) return;
         _isTransitioning = true;
+
+        if (_gameLoopSound != null) _gameLoopSound.PlayYouLoseJingle();
         ShowGameOverUI(victory: false);
     }
 
@@ -344,10 +321,6 @@ public class GameLoop : MonoBehaviour
     public void SetIsInCombat(bool isInCombat)
     {
         _inCombat = isInCombat;
-
-        if (isInCombat)
-        {
-            _lastPlayerDamagedTime = Time.time;
-        }
+        if (isInCombat) _lastPlayerDamagedTime = Time.time;
     }
 }
