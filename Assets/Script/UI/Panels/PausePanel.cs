@@ -28,17 +28,20 @@ public class PausePanel : BasePanel
 
     private void OnResume()
     {
+        MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.ResumeGame();
         UIManager.Instance.HidePanel("pause"); // ← au lieu de GoBack()
     }
 
     private void OnSettings()
     {
+        MenuMusic.Instance.PlayClick();
         UIManager.Instance.ShowPanel("settings");
     }
 
     private void OnQuitToMainMenu()
     {
+        MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.QuitToMainMenu();
         UIManager.Instance.HidePanel("pause");
         UIManager.Instance.ShowPanel("main-menu");

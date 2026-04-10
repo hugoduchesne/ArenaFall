@@ -73,7 +73,8 @@ public class LoadingPanel : BasePanel
 
         yield return new WaitUntil(() => _playersReady);
         Debug.Log($"[Loading] Joueurs prêts !");
-
+        
+        MenuMusic.Instance.StopMenuMusic();
         yield return new WaitForSeconds(0.2f);
         GameSessionManager.Instance.SetRestarting(false);
         Hide();

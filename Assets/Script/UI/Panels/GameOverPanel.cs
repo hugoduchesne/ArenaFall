@@ -33,6 +33,7 @@ public class GameOverPanel : BasePanel
 
     private void OnMainMenu()
     {
+        MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.SetState(GameState.None);
         Time.timeScale = 1f;
 
