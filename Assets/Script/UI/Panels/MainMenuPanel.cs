@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -10,10 +12,13 @@ public class MainMenuPanel : BasePanel
     private Button _btnContinue;
     private Button _btnRestart;
 
+    private VisualElement _container;
+
     private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
 
+        _container   = root.Q<VisualElement>("container");
         _btnPlay     = root.Q<Button>("btn-play");
         _btnContinue = root.Q<Button>("btn-continue");
         _btnRestart  = root.Q<Button>("btn-restart");
@@ -24,11 +29,53 @@ public class MainMenuPanel : BasePanel
 
         root.Q<Button>("btn-settings").clicked += () => UIManager.Instance.ShowPanel("settings");
         root.Q<Button>("btn-exit").clicked     += () => Application.Quit();
+
+        RegisterButtonAnimations(root);
     }
 
-    protected override void OnShow()
+    protected override IEnumerator OnShow()
     {
+        // RefreshButtons first – before any yield.
         RefreshButtons();
+
+        var root = GetComponent<UIDocument>().rootVisualElement;
+        if (_container == null) yield break;
+
+        // Initial container state.
+        _container.style.opacity = 0f;
+        UIAnimator.SetTranslate(_container, new Vector2(-120f, 0f));
+
+        // Collect visible buttons for stagger.
+        var buttons = new List<VisualElement>();
+        foreach (var btn in root.Query<Button>().ToList())
+        {
+            if (btn.resolvedStyle.display != DisplayStyle.None)
+            {
+                btn.style.opacity = 0f;
+                UIAnimator.SetTranslate(btn, new Vector2(0f, 25f));
+                buttons.Add(btn);
+            }
+        }
+
+        yield return null; // Let UI Toolkit apply initial states.
+
+        // Container slides from left (Slow In / Slow Out).
+        StartCoroutine(UIAnimator.FadeSlideIn(this, _container, new Vector2(-120f, 0f), 0.35f, Ease.OutCubic));
+
+        yield return new WaitForSecondsRealtime(0.12f);
+
+        // Buttons stagger (Overlapping Action – each button runs its own animation).
+        yield return UIAnimator.Stagger(this, buttons,
+            el => UIAnimator.FadeSlideIn(this, el, new Vector2(0f, 25f), 0.3f, Ease.OutBack),
+            delayBetween: 0.07f);
+
+        UISoundPlayer.Instance?.PlayPanelOpen();
+    }
+
+    protected override IEnumerator OnHide()
+    {
+        if (_container == null) yield break;
+        yield return UIAnimator.FadeSlideOut(this, _container, new Vector2(-80f, 0f), 0.22f, Ease.InCubic);
     }
 
     private void RefreshButtons()
@@ -45,7 +92,6 @@ public class MainMenuPanel : BasePanel
         var arenaScene = SceneManager.GetSceneByName("Arena");
         if (!arenaScene.isLoaded)
         {
-            // Arena a été déchargée, recharger via LoadingPanel
             UIManager.Instance.ShowPanel("loading");
             return;
         }
