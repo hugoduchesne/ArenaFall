@@ -16,7 +16,11 @@ public class HomePanel : BasePanel
             return;
         }
 
-        btn.clicked += () => UIManager.Instance.ShowPanel("main-menu");
+        btn.clicked += () =>
+        {
+            MenuMusic.Instance.PlayClick();
+            UIManager.Instance.ShowPanel("main-menu");
+        };
     }
 
     protected override void OnShow()
