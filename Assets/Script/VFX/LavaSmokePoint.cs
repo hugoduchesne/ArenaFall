@@ -1,17 +1,17 @@
+using System.Collections;
 using UnityEngine;
 
 public class LavaSmokePoint : MonoBehaviour
 {
     [SerializeField] private PooledVFX smokePrefab;
-    [SerializeField] private int warmup = 1;
-    [SerializeField] private int maxSize = 32;
-
     private PooledVFX _instance;
 
-    private void Start()
+    private IEnumerator Start()
     {
+        yield return null;
+
         if (smokePrefab == null || VFXPool.Instance == null)
-            return;
+            yield break;
 
         _instance = VFXPool.Instance.Spawn(
             smokePrefab,
