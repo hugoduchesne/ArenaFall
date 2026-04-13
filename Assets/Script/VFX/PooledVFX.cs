@@ -13,6 +13,7 @@ public class PooledVFX : MonoBehaviour
 
         private VFXPool _pool;
         private Coroutine _releaseRoutine;
+        private static bool s_isQuitting;
 
         public PooledVFX OriginPrefab { get; private set; }
         public bool IsReleased { get; private set; }
@@ -43,6 +44,9 @@ public class PooledVFX : MonoBehaviour
 
             if (_releaseRoutine != null)
                 StopCoroutine(_releaseRoutine);
+
+            if (s_isQuitting || !isActiveAndEnabled || !gameObject.activeInHierarchy)
+                return;
 
             _releaseRoutine = StartCoroutine(WaitAndReleaseWhenDone());
 
@@ -87,7 +91,8 @@ public class PooledVFX : MonoBehaviour
             while (AnyAlive())
                 yield return null;
 
-            _pool.Release(this);
+            if (_pool != null)
+                _pool.Release(this);
         }
 
         private bool AnyAlive()
@@ -118,5 +123,60 @@ public class PooledVFX : MonoBehaviour
 
             flashLight.intensity = 0f;
             flashLight.gameObject.SetActive(false);
+        }
+        
+        
+        private void OnApplicationQuit()
+        {
+            s_isQuitting = true;
+        }
+
+        private void OnDisable()
+        {
+            if (_releaseRoutine != null)
+            {
+                StopCoroutine(_releaseRoutine);
+                _releaseRoutine = null;
+            }
+        }
+        
+        private void ReleaseToPoolImmediate()
+        {
+            if (_releaseRoutine != null)
+            {
+                StopCoroutine(_releaseRoutine);
+                _releaseRoutine = null;
+            }
+
+            if (flashLight != null)
+                flashLight.gameObject.SetActive(false);
+
+            if (_pool != null)
+                _pool.Release(this);
+        }
+        
+        public void StopAndRelease()
+        {
+            if (IsReleased) return;
+            
+            if (s_isQuitting || !isActiveAndEnabled || !gameObject.activeInHierarchy)
+            {
+                ReleaseToPoolImmediate();
+                return;
+            }
+
+            if (_releaseRoutine != null)
+                StopCoroutine(_releaseRoutine);
+
+            if (systems == null || systems.Length == 0)
+                systems = GetComponentsInChildren<ParticleSystem>(true);
+
+            for (int i = 0; i < systems.Length; i++)
+            {
+                if (systems[i] == null) continue;
+                systems[i].Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
+            _releaseRoutine = StartCoroutine(WaitAndReleaseWhenDone());
         }
 }
