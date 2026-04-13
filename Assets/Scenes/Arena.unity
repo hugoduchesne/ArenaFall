@@ -897,67 +897,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1844986330485207723, guid: 86fab799a7bd869438764f7494335b70, type: 3}
   m_PrefabInstance: {fileID: 1683069304}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &911312589
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3213268634057178879, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_Name
-      value: Particle System
-      objectReference: {fileID: 0}
-    - target: {fileID: 3213268634057178879, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -6.06729
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.67417
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9134119562814751214, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
 --- !u!1 &982073969
 GameObject:
   m_ObjectHideFlags: 0
@@ -974,7 +913,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &982073970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -987,7 +926,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a85934565ca5f6444a07521b98a787b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VFXTester
-  prefab: {fileID: 1737401595}
+  prefab: {fileID: 0}
   warmup: 10
 --- !u!4 &982073971
 Transform:
@@ -1679,17 +1618,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 605d2c73c3f15ea4a825660f599df592, type: 3}
---- !u!114 &1737401595 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5042561248364448795, guid: c812023cc3e41444793ac5c24bbe9967, type: 3}
-  m_PrefabInstance: {fileID: 911312589}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6d34ed896efddd44924859e9b9889be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PooledVFX
 --- !u!1 &1740593437
 GameObject:
   m_ObjectHideFlags: 0
@@ -2646,5 +2574,4 @@ SceneRoots:
   - {fileID: 4872281275556863502}
   - {fileID: 588891630}
   - {fileID: 1740593439}
-  - {fileID: 911312589}
   - {fileID: 982073971}
