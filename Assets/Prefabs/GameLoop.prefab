@@ -57,6 +57,9 @@ MonoBehaviour:
   baseEnemiesPerRound: 4
   difficulty: 1
   timeBetweenRounds: 3
+  combatMusicHoldDuration: 10
+  enemiesPerFrame: 1
+  warmupEnemyCount: 0
 --- !u!114 &6490964157284391592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77,6 +80,7 @@ MonoBehaviour:
   ambientWindSoundVolume: 100
   ambientLavaSoundVolume: 100
   roundMusicVolume: 100
+  jinglesVolume: 100
 --- !u!82 &360619921522674973
 AudioSource:
   m_ObjectHideFlags: 0
@@ -293,5 +297,13 @@ MonoBehaviour:
   round3TensionClip: {fileID: 8300000, guid: 9a36340634f6bae43bab1e3552585fb3, type: 3}
   round3CombatClip: {fileID: 8300000, guid: 2e6ac0060050edb4b83dcf4782c62de5, type: 3}
   ambientClip: {fileID: 8300000, guid: 038ac05f8df02e04dba57a742dfcdd1f, type: 3}
+  StartingRound1Clip: {fileID: 8300000, guid: 99d1cfdad14ccbe4e923d365d8cc55bf, type: 3}
+  StartingRound2Clip: {fileID: 8300000, guid: d2a3968b685504648be377e51cbd9aef, type: 3}
+  StartingRound3Clip: {fileID: 8300000, guid: e9e493d81300784438d595cd36f56f69, type: 3}
+  YouWinClip: {fileID: 8300000, guid: 3af929063a3a5e44bb660eec37476c13, type: 3}
+  YouLoseClip: {fileID: 8300000, guid: 90d0c438cfa868046963fac8e1f32840, type: 3}
+  stopPreviousJingle: 1
+  musicDuckedFactor: 0.3
+  duckFadeDownDuration: 0.15
   musicFadeDuration: 1.5
   channelLerpSpeed: 1.5

@@ -33,6 +33,7 @@ public class SettingsPanel : BasePanel
 
     private void OnEnable()
     {
+        MenuMusic.Instance.PlayClick();
         var root = GetComponent<UIDocument>().rootVisualElement;
 
         _columnCategories = root.Q("column-categories");
@@ -41,7 +42,11 @@ public class SettingsPanel : BasePanel
         _infoDescription  = root.Q<Label>("info-description");
 
         // Footer
-        root.Q<Button>("btn-back").clicked += () => UIManager.Instance.GoBack();
+        root.Q<Button>("btn-back").clicked += () =>
+        {
+            MenuMusic.Instance.PlayClick();
+            UIManager.Instance.GoBack();
+        };
 
         LoadControlsTab();
     }
@@ -72,6 +77,7 @@ public class SettingsPanel : BasePanel
 
         btn.clicked += () =>
         {
+            MenuMusic.Instance.PlayClick();
             SelectCategory(btn);
             onClick?.Invoke();
         };
@@ -151,6 +157,7 @@ public class SettingsPanel : BasePanel
         resetBtn.AddToClassList("btn-reset");
         resetBtn.clicked += () =>
         {
+            MenuMusic.Instance.PlayClick();
             InputManager.Instance.ResetProfile(deviceId);
             LoadKeybindsContent();
         };
@@ -186,6 +193,7 @@ public class SettingsPanel : BasePanel
 
         btn.clicked += () =>
         {
+            MenuMusic.Instance.PlayClick();
             bool requestingGamepad = deviceId == "gamepad";
             bool activeIsGamepad = UnityEngine.InputSystem.Gamepad.current != null &&
                                 UnityEngine.InputSystem.Gamepad.current.wasUpdatedThisFrame;

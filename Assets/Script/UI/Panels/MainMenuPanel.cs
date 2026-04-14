@@ -23,7 +23,11 @@ public class MainMenuPanel : BasePanel
         _btnContinue = root.Q<Button>("btn-continue");
         _btnRestart  = root.Q<Button>("btn-restart");
 
-        _btnPlay.clicked     += () => UIManager.Instance.ShowPanel("game-config");
+        _btnPlay.clicked     += () =>
+        {
+            UIManager.Instance.ShowPanel("game-config");
+            MenuMusic.Instance.PlayClick();
+        };
         _btnContinue.clicked += OnContinue;
         _btnRestart.clicked  += OnRestart;
 
@@ -87,6 +91,7 @@ public class MainMenuPanel : BasePanel
 
     private void OnContinue()
     {
+        MenuMusic.Instance.PlayClick();
         var arenaScene = SceneManager.GetSceneByName("Arena");
         if (!arenaScene.isLoaded)
         {
@@ -102,6 +107,7 @@ public class MainMenuPanel : BasePanel
 
     private void OnRestart()
     {
+        MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.SetRestarting(true);
         GameSessionManager.Instance.SetState(GameState.None);
         var arenaScene = SceneManager.GetSceneByName("Arena");

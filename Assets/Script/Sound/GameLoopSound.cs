@@ -22,6 +22,23 @@ public class GameLoopSound : MonoBehaviour
     [Header("Ambient Clip")]
     [SerializeField] private AudioClip ambientClip;
 
+    [Header("Jingle Clip")]
+    [SerializeField] private AudioClip StartingRound1Clip;
+    [SerializeField] private AudioClip StartingRound2Clip;
+    [SerializeField] private AudioClip StartingRound3Clip;
+    [SerializeField] private AudioClip YouWinClip;
+    [SerializeField] private AudioClip YouLoseClip;
+
+    [Header("Jingle Settings")]
+    [SerializeField] private bool stopPreviousJingle = true;
+
+    [Header("Music Ducking (during jingles)")]
+    [Tooltip("Facteur appliqué à la musique pendant un jingle. 0.3 = 30%.")]
+    [SerializeField, Range(0f, 1f)] private float musicDuckedFactor = 0.3f;
+
+    [Tooltip("Temps (secondes) pour descendre la musique au volume ducké.")]
+    [SerializeField] private float duckFadeDownDuration = 0.15f;
+
     [Header("Fade")]
     [SerializeField] private float musicFadeDuration = 1.5f;
     [SerializeField] private float channelLerpSpeed = 1.5f;
@@ -37,9 +54,13 @@ public class GameLoopSound : MonoBehaviour
     private AudioSource _combatSourceB;
 
     private AudioSource _ambientSource;
+    private AudioSource _jingleSource;
 
     private bool _usingSetA = true;
     private Coroutine _musicFadeCoroutine;
+    
+    private float _musicDucking = 1f;
+    private Coroutine _duckDownCoroutine;
 
     private float _baseTarget = 1f;
     private float _tensionTarget = 0f;
@@ -58,6 +79,7 @@ public class GameLoopSound : MonoBehaviour
         _combatSourceB = gameObject.AddComponent<AudioSource>();
 
         _ambientSource = gameObject.AddComponent<AudioSource>();
+        _jingleSource = gameObject.AddComponent<AudioSource>();
 
         SetupMusicSource(_baseSourceA);
         SetupMusicSource(_tensionSourceA);
@@ -68,6 +90,7 @@ public class GameLoopSound : MonoBehaviour
         SetupMusicSource(_combatSourceB);
 
         SetupAmbientSource();
+        SetupJingleSource(_jingleSource);
     }
 
     private void Start()
@@ -88,25 +111,17 @@ public class GameLoopSound : MonoBehaviour
         AudioSource activeTension = GetActiveTensionSource();
         AudioSource activeCombat = GetActiveCombatSource();
 
-        activeBase.volume = Mathf.MoveTowards(
-            activeBase.volume,
-            _baseTarget * masterMusicVolume,
-            channelLerpSpeed * Time.deltaTime
-        );
+        float baseTargetVol = _baseTarget * masterMusicVolume * _musicDucking;
+        float tensionTargetVol = _tensionTarget * masterMusicVolume * _musicDucking;
+        float combatTargetVol = _combatTarget * masterMusicVolume * _musicDucking;
 
-        activeTension.volume = Mathf.MoveTowards(
-            activeTension.volume,
-            _tensionTarget * masterMusicVolume,
-            channelLerpSpeed * Time.deltaTime
-        );
-
-        activeCombat.volume = Mathf.MoveTowards(
-            activeCombat.volume,
-            _combatTarget * masterMusicVolume,
-            channelLerpSpeed * Time.deltaTime
-        );
-
+        activeBase.volume = Mathf.MoveTowards(activeBase.volume, baseTargetVol, channelLerpSpeed * Time.deltaTime);
+        activeTension.volume = Mathf.MoveTowards(activeTension.volume, tensionTargetVol, channelLerpSpeed * Time.deltaTime);
+        activeCombat.volume = Mathf.MoveTowards(activeCombat.volume, combatTargetVol, channelLerpSpeed * Time.deltaTime);
+        
         _ambientSource.volume = _soundSetting.GetAmbientWindSoundVolumeNormalized();
+        
+        _jingleSource.volume = 1f;
     }
 
     private void SetupMusicSource(AudioSource source)
@@ -124,6 +139,14 @@ public class GameLoopSound : MonoBehaviour
         _ambientSource.spatialBlend = 0f;
     }
 
+    private void SetupJingleSource(AudioSource source)
+    {
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 0f;
+        source.volume = _soundSetting.GetJinglesVolumeNormalized();
+    }
+
     public void HandleAmbientSound()
     {
         if (ambientClip == null || _soundSetting == null)
@@ -133,11 +156,75 @@ public class GameLoopSound : MonoBehaviour
         _ambientSource.volume = _soundSetting.GetAmbientWindSoundVolumeNormalized();
 
         if (!_ambientSource.isPlaying)
-        {
             _ambientSource.Play();
-        }
     }
 
+    
+    private void DuckMusicAndKeep()
+    {
+        if (_duckDownCoroutine != null)
+            StopCoroutine(_duckDownCoroutine);
+
+        _duckDownCoroutine = StartCoroutine(FadeDuckingDownAndKeep());
+    }
+
+    private IEnumerator FadeDuckingDownAndKeep()
+    {
+        float from = _musicDucking;
+        float to = musicDuckedFactor;
+
+        if (duckFadeDownDuration <= 0f)
+        {
+            _musicDucking = to;
+            _duckDownCoroutine = null;
+            yield break;
+        }
+
+        float t = 0f;
+        while (t < duckFadeDownDuration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / duckFadeDownDuration);
+            _musicDucking = Mathf.Lerp(from, to, k);
+            yield return null;
+        }
+
+        _musicDucking = to;
+        _duckDownCoroutine = null;
+    }
+    
+    public void PlayRoundStartJingle(int round)
+    {
+        if (_soundSetting == null) return;
+
+        AudioClip clip = null;
+        switch (round)
+        {
+            case 1: clip = StartingRound1Clip; break;
+            case 2: clip = StartingRound2Clip; break;
+            case 3: clip = StartingRound3Clip; break;
+        }
+
+        PlayJingleInternal(clip);
+    }
+
+    public void PlayYouWinJingle() => PlayJingleInternal(YouWinClip);
+    public void PlayYouLoseJingle() => PlayJingleInternal(YouLoseClip);
+
+    private void PlayJingleInternal(AudioClip clip)
+    {
+        if (_soundSetting == null) return;
+        if (clip == null) return;
+
+        if (stopPreviousJingle && _jingleSource.isPlaying)
+            _jingleSource.Stop();
+        
+        DuckMusicAndKeep();
+
+        float vol = _soundSetting.GetJinglesVolumeNormalized();
+        _jingleSource.PlayOneShot(clip, vol);
+    }
+    
     public void HandleMusicForRound(int round)
     {
         AudioClip baseClip = null;
@@ -166,9 +253,7 @@ public class GameLoopSound : MonoBehaviour
         }
 
         if (_musicFadeCoroutine != null)
-        {
             StopCoroutine(_musicFadeCoroutine);
-        }
 
         _musicFadeCoroutine = StartCoroutine(CrossfadeMusicSet(baseClip, tensionClip, combatClip));
     }
@@ -210,13 +295,15 @@ public class GameLoopSound : MonoBehaviour
             float oldMix = 1f - t;
             float newMix = t;
 
-            oldBase.volume = _baseTarget * musicVolume * oldMix;
-            oldTension.volume = _tensionTarget * musicVolume * oldMix;
-            oldCombat.volume = _combatTarget * musicVolume * oldMix;
+            float duck = _musicDucking;
 
-            newBaseSource.volume = _baseTarget * musicVolume * newMix;
-            newTensionSource.volume = _tensionTarget * musicVolume * newMix;
-            newCombatSource.volume = _combatTarget * musicVolume * newMix;
+            oldBase.volume = _baseTarget * musicVolume * oldMix * duck;
+            oldTension.volume = _tensionTarget * musicVolume * oldMix * duck;
+            oldCombat.volume = _combatTarget * musicVolume * oldMix * duck;
+
+            newBaseSource.volume = _baseTarget * musicVolume * newMix * duck;
+            newTensionSource.volume = _tensionTarget * musicVolume * newMix * duck;
+            newCombatSource.volume = _combatTarget * musicVolume * newMix * duck;
 
             yield return null;
         }
@@ -253,14 +340,7 @@ public class GameLoopSound : MonoBehaviour
         _tensionTarget = 0.7f;
         _combatTarget = 1f;
     }
-
-    public void RefreshVolumes()
-    {
-        if (_soundSetting == null)
-            return;
-
-        _ambientSource.volume = _soundSetting.GetAmbientWindSoundVolumeNormalized();
-    }
+    
 
     private AudioSource GetActiveBaseSource() => _usingSetA ? _baseSourceA : _baseSourceB;
     private AudioSource GetActiveTensionSource() => _usingSetA ? _tensionSourceA : _tensionSourceB;

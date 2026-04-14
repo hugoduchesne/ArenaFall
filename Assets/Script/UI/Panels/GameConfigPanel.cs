@@ -141,12 +141,15 @@ public class GameConfigPanel : BasePanel
 
         _btnBack.RegisterCallback<ClickEvent>(evt =>
         {
+            MenuMusic.Instance.PlayClick();
+            // Ignorer si vient d'un gamepad submit
             if (evt.pointerId == PointerId.mousePointerId)
                 OnBack();
         });
 
         _btnNext.RegisterCallback<ClickEvent>(evt =>
         {
+            MenuMusic.Instance.PlayClick();
             if (evt.pointerId == PointerId.mousePointerId)
                 OnNext();
         });
@@ -320,6 +323,7 @@ public class GameConfigPanel : BasePanel
     // Player count.
     private void SetPlayerCount(int count)
     {
+        MenuMusic.Instance.PlayClick();
         _config.playerCount = count;
         RefreshPlayerCount();
         _btnNext.Focus();
@@ -335,6 +339,7 @@ public class GameConfigPanel : BasePanel
     // Controllers.
     private void SwapControllers()
     {
+        MenuMusic.Instance.PlayClick();
         (_config.player1DeviceId, _config.player2DeviceId) =
             (_config.player2DeviceId, _config.player1DeviceId);
         RefreshDeviceLabels();
@@ -372,6 +377,7 @@ public class GameConfigPanel : BasePanel
             var captured = difficulty;
             btn.clicked += () =>
             {
+                MenuMusic.Instance.PlayClick();
                 _config.difficulty = captured;
                 RefreshDifficulty();
                 _btnNext.Focus();

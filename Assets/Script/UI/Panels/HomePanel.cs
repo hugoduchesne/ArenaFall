@@ -17,7 +17,11 @@ public class HomePanel : BasePanel
             return;
         }
 
-        btn.clicked += () => UIManager.Instance.ShowPanel("main-menu");
+        btn.clicked += () =>
+        {
+            MenuMusic.Instance.PlayClick();
+            UIManager.Instance.ShowPanel("main-menu");
+        };
 
         RegisterButtonAnimations(root);
     }

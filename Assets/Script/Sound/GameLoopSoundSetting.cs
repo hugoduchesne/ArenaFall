@@ -17,7 +17,11 @@ public class GameLoopSoundSetting : MonoBehaviour
     [Range(0, 100)][SerializeField] private int ambientWindSoundVolume = 100;
     [Range(0, 100)][SerializeField] private int ambientLavaSoundVolume = 100;
 
+    [Header("Music")]
     [Range(0, 100)][SerializeField] private int roundMusicVolume = 100;
+    
+    [Header("Jingles")]
+    [Range(0, 100)][SerializeField] private int jinglesVolume = 100;
 
     public void SetFireBallStartVolume(int value)
     {
@@ -100,5 +104,15 @@ public class GameLoopSoundSetting : MonoBehaviour
     public float GetAmbientLavaSoundVolumeNormalized()
     {
         return ambientLavaSoundVolume / 100f;
+    }
+
+    public void SetJingleVolume(int value)
+    {
+        jinglesVolume = Mathf.Clamp(value, 0, 100);
+    }
+
+    public float GetJinglesVolumeNormalized()
+    {
+        return jinglesVolume / 100f;
     }
 }
