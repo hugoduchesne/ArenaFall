@@ -47,10 +47,16 @@ public class GameSessionManager : MonoBehaviour
         Debug.Log($"GameState → {state} (timeScale={Time.timeScale})");
     }
 
+    public void HandleFinishedGameSession()
+    {
+        AudioManager.Instance.StopAllSounds();
+        SetState(GameState.None);
+    }
+
     public void StartGame()
     {
         SetState(GameState.Playing);
-
+        AudioManager.Instance.ResumeAllSounds();
         var mainCam = Camera.main;
         if (mainCam != null)
         {
@@ -61,22 +67,32 @@ public class GameSessionManager : MonoBehaviour
 
     public void PauseGame()
     {
+        
+        AudioManager.Instance.PauseAllAmbientAndJingleSounds();
         if (State == GameState.Playing)
             SetState(GameState.Paused);
     }
 
     public void ResumeGame()
     {
-        if (State == GameState.Paused)
-        {
-            SetState(GameState.Playing);
-            OnResumed?.Invoke();
-        }
+        if (State != GameState.Paused) return;
+
+        if (MenuMusic.Instance != null)
+            MenuMusic.Instance.StopMenuMusic();
+
+        AudioManager.Instance.ResumeAllSounds();
+        SetState(GameState.Playing);
+        OnResumed?.Invoke();
     }
 
     public void QuitToMainMenu()
     {
         Time.timeScale = 0f;
+        
+        AudioManager.Instance.PauseAllSounds();
+        
+        if (MenuMusic.Instance != null)
+            MenuMusic.Instance.StartMenuMusic();
     }
 
     public void NotifyPlayersReady()
