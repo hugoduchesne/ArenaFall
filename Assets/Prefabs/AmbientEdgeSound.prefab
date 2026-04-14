@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1736915471011838576}
   - component: {fileID: 6366029254450205752}
   - component: {fileID: -6534040971215359229}
+  - component: {fileID: 6359568377670890954}
   m_Layer: 0
   m_Name: AmbientEdgeSound
   m_TagString: Untagged
@@ -145,3 +146,17 @@ MonoBehaviour:
   ambientClip: {fileID: 8300000, guid: 85e02708658d8e14eaa6c3cae71133b6, type: 3}
   minDistance: 2
   maxDistance: 25
+--- !u!114 &6359568377670890954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6687566754337942356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85934565ca5f6444a07521b98a787b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LavaSmokePoint
+  smokePrefab: {fileID: 5042561248364448795, guid: 21090ff51883fe14b96c22e7a8fe8b55, type: 3}
+  warmup: 1

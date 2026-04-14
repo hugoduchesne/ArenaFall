@@ -7,6 +7,10 @@ public class FireBallProjectile : MonoBehaviour
     [SerializeField] private float speed = 12f;
     [SerializeField] private float lifetime = 5f;
     [SerializeField] private LayerMask enemyLayerMask;
+    
+    
+    [Header("VFX")]
+    [SerializeField] private PooledVFX explosionPrefab;
 
     [Header("SFX")]
     [SerializeField] private AudioClip startFireBallClip;
@@ -148,6 +152,10 @@ public class FireBallProjectile : MonoBehaviour
 
     private void DestroyProjectile()
     {
+        if (explosionPrefab != null && VFXPool.Instance != null)
+        {
+            VFXPool.Instance.Spawn(explosionPrefab, transform.position, Quaternion.identity);
+        }
         HandleDestroyFireBallSound();
         Destroy(gameObject);
     }
