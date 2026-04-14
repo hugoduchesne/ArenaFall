@@ -57,7 +57,9 @@
 }
 
 .btn-settings-category:focus {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-deep);
+    background-image: url("../Images/lava_glow_active.svg");
+    -unity-background-scale-mode: stretch-to-fill;
     color: var(--color-text-on-primary);
 }
 
@@ -68,6 +70,14 @@
     margin: 0;
     padding: 0 var(--spacing-md);
     border-width: 0;
+}
+
+.btn-tabs:hover,
+.btn-tabs:focus,
+.btn-tabs.btn--active {
+    background-color: var(--color-primary);
+    background-image: none;
+    color: var(--color-text-on-primary);
 }
 
 .btn-settings-category {
@@ -92,7 +102,9 @@
 }
 
 .btn-reset:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-deep);
+    background-image: url("../Images/lava_glow_active.svg");
+    -unity-background-scale-mode: stretch-to-fill;
     color: var(--color-text-on-primary);
 }
 
@@ -140,11 +152,13 @@
 
 .keybind-row:hover {
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 
 .keybind-row:focus {
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 
@@ -182,11 +196,13 @@
 
 .axis-row:focus {
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 
 .axis-row--hover {
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 
@@ -300,6 +316,7 @@
     margin-left: var(--spacing-sm);
     padding: var(--spacing-sm);
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 

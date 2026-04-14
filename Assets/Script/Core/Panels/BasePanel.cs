@@ -13,9 +13,8 @@ public abstract class BasePanel : MonoBehaviour
     private readonly Dictionary<VisualElement, Coroutine> _scaleCoroutines = new();
     // Track opacity coroutines per button to cancel them.
     private readonly Dictionary<VisualElement, Coroutine> _fadeCoroutines = new();
-    // Track text/background tint coroutines per button.
-    private readonly Dictionary<VisualElement, Coroutine> _textTintCoroutines = new();
-    private readonly Dictionary<VisualElement, Coroutine> _bgTintCoroutines = new();
+    private readonly Dictionary<VisualElement, Coroutine> _imageTintCoroutines = new();
+    private readonly Dictionary<VisualElement, Coroutine> _emberLoopCoroutines = new();
     // Keep each button base opacity to restore on hover/focus exit.
     private readonly Dictionary<VisualElement, float> _baseOpacityByButton = new();
     // Track current interaction state so visuals react even when class changes happen outside events.
@@ -28,16 +27,25 @@ public abstract class BasePanel : MonoBehaviour
     private const float ButtonIdleOpacity = 0.82f;
     private const float HoverOpacityBoost = 0.18f;
     private const float ButtonFadeDuration = 0.26f;
-    private const float ButtonTintDuration = 0.2f;
-
-    private static readonly Color ActiveBgColor = new(210f / 255f, 140f / 255f, 40f / 255f, 1f);
-    private static readonly Color ActiveTextColor = new(15f / 255f, 8f / 255f, 4f / 255f, 1f);
+    private const float GlowFadeDuration = 0.22f;
+    private const float GlowIdleAlpha = 0.08f;
+    private const float GlowHotAlpha = 0.95f;
+    private const float EmberLoopMinInterval = 0.55f;
+    private const float EmberLoopMaxInterval = 1.2f;
+    private const float EmberMinDuration = 1.8f;
+    private const float EmberMaxDuration = 2.8f;
 
     protected virtual void Awake()
     {
         UIManager.Instance.RegisterPanel(PanelId, this);
         // Direct deactivation without coroutine – MonoBehaviour is not yet active.
         gameObject.SetActive(false);
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (!Application.isPlaying) return;
+        CleanupAnimatedButtonsState();
     }
 
     public virtual void Show()
@@ -48,7 +56,9 @@ public abstract class BasePanel : MonoBehaviour
             StopCoroutine(_hideCoroutine);
             _hideCoroutine = null;
         }
+
         gameObject.SetActive(true);
+        ResetAnimatedButtonsState();
         StartCoroutine(ShowSequence());
     }
 
@@ -101,12 +111,14 @@ public abstract class BasePanel : MonoBehaviour
         // Hover enter / Focus in – scale up (Anticipation).
         btn.RegisterCallback<MouseEnterEvent>(_ =>
         {
+            if (!btn.enabledSelf) return;
             _hoveredButtons.Add(btn);
             ScaleTo(btn, 1.06f, Ease.OutQuad);
             ApplyInteractiveState(btn, animated: true);
         });
         btn.RegisterCallback<FocusInEvent>(_ =>
         {
+            if (!btn.enabledSelf) return;
             _focusedButtons.Add(btn);
             ScaleTo(btn, 1.06f, Ease.OutQuad);
             ApplyInteractiveState(btn, animated: true);
@@ -129,6 +141,7 @@ public abstract class BasePanel : MonoBehaviour
         // Click – squash then bounce (Squash & Stretch).
         btn.RegisterCallback<ClickEvent>(_ =>
         {
+            if (!btn.enabledSelf) return;
             CancelScaleCoroutine(btn);
             _scaleCoroutines[btn] = StartCoroutine(UIAnimator.ScalePunch(btn, 0.92f, 0.22f));
             ApplyInteractiveState(btn, animated: true);
@@ -175,19 +188,46 @@ public abstract class BasePanel : MonoBehaviour
 
     private void ApplyInteractiveState(VisualElement el, bool animated)
     {
-        bool highlighted = IsButtonSelected(el) || _hoveredButtons.Contains(el) || _focusedButtons.Contains(el);
-        float targetOpacity = IsButtonSelected(el) ? 1f : (highlighted ? HoverOpacity(el) : BaseOpacity(el));
-
-        if (animated)
+        if (!el.enabledSelf)
         {
-            FadeTo(el, targetOpacity, Ease.InQuad);
-            TintTo(el, highlighted, Ease.InQuad);
+            _hoveredButtons.Remove(el);
+            _focusedButtons.Remove(el);
+            StopEmberLoop(el);
+            AnimateGlowTint(el, 0f, animated);
+
+            CancelScaleCoroutine(el);
+            CancelFadeCoroutine(el);
+            el.style.scale = new StyleScale(new Scale(Vector3.one));
+            el.style.opacity = 1f;
             return;
         }
 
+        bool highlighted = IsButtonSelected(el) || _hoveredButtons.Contains(el) || _focusedButtons.Contains(el);
+        bool engaged = _hoveredButtons.Contains(el) || _focusedButtons.Contains(el);
+        float targetOpacity = IsButtonSelected(el) ? 1f : (highlighted ? HoverOpacity(el) : BaseOpacity(el));
+        float targetGlowAlpha = highlighted ? GlowHotAlpha : GlowIdleAlpha;
+
+        if (highlighted)
+            StartEmberLoop(el);
+        else
+            StopEmberLoop(el);
+
+        // Keep scale authoritative from state, so interrupted click/transition never leaves a button shrunken.
+        float targetScale = engaged ? 1.06f : 1f;
+
+        if (animated)
+        {
+            ScaleTo(el, targetScale, Ease.OutQuad);
+            FadeTo(el, targetOpacity, Ease.InQuad);
+            AnimateGlowTint(el, targetGlowAlpha, true);
+            return;
+        }
+
+        CancelScaleCoroutine(el);
+        UIAnimator.SetScale(el, new Vector2(targetScale, targetScale));
         CancelFadeCoroutine(el);
         el.style.opacity = targetOpacity;
-        ApplyButtonTintImmediate(el, highlighted);
+        AnimateGlowTint(el, targetGlowAlpha, false);
     }
 
     private void SyncSelectedState(VisualElement el)
@@ -207,44 +247,141 @@ public abstract class BasePanel : MonoBehaviour
         _fadeCoroutines[el] = null;
     }
 
-    private void TintTo(VisualElement el, bool highlighted, Ease ease)
+    private void AnimateGlowTint(VisualElement el, float targetAlpha, bool animated)
     {
-        if (!highlighted)
+        CancelGlowTintCoroutine(el);
+
+        Color from = el.resolvedStyle.unityBackgroundImageTintColor;
+        Color to = from;
+        to.a = Mathf.Clamp01(targetAlpha);
+
+        if (!animated)
         {
-            CancelTextTintCoroutine(el);
-            CancelBgTintCoroutine(el);
-            // Restore USS-driven visuals (base, :hover, :focus, and class states).
-            el.style.color = StyleKeyword.Null;
-            el.style.backgroundColor = StyleKeyword.Null;
+            el.style.unityBackgroundImageTintColor = new StyleColor(to);
             return;
         }
 
-        Color fromText = el.resolvedStyle.color;
-        Color fromBg = el.resolvedStyle.backgroundColor;
-
-        Color toText = ActiveTextColor;
-        Color toBg = ActiveBgColor;
-
-        CancelTextTintCoroutine(el);
-        CancelBgTintCoroutine(el);
-
-        _textTintCoroutines[el] = StartCoroutine(
-            UIAnimator.ColorTint(el, fromText, toText, ButtonTintDuration, ease));
-        _bgTintCoroutines[el] = StartCoroutine(
-            UIAnimator.BackgroundTint(el, fromBg, toBg, ButtonTintDuration, ease));
+        _imageTintCoroutines[el] = StartCoroutine(AnimateGlowTintCoroutine(el, from, to, GlowFadeDuration));
     }
 
-    private void ApplyButtonTintImmediate(VisualElement el, bool highlighted)
+    private IEnumerator AnimateGlowTintCoroutine(VisualElement el, Color from, Color to, float duration)
     {
-        if (highlighted)
+        float elapsed = 0f;
+        float safeDuration = Mathf.Max(0.0001f, duration * UIAnimator.DurationMultiplier);
+        while (elapsed < safeDuration)
         {
-            el.style.color = new StyleColor(ActiveTextColor);
-            el.style.backgroundColor = new StyleColor(ActiveBgColor);
-            return;
+            elapsed += Time.unscaledDeltaTime;
+            float t = UIAnimator.Evaluate(Ease.OutCubic, Mathf.Clamp01(elapsed / safeDuration));
+            el.style.unityBackgroundImageTintColor = new StyleColor(Color.Lerp(from, to, t));
+            yield return null;
         }
 
-        el.style.color = StyleKeyword.Null;
-        el.style.backgroundColor = StyleKeyword.Null;
+        el.style.unityBackgroundImageTintColor = new StyleColor(to);
+    }
+
+    private void CancelGlowTintCoroutine(VisualElement el)
+    {
+        if (_imageTintCoroutines.TryGetValue(el, out var co) && co != null)
+            StopCoroutine(co);
+        _imageTintCoroutines[el] = null;
+    }
+
+    private void StartEmberLoop(VisualElement button)
+    {
+        if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
+            return;
+
+        if (_emberLoopCoroutines.TryGetValue(button, out var existing) && existing != null)
+            return;
+
+        _emberLoopCoroutines[button] = StartCoroutine(EmberLoop(button));
+    }
+
+    private void StopEmberLoop(VisualElement button)
+    {
+        if (_emberLoopCoroutines.TryGetValue(button, out var co) && co != null)
+            StopCoroutine(co);
+        _emberLoopCoroutines[button] = null;
+    }
+
+    private IEnumerator EmberLoop(VisualElement button)
+    {
+        while (isActiveAndEnabled && gameObject.activeInHierarchy && button.panel != null && button.enabledSelf)
+        {
+            SpawnEmberBurst(button);
+            yield return new WaitForSecondsRealtime(Random.Range(EmberLoopMinInterval, EmberLoopMaxInterval));
+        }
+
+        _emberLoopCoroutines[button] = null;
+    }
+
+    private void SpawnEmberBurst(VisualElement button)
+    {
+        var host = button.parent;
+        if (host == null)
+            return;
+
+        // Sparse, occasional embers: mostly one particle, sometimes two.
+        int count = Random.value < 0.8f ? 1 : 2;
+        for (int i = 0; i < count; i++)
+            StartCoroutine(AnimateSingleEmber(button, host, i * 0.08f));
+    }
+
+    private IEnumerator AnimateSingleEmber(VisualElement button, VisualElement host, float delay)
+    {
+        if (delay > 0f)
+            yield return new WaitForSecondsRealtime(delay);
+
+        if (button.panel == null || !button.enabledSelf || host == null || host.panel == null)
+            yield break;
+
+        float size = Random.Range(2f, 4f);
+        var ember = new VisualElement();
+        ember.pickingMode = PickingMode.Ignore;
+        ember.style.position = Position.Absolute;
+        ember.style.width = size;
+        ember.style.height = size;
+        ember.style.borderTopLeftRadius = size * 0.5f;
+        ember.style.borderTopRightRadius = size * 0.5f;
+        ember.style.borderBottomLeftRadius = size * 0.5f;
+        ember.style.borderBottomRightRadius = size * 0.5f;
+
+        Color emberColor = Random.value > 0.5f
+            ? new Color(1f, 0.72f, 0.28f, 0.95f)
+            : new Color(1f, 0.48f, 0.16f, 0.95f);
+        ember.style.backgroundColor = new StyleColor(emberColor);
+
+        float startX = button.layout.x + Random.Range(0f, Mathf.Max(1f, button.layout.width - size));
+        float startY = button.layout.y - 4f;
+        ember.style.left = startX;
+        ember.style.top = startY;
+        ember.style.opacity = 0.9f;
+        host.Add(ember);
+
+        float duration = Random.Range(EmberMinDuration, EmberMaxDuration);
+        float rise = Random.Range(14f, 26f);
+        float drift = Random.Range(-8f, 8f);
+        float elapsed = 0f;
+
+        while (elapsed < duration && ember.panel != null && button.panel != null)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float eased = UIAnimator.Evaluate(Ease.OutCubic, t);
+
+            float x = startX + drift * eased;
+            float y = startY - rise * eased;
+            ember.style.left = x;
+            ember.style.top = y;
+            ember.style.opacity = Mathf.Lerp(0.9f, 0f, t);
+
+            float s = Mathf.Lerp(1f, 0.32f, t);
+            ember.style.scale = new StyleScale(new Scale(new Vector3(s, s, 1f)));
+            yield return null;
+        }
+
+        if (ember.parent != null)
+            ember.RemoveFromHierarchy();
     }
 
     private static bool IsButtonSelected(VisualElement el)
@@ -252,17 +389,42 @@ public abstract class BasePanel : MonoBehaviour
         return el.ClassListContains("btn--active");
     }
 
-    private void CancelTextTintCoroutine(VisualElement el)
+    private void ResetAnimatedButtonsState()
     {
-        if (_textTintCoroutines.TryGetValue(el, out var co) && co != null)
-            StopCoroutine(co);
-        _textTintCoroutines[el] = null;
+        _hoveredButtons.Clear();
+        _focusedButtons.Clear();
+
+        foreach (var btn in _animatedButtons)
+        {
+            if (btn == null) continue;
+
+            CancelScaleCoroutine(btn);
+            CancelFadeCoroutine(btn);
+            CancelGlowTintCoroutine(btn);
+            StopEmberLoop(btn);
+
+            UIAnimator.SetScale(btn, Vector2.one);
+            ApplyInteractiveState(btn, animated: false);
+        }
     }
 
-    private void CancelBgTintCoroutine(VisualElement el)
+    private void CleanupAnimatedButtonsState()
     {
-        if (_bgTintCoroutines.TryGetValue(el, out var co) && co != null)
-            StopCoroutine(co);
-        _bgTintCoroutines[el] = null;
+        _hoveredButtons.Clear();
+        _focusedButtons.Clear();
+
+        foreach (var btn in _animatedButtons)
+        {
+            if (btn == null) continue;
+
+            CancelScaleCoroutine(btn);
+            CancelFadeCoroutine(btn);
+            CancelGlowTintCoroutine(btn);
+            StopEmberLoop(btn);
+
+            UIAnimator.SetScale(btn, Vector2.one);
+            btn.style.opacity = 1f;
+        }
     }
+
 }
