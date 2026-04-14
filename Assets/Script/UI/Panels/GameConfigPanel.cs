@@ -35,6 +35,7 @@ public class GameConfigPanel : BasePanel
     // Gamepad navigation
     private float _inputCooldown = 0f;
     private const float InputCooldownDuration = 0.2f;
+    private bool _isStepTransitioning;
 
     // Gamepad navigation handler.
     private void Update()
@@ -194,11 +195,17 @@ public class GameConfigPanel : BasePanel
 
     private void OnNext()
     {
+        if (_isStepTransitioning) return;
+
         if (_currentStep < TotalSteps - 1)
         {
             var outgoing = GetCurrentStepElement();
             _currentStep++;
             var incoming = GetCurrentStepElement();
+
+            if (_currentStep == 1)
+                RefreshDeviceLabels();
+
             StartCoroutine(TransitionStep(outgoing, incoming));
             _btnNext.text = _currentStep == TotalSteps - 1 ? "Confirm" : "Next";
             _btnBack.text = "Previous";
@@ -213,11 +220,17 @@ public class GameConfigPanel : BasePanel
 
     private void OnBack()
     {
+        if (_isStepTransitioning) return;
+
         if (_currentStep > 0)
         {
             var outgoing = GetCurrentStepElement();
             _currentStep--;
             var incoming = GetCurrentStepElement();
+
+            if (_currentStep == 1)
+                RefreshDeviceLabels();
+
             StartCoroutine(TransitionStep(outgoing, incoming, fromRight: false));
             _btnNext.text = _currentStep == TotalSteps - 1 ? "Confirm" : "Next";
             _btnBack.text = _currentStep == 0 ? "Back" : "Previous";
@@ -252,24 +265,27 @@ public class GameConfigPanel : BasePanel
     private IEnumerator TransitionStep(VisualElement outgoing, VisualElement incoming, bool fromRight = true)
     {
         if (outgoing == null || incoming == null) yield break;
+        _isStepTransitioning = true;
 
         float direction = fromRight ? 1f : -1f;
+
+        // Keep incoming hidden during outgoing animation to avoid content overlap/flicker.
+        incoming.style.display = DisplayStyle.None;
+
+        // Sortant : fondu + glissement.
+        yield return UIAnimator.FadeSlideOut(this, outgoing, new Vector2(0f, -15f * direction), 0.18f, Ease.InQuad);
+
+        // Cacher le sortant
+        outgoing.style.display = DisplayStyle.None;
 
         // Préparer l'entrant
         incoming.style.display = DisplayStyle.Flex;
         incoming.style.opacity = 0f;
         UIAnimator.SetTranslate(incoming, new Vector2(0f, 20f * direction));
 
-        // Sortant : fondu + glissement vers le haut (Anticipation)
-        StartCoroutine(UIAnimator.FadeSlideOut(this, outgoing, new Vector2(0f, -15f * direction), 0.18f, Ease.InQuad));
-
-        yield return new WaitForSecondsRealtime(0.1f);
-
-        // Cacher le sortant
-        outgoing.style.display = DisplayStyle.None;
-
         // Entrant : slide depuis le bas (Follow Through)
         yield return UIAnimator.FadeSlideIn(this, incoming, new Vector2(0f, 20f * direction), 0.22f, Ease.OutCubic);
+        _isStepTransitioning = false;
     }
 
     // Step display and refresh.
@@ -326,6 +342,7 @@ public class GameConfigPanel : BasePanel
         MenuMusic.Instance.PlayClick();
         _config.playerCount = count;
         RefreshPlayerCount();
+        RefreshDeviceLabels();
         _btnNext.Focus();
     }
 
