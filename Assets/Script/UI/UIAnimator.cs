@@ -185,6 +185,23 @@ public static class UIAnimator
         el.style.color = new StyleColor(to);
     }
 
+    /// Animates the background color/tint of a VisualElement.
+    public static IEnumerator BackgroundTint(VisualElement el, Color from, Color to,
+        float duration, Ease ease = Ease.OutQuad)
+    {
+        float scaledDuration = ScaledDuration(duration);
+        el.style.backgroundColor = new StyleColor(from);
+        float elapsed = 0f;
+        while (elapsed < scaledDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Evaluate(ease, Mathf.Clamp01(elapsed / scaledDuration));
+            el.style.backgroundColor = new StyleColor(Color.Lerp(from, to, t));
+            yield return null;
+        }
+        el.style.backgroundColor = new StyleColor(to);
+    }
+
     // Composite animations.
 
     /// Punch effect: element compresses then bounces back. targetScale: compression value (<1 squash, >1 stretch).
