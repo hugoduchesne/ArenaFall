@@ -92,7 +92,7 @@ public class GameLoopSoundSetting : MonoBehaviour
     
     public float GetMusicVolumeNormalized()
     {
-        return roundMusicVolume * 0.2f / 100f;
+        return roundMusicVolume * 0.5f / 100f;
     }
     
     

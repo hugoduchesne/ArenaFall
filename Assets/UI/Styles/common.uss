@@ -27,36 +27,68 @@
 .btn {
     border-width: 0;
     -unity-font-style: bold;
-    background-color: transparent;
+    background-color: var(--color-btn-base-bg);
+    background-image: url("../Images/lava_glow_idle.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.08);
     color: var(--color-text);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-btn-base-border);
 }
 
 .btn:hover,
 .btn--active {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-deep);
+    background-image: url("../Images/lava_glow_idle.svg");
+    -unity-background-scale-mode: stretch-to-fill;
     color: var(--color-text-on-primary);
+    border-bottom-color: var(--color-btn-hot-border);
 }
 
 .btn:focus {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-deep);
+    background-image: url("../Images/lava_glow_idle.svg");
+    -unity-background-scale-mode: stretch-to-fill;
     color: var(--color-text-on-primary);
+    border-bottom-color: var(--color-btn-focus-border);
+}
+
+.btn:disabled,
+.btn:disabled:hover,
+.btn:disabled:focus,
+.btn-menu:disabled,
+.btn-menu:disabled:hover,
+.btn-menu:disabled:focus {
+    background-color: transparent;
+    background-image: none;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    border-bottom-color: transparent;
+    color: var(--color-text-muted);
 }
 
 .btn-menu {
     font-size: var(--font-size-lg);
     padding: var(--spacing-lg) var(--spacing-xl);
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--color-btn-menu-bg);
+    background-image: url("../Images/lava_glow_idle.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.08);
     color: var(--color-text);
     min-width: 200px;
     -unity-text-align: middle-center;
     -unity-font-style: bold;
     margin-bottom: var(--spacing-sm);
     width: 100%;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--color-btn-menu-border);
 }
 
 .btn-menu:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-deep);
+    background-image: url("../Images/lava_glow_idle.svg");
+    -unity-background-scale-mode: stretch-to-fill;
     color: var(--color-text-on-primary);
+    border-bottom-color: var(--color-btn-menu-hot-border);
 }
 
 .label-menu {
@@ -82,5 +114,5 @@
     position: absolute;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: var(--color-home-overlay);
 }

@@ -40,6 +40,7 @@
 .step-indicator--active {
     -unity-font-style: bold;
     background-color: var(--color-primary);
+    background-image: none;
     color: var(--color-text-on-primary);
 }
 
@@ -71,8 +72,19 @@
 }
 
 .config-btn-swap {
+    background-color: var(--color-primary);
+    background-image: none;
+    color: var(--color-text-on-primary);
     padding: var(--spacing-sm) 0;
     margin: var(--spacing-sm) 0;
+}
+
+.config-btn-swap:hover,
+.config-btn-swap:focus,
+.config-btn-swap.btn--active {
+    background-color: var(--color-primary);
+    background-image: none;
+    color: var(--color-text-on-primary);
 }
 
 .game-config-steps {

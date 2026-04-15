@@ -60,4 +60,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuMusic
   menuMusicClip: {fileID: 8300000, guid: 154c2d0a755a30d42bd626a7295a7ec0, type: 3}
-  clickClip: {fileID: 8300000, guid: 16d8af432f6464546b5875de2c21637a, type: 3}
+  clickClip: {fileID: 8300000, guid: ced16ac3e8b426e4db49d54d19021106, type: 3}

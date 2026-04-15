@@ -4,11 +4,26 @@
     /* Couleurs principales */
     --color-background:      rgb(18, 10, 8);
     --color-surface:         rgb(35, 20, 15);
-    --color-primary:         rgb(210, 140, 40);
+    --color-primary:         rgb(232, 112, 30);
+    --color-primary-bright:  rgb(255, 180, 92);
+    --color-primary-deep:    rgb(175, 58, 22);
+    --color-lava-core:       rgba(255, 214, 130, 0.92);
+    --color-lava-glow:       rgba(255, 134, 42, 0.72);
+    --color-lava-shadow:     rgba(98, 24, 8, 0.82);
     --color-text:            rgb(240, 220, 190);
     --color-text-muted:      rgb(160, 130, 100);
-    --color-text-on-primary: rgb(15, 8, 4);
+    --color-text-on-primary: rgb(22, 10, 5);
     --color-border:          rgb(120, 75, 30);
+
+    /* Boutons (common.uss) */
+    --color-btn-base-bg:             rgba(22, 12, 10, 0.78);
+    --color-btn-base-border:         rgba(255, 144, 62, 0.18);
+    --color-btn-hot-border:          rgba(255, 196, 120, 0.62);
+    --color-btn-focus-border:        rgba(255, 206, 132, 0.72);
+    --color-btn-menu-bg:             rgba(20, 11, 10, 0.82);
+    --color-btn-menu-border:         rgba(255, 136, 48, 0.22);
+    --color-btn-menu-hot-border:     rgba(255, 208, 138, 0.76);
+    --color-home-overlay:            rgba(0, 0, 0, 0.45);
 
     /* Erreurs */
     --color-error:           rgb(200, 60, 60);

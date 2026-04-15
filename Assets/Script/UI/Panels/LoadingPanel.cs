@@ -18,11 +18,25 @@ public class LoadingPanel : BasePanel
         _labelStatus = root.Q<Label>("label-status");
     }
 
-    protected override void OnShow()
+    protected override IEnumerator OnShow()
     {
         _playersReady = false;
         GameSessionManager.Instance.OnPlayersReady += () => _playersReady = true;
+
+        // Fade in panel quickly.
+        var root = GetComponent<UIDocument>().rootVisualElement;
+        root.style.opacity = 0f;
+        yield return null;
+        StartCoroutine(UIAnimator.Fade(root, 0f, 1f, 0.3f, Ease.OutQuad));
+
         StartCoroutine(LoadGameScene());
+    }
+
+    protected override IEnumerator OnHide()
+    {
+        // Fade out before deactivation.
+        var root = GetComponent<UIDocument>().rootVisualElement;
+        yield return UIAnimator.Fade(root, 1f, 0f, 0.35f, Ease.InOutQuad);
     }
 
     private IEnumerator LoadGameScene()
@@ -33,7 +47,7 @@ public class LoadingPanel : BasePanel
         yield return null;
         yield return null;
 
-        // Décharger Arena si déjà chargée (cas Restart)
+        // Unload Arena if already loaded (Restart case).
         var arenaScene = SceneManager.GetSceneByName("Arena");
         if (arenaScene.isLoaded)
         {
@@ -46,11 +60,10 @@ public class LoadingPanel : BasePanel
             }
         }
 
-        // Charger Arena en additif
+        // Load Arena additively.
         var load = SceneManager.LoadSceneAsync("Arena", LoadSceneMode.Additive);
         load.allowSceneActivation = false;
 
-        // Définir Arena comme scène active dès qu'elle est chargée
         load.completed += _ =>
         {
             SceneManager.SetActiveScene(SceneManager.GetSceneByName("Arena"));

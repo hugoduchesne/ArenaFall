@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -28,12 +29,15 @@ public class GameConfigPanel : BasePanel
     private Button _btnBack;
     private Button _btnNext;
 
+    // Container principal
+    private VisualElement _container;
+
     // Gamepad navigation
     private float _inputCooldown = 0f;
     private const float InputCooldownDuration = 0.2f;
+    private bool _isStepTransitioning;
 
-    // ─── GAMEPAD NAVIGATION ───────────────────────────────────────────
-
+    // Gamepad navigation handler.
     private void Update()
     {
         if (_inputCooldown > 0f)
@@ -92,7 +96,7 @@ public class GameConfigPanel : BasePanel
             var focused = focusedElement as Button;
             if (focused == _btnNext)
             {
-                OnNext(); // Appeler directement au lieu de SendEvent
+                OnNext();
                 _inputCooldown = InputCooldownDuration;
             }
             else if (focused == _btnBack)
@@ -108,8 +112,7 @@ public class GameConfigPanel : BasePanel
         }
     }
 
-    // ─── INITIALISATION ───────────────────────────────────────────────
-
+    // Initialization.
     private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
@@ -117,6 +120,7 @@ public class GameConfigPanel : BasePanel
         _config = new GameSessionConfig();
         _currentStep = 0;
 
+        _container       = root.Q<VisualElement>("container");
         _stepPlayers     = root.Q("step-players");
         _stepControllers = root.Q("step-controllers");
         _stepDifficulty  = root.Q("step-difficulty");
@@ -154,10 +158,31 @@ public class GameConfigPanel : BasePanel
         RefreshStep();
         RefreshDeviceLabels();
         BuildDifficultyButtons();
+
+        RegisterButtonAnimations(root);
     }
 
-    // ─── NAVIGATION ───────────────────────────────────────────────────
+    protected override IEnumerator OnShow()
+    {
+        if (_container == null) yield break;
 
+        // État initial
+        _container.style.opacity = 0f;
+        UIAnimator.SetTranslate(_container, new Vector2(-100f, 0f));
+
+        yield return null;
+
+        // Slide in depuis la gauche (Slow In / Slow Out)
+        yield return UIAnimator.FadeSlideIn(this, _container, new Vector2(-100f, 0f), 0.35f, Ease.OutCubic);
+    }
+
+    protected override IEnumerator OnHide()
+    {
+        if (_container == null) yield break;
+        yield return UIAnimator.FadeSlideOut(this, _container, new Vector2(-80f, 0f), 0.22f, Ease.InCubic);
+    }
+
+    // Navigation logic.
     private void FocusCurrentStep()
     {
         switch (_currentStep)
@@ -170,10 +195,22 @@ public class GameConfigPanel : BasePanel
 
     private void OnNext()
     {
+        if (_isStepTransitioning) return;
+
         if (_currentStep < TotalSteps - 1)
         {
+            var outgoing = GetCurrentStepElement();
             _currentStep++;
-            RefreshStep();
+            var incoming = GetCurrentStepElement();
+
+            if (_currentStep == 1)
+                RefreshDeviceLabels();
+
+            StartCoroutine(TransitionStep(outgoing, incoming));
+            _btnNext.text = _currentStep == TotalSteps - 1 ? "Confirm" : "Next";
+            _btnBack.text = "Previous";
+            RefreshStepIndicators();
+            ScheduleFocus();
         }
         else
         {
@@ -183,10 +220,22 @@ public class GameConfigPanel : BasePanel
 
     private void OnBack()
     {
+        if (_isStepTransitioning) return;
+
         if (_currentStep > 0)
         {
+            var outgoing = GetCurrentStepElement();
             _currentStep--;
-            RefreshStep();
+            var incoming = GetCurrentStepElement();
+
+            if (_currentStep == 1)
+                RefreshDeviceLabels();
+
+            StartCoroutine(TransitionStep(outgoing, incoming, fromRight: false));
+            _btnNext.text = _currentStep == TotalSteps - 1 ? "Confirm" : "Next";
+            _btnBack.text = _currentStep == 0 ? "Back" : "Previous";
+            RefreshStepIndicators();
+            ScheduleFocus();
         }
         else
         {
@@ -194,34 +243,72 @@ public class GameConfigPanel : BasePanel
         }
     }
 
-    // ─── STEP ─────────────────────────────────────────────────────────
+    private VisualElement GetCurrentStepElement()
+    {
+        return _currentStep switch
+        {
+            0 => _stepPlayers,
+            1 => _stepControllers,
+            2 => _stepDifficulty,
+            _ => null
+        };
+    }
 
+    private void ScheduleFocus()
+    {
+        var el = GetCurrentStepElement();
+        if (el == null) return;
+        el.schedule.Execute(() => el.Q<Button>()?.Focus()).StartingIn(50);
+    }
+
+    /// Animated transition between wizard steps: exiting slides up/down, entering slides in opposite direction.
+    private IEnumerator TransitionStep(VisualElement outgoing, VisualElement incoming, bool fromRight = true)
+    {
+        if (outgoing == null || incoming == null) yield break;
+        _isStepTransitioning = true;
+
+        float direction = fromRight ? 1f : -1f;
+
+        // Keep incoming hidden during outgoing animation to avoid content overlap/flicker.
+        incoming.style.display = DisplayStyle.None;
+
+        // Sortant : fondu + glissement.
+        yield return UIAnimator.FadeSlideOut(this, outgoing, new Vector2(0f, -15f * direction), 0.18f, Ease.InQuad);
+
+        // Cacher le sortant
+        outgoing.style.display = DisplayStyle.None;
+
+        // Préparer l'entrant
+        incoming.style.display = DisplayStyle.Flex;
+        incoming.style.opacity = 0f;
+        UIAnimator.SetTranslate(incoming, new Vector2(0f, 20f * direction));
+
+        // Entrant : slide depuis le bas (Follow Through)
+        yield return UIAnimator.FadeSlideIn(this, incoming, new Vector2(0f, 20f * direction), 0.22f, Ease.OutCubic);
+        _isStepTransitioning = false;
+    }
+
+    // Step display and refresh.
     private void RefreshStep()
     {
-        _stepPlayers.style.display     = DisplayStyle.None;
-        _stepControllers.style.display = DisplayStyle.None;
-        _stepDifficulty.style.display  = DisplayStyle.None;
+        _stepPlayers.style.display     = _currentStep == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        _stepControllers.style.display = _currentStep == 1 ? DisplayStyle.Flex : DisplayStyle.None;
+        _stepDifficulty.style.display  = _currentStep == 2 ? DisplayStyle.Flex : DisplayStyle.None;
 
         switch (_currentStep)
         {
             case 0:
-                _stepPlayers.style.display = DisplayStyle.Flex;
                 _stepPlayers.schedule.Execute(() =>
-                    _stepPlayers.Q<Button>()?.Focus()
-                ).StartingIn(50);
+                    _stepPlayers.Q<Button>()?.Focus()).StartingIn(50);
                 break;
             case 1:
-                _stepControllers.style.display = DisplayStyle.Flex;
                 RefreshDeviceLabels();
                 _stepControllers.schedule.Execute(() =>
-                    _stepControllers.Q<Button>()?.Focus()
-                ).StartingIn(50);
+                    _stepControllers.Q<Button>()?.Focus()).StartingIn(50);
                 break;
             case 2:
-                _stepDifficulty.style.display = DisplayStyle.Flex;
                 _stepDifficulty.schedule.Execute(() =>
-                    _stepDifficulty.Q<Button>()?.Focus()
-                ).StartingIn(50);
+                    _stepDifficulty.Q<Button>()?.Focus()).StartingIn(50);
                 break;
         }
 
@@ -249,13 +336,13 @@ public class GameConfigPanel : BasePanel
             label.AddToClassList("step-indicator--done");
     }
 
-    // ─── PLAYER COUNT ─────────────────────────────────────────────────
-
+    // Player count.
     private void SetPlayerCount(int count)
     {
         MenuMusic.Instance.PlayClick();
         _config.playerCount = count;
         RefreshPlayerCount();
+        RefreshDeviceLabels();
         _btnNext.Focus();
     }
 
@@ -266,14 +353,12 @@ public class GameConfigPanel : BasePanel
         root.Q<Button>("btn-2-players").EnableInClassList("btn--active", _config.playerCount == 2);
     }
 
-    // ─── CONTROLLERS ──────────────────────────────────────────────────
-
+    // Controllers.
     private void SwapControllers()
     {
-        MenuMusic.Instance.PlayClick(); 
+        MenuMusic.Instance.PlayClick();
         (_config.player1DeviceId, _config.player2DeviceId) =
             (_config.player2DeviceId, _config.player1DeviceId);
-
         RefreshDeviceLabels();
     }
 
@@ -294,8 +379,7 @@ public class GameConfigPanel : BasePanel
         _                => deviceId
     };
 
-    // ─── DIFFICULTY ───────────────────────────────────────────────────
-
+    // Difficulty selection.
     private void BuildDifficultyButtons()
     {
         var btnGroup = _stepDifficulty.Q("btn-group");
@@ -330,8 +414,7 @@ public class GameConfigPanel : BasePanel
         }
     }
 
-    // ─── CONFIRM ──────────────────────────────────────────────────────
-
+    // Confirm and start game.
     private void ConfirmConfig()
     {
         GameSessionManager.Instance.ApplyConfig(_config);

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,8 +7,10 @@ public class SettingsPanel : BasePanel
 {
     public override string PanelId => "settings";
 
+    private VisualElement _root;
     private VisualElement _columnCategories;
     private VisualElement _columnContent;
+    private ScrollView _scrollViewContent;
     private Label _infoTitle;
     private Label _infoDescription;
 
@@ -34,21 +37,44 @@ public class SettingsPanel : BasePanel
     private void OnEnable()
     {
         MenuMusic.Instance.PlayClick();
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        var documentRoot = GetComponent<UIDocument>().rootVisualElement;
+        _root = documentRoot.Q<VisualElement>("root") ?? documentRoot;
 
-        _columnCategories = root.Q("column-categories");
-        _columnContent    = root.Q("column-content");
-        _infoTitle        = root.Q<Label>("info-title");
-        _infoDescription  = root.Q<Label>("info-description");
+        _columnCategories = _root.Q("column-categories");
+        _columnContent    = _root.Q("column-content");
+        _scrollViewContent = _root.Q<ScrollView>("column-content");
+        _infoTitle        = _root.Q<Label>("info-title");
+        _infoDescription  = _root.Q<Label>("info-description");
 
         // Footer
-        root.Q<Button>("btn-back").clicked += () =>
+        _root.Q<Button>("btn-back").clicked += () =>
         {
             MenuMusic.Instance.PlayClick();
             UIManager.Instance.GoBack();
         };
 
         LoadControlsTab();
+        // Register button animations for categories and footer only.
+        RegisterButtonAnimations(_root.Q("column-categories"));
+        RegisterButtonAnimations(_root.Q("footer"));
+        RegisterButtonAnimations(_root);
+    }
+
+    protected override IEnumerator OnShow()
+    {
+        if (_root == null) yield break;
+
+        _root.style.opacity = 0f;
+        UIAnimator.SetTranslate(_root, new Vector2(-100f, 0f));
+
+        yield return null;
+        yield return UIAnimator.FadeSlideIn(this, _root, new Vector2(-100f, 0f), 0.35f, Ease.OutCubic);
+    }
+
+    protected override IEnumerator OnHide()
+    {
+        if (_root == null) yield break;
+        yield return UIAnimator.FadeSlideOut(this, _root, new Vector2(-80f, 0f), 0.22f, Ease.InCubic);
     }
 
     // ─── TABS ─────────────────────────────────────────────────────────
@@ -107,19 +133,19 @@ public class SettingsPanel : BasePanel
         _columnContent.Clear();
         AddKeybindsSection("Keyboard & Mouse", "keyboard_mouse", false);
         AddKeybindsSection("Gamepad",          "gamepad",        true);
+        RegisterButtonAnimations(_columnContent);
 
         // Focus la première row pour que le scroll fonctionne
         _columnContent.schedule.Execute(() =>
         {
-            var scrollView = _columnContent.parent.Q<ScrollView>("column-content");
-            if (scrollView != null)
+            if (_scrollViewContent != null)
             {
-                scrollView.RegisterCallback<NavigationMoveEvent>(evt =>
+                _scrollViewContent.RegisterCallback<NavigationMoveEvent>(evt =>
                 {
                     if (evt.direction == NavigationMoveEvent.Direction.Up)
-                        scrollView.scrollOffset -= new Vector2(0, 50);
+                        _scrollViewContent.scrollOffset -= new Vector2(0, 50);
                     else if (evt.direction == NavigationMoveEvent.Direction.Down)
-                        scrollView.scrollOffset += new Vector2(0, 50);
+                        _scrollViewContent.scrollOffset += new Vector2(0, 50);
                 });
             }
         }).StartingIn(50);
@@ -250,6 +276,7 @@ public class SettingsPanel : BasePanel
         _columnContent.Clear();
         AddAxisSection("Keyboard & Mouse", "keyboard_mouse");
         AddAxisSection("Gamepad",          "gamepad");
+        RegisterButtonAnimations(_columnContent);
     }
 
     private void AddAxisSection(string title, string playerId)
