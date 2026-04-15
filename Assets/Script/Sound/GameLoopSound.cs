@@ -340,6 +340,110 @@ public class GameLoopSound : MonoBehaviour
         _tensionTarget = 0.7f;
         _combatTarget = 1f;
     }
+
+    private void StopCoroutines()
+    {
+        if (_musicFadeCoroutine != null)
+        {
+            StopCoroutine(_musicFadeCoroutine);
+            _musicFadeCoroutine = null;
+        }
+        if (_duckDownCoroutine != null)
+        {
+            StopCoroutine(_duckDownCoroutine);
+            _duckDownCoroutine = null;
+        }
+    }
+    
+    public void PauseAllSounds()
+    {
+        // Stoppe les coroutines (sinon les volumes/crossfades continuent à changer)
+        StopCoroutines();
+
+        // Pause toutes les sources
+        PauseSource(_baseSourceA);
+        PauseSource(_tensionSourceA);
+        PauseSource(_combatSourceA);
+
+        PauseSource(_baseSourceB);
+        PauseSource(_tensionSourceB);
+        PauseSource(_combatSourceB);
+
+        PauseSource(_ambientSource);
+        PauseSource(_jingleSource);
+    }
+    
+    public void ResumeAllSounds()
+    {
+        // Reprend les sources
+        UnPauseSource(_baseSourceA);
+        UnPauseSource(_tensionSourceA);
+        UnPauseSource(_combatSourceA);
+
+        UnPauseSource(_baseSourceB);
+        UnPauseSource(_tensionSourceB);
+        UnPauseSource(_combatSourceB);
+
+        UnPauseSource(_ambientSource);
+        UnPauseSource(_jingleSource);
+        
+        _musicDucking = 1f;
+    }
+
+    public void PauseAmbientAndJingle()
+    {
+        StopCoroutines();
+        PauseSource(_ambientSource);
+        PauseSource(_jingleSource);
+    }
+
+    public void PauseAmbient()
+    {
+        StopCoroutines();
+        PauseSource(_ambientSource);
+    }
+
+    public void ResumeAmbientAndJingle()
+    {
+        UnPauseSource(_ambientSource);
+        UnPauseSource(_jingleSource);
+        _musicDucking = 1f;
+    }
+    
+    public void StopAllSound()
+    {
+        StopCoroutines();
+        
+        StopSource(_baseSourceA);
+        StopSource(_tensionSourceA);
+        StopSource(_combatSourceA);
+
+        StopSource(_baseSourceB);
+        StopSource(_tensionSourceB);
+        StopSource(_combatSourceB);
+
+        StopSource(_ambientSource);
+        StopSource(_jingleSource);
+        
+    }
+
+    private static void PauseSource(AudioSource s)
+    {
+        if (s != null && s.isPlaying)
+            s.Pause();
+    }
+
+    private static void UnPauseSource(AudioSource s)
+    {
+        if (s != null)
+            s.UnPause();
+    }
+
+    private static void StopSource(AudioSource s)
+    {
+        if (s != null)
+            s.Stop();
+    }
     
 
     private AudioSource GetActiveBaseSource() => _usingSetA ? _baseSourceA : _baseSourceB;

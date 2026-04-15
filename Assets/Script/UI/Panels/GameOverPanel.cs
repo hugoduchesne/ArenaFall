@@ -29,7 +29,13 @@ public class GameOverPanel : BasePanel
         _subtitleLabel = root.Q<Label>("label-subtitle");
         _btnMainMenu  = root.Q<Button>("btn-main-menu");
 
+<<<<<<< feature/ui-animation
         _btnMainMenu.clicked += OnMainMenu;
+=======
+        var btnMainMenu = root.Q<Button>("btn-main-menu");
+        btnMainMenu.clicked += OnMainMenu;
+        AudioManager.Instance.PauseAllAmbientSounds();
+>>>>>>> main
 
         RegisterButtonAnimations(root);
     }
@@ -41,6 +47,7 @@ public class GameOverPanel : BasePanel
 
     protected override IEnumerator OnShow()
     {
+<<<<<<< feature/ui-animation
         // Set Time.timeScale = 0 FIRST, before any yield.
         Time.timeScale = 0f;
 
@@ -49,6 +56,14 @@ public class GameOverPanel : BasePanel
             _titleLabel.text = _victory ? "VICTORY!" : "GAME OVER";
         if (_subtitleLabel != null)
             _subtitleLabel.text = _victory ? "You survived all rounds!" : "You have been defeated.";
+=======
+        MenuMusic.Instance.PlayClick();
+        GameSessionManager.Instance.HandleFinishedGameSession();
+        MenuMusic.Instance.StartMenuMusic();
+        Time.timeScale = 1f;
+    
+        Hide();
+>>>>>>> main
 
         if (_overlay == null || _container == null) yield break;
 
