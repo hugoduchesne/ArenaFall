@@ -19,6 +19,7 @@ public class GameOverPanel : BasePanel
 
         var btnMainMenu = root.Q<Button>("btn-main-menu");
         btnMainMenu.clicked += OnMainMenu;
+        AudioManager.Instance.PauseAllAmbientSounds();
 
         root.schedule.Execute(() =>
         {
@@ -34,9 +35,10 @@ public class GameOverPanel : BasePanel
     private void OnMainMenu()
     {
         MenuMusic.Instance.PlayClick();
-        GameSessionManager.Instance.SetState(GameState.None);
+        GameSessionManager.Instance.HandleFinishedGameSession();
+        MenuMusic.Instance.StartMenuMusic();
         Time.timeScale = 1f;
-
+    
         Hide();
 
         var arenaScene = UnityEngine.SceneManagement.SceneManager.GetSceneByName("Arena");

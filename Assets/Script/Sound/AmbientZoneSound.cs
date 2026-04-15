@@ -47,4 +47,22 @@ public class AmbientZoneSound : MonoBehaviour
 
         _audioSource.volume = _soundSetting.GetAmbientLavaSoundVolumeNormalized();
     }
+    
+    public void PauseSound()
+    {
+        if (_audioSource != null && _audioSource.isPlaying)
+            _audioSource.Pause();
+    }
+
+    public void ResumeSound()
+    {
+        if (_audioSource != null)
+            _audioSource.UnPause();
+    }
+
+    public void StopSound()
+    {
+        if (_audioSource != null)
+            _audioSource.Stop();
+    }
 }

@@ -54,6 +54,8 @@ public class MainMenuPanel : BasePanel
             UIManager.Instance.ShowPanel("loading");
             return;
         }
+        if (MenuMusic.Instance != null)
+            MenuMusic.Instance.StopMenuMusic();
 
         GameSessionManager.Instance.ResumeGame();
         UIManager.Instance.HidePanel("main-menu");
@@ -65,7 +67,7 @@ public class MainMenuPanel : BasePanel
     {
         MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.SetRestarting(true);
-        GameSessionManager.Instance.SetState(GameState.None);
+        GameSessionManager.Instance.HandleFinishedGameSession();
         var arenaScene = SceneManager.GetSceneByName("Arena");
         if (arenaScene.isLoaded)
             SceneManager.UnloadSceneAsync("Arena");

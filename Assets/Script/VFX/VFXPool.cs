@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class VFXPool : MonoBehaviour
 {
@@ -77,25 +78,33 @@ public class VFXPool : MonoBehaviour
         public void Release(PooledVFX instance)
         {
             if (instance == null) return;
-
-            // On veut que Release soit idempotent (pas de double-release qui casse tout)
             if (instance.IsReleased) return;
 
             instance.OnReleased();
 
             instance.gameObject.SetActive(false);
-            instance.transform.SetParent(transform, worldPositionStays: false);
+
+            // Ne PAS reparent pendant OnDisable d’un parent
+            StartCoroutine(ReparentNextFrame(instance));
 
             var prefab = instance.OriginPrefab;
             if (prefab == null)
             {
-                // Fallback : si l’origine est perdue, on détruit pour éviter de polluer le pool
                 Destroy(instance.gameObject);
                 return;
             }
 
             var pool = GetOrCreatePool(prefab);
             pool.inactive.Enqueue(instance);
+        }
+        
+        private IEnumerator ReparentNextFrame(PooledVFX instance)
+        {
+            yield return null;
+
+            // Unity-null safe
+            if (instance != null)
+                instance.transform.SetParent(transform, worldPositionStays: false);
         }
 
         private PoolData GetOrCreatePool(PooledVFX prefab)
