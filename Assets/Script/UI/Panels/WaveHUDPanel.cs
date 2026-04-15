@@ -6,10 +6,8 @@ public class WaveHUDPanel : MonoBehaviour
 {
     private ProgressBar _progressBar;
     private Label _waveAnnouncement;
-
-    [SerializeField] private ParticleSystem waveParticles;
-
-    // Primary theme color (D28C28 = gold/orange).
+    
+    
     private static readonly Color PrimaryColor = new Color(0.82f, 0.55f, 0.16f, 1f);
 
     private Coroutine _subscribeCoroutine;
@@ -77,9 +75,6 @@ public class WaveHUDPanel : MonoBehaviour
             // Animate progress bar (Slow In / Slow Out).
             StartCoroutine(AnimateProgressBar(current, total));
         }
-
-        // Play VFX particles.
-        waveParticles?.Play();
 
         // Cancel previous announcement if still visible.
         if (_announcementCoroutine != null)
