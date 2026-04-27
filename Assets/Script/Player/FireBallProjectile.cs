@@ -168,7 +168,7 @@ public class FireBallProjectile : MonoBehaviour
         if (_soundSetting == null)
             return;
         
-        float volume = _soundSetting.GetFireBallStartVolumeNormalized();
+        float volume = _soundSetting.GetFireBallImpactVolumeNormalized();
         SpatialSfxPlayer.PlayClipAtPosition(
             destroyFireBallClip,
             transform.position,

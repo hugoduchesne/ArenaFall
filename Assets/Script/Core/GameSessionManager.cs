@@ -49,7 +49,7 @@ public class GameSessionManager : MonoBehaviour
 
     public void HandleFinishedGameSession()
     {
-        AudioManager.Instance.StopAllSounds();
+        AudioManager.Instance.StopAllSoundsExceptJingle();
         SetState(GameState.None);
     }
 

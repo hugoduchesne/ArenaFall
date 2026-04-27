@@ -426,6 +426,22 @@ public class GameLoopSound : MonoBehaviour
         StopSource(_jingleSource);
         
     }
+    
+    public void StopAllExceptJingle()
+    {
+        StopCoroutines();
+    
+        StopSource(_baseSourceA);
+        StopSource(_tensionSourceA);
+        StopSource(_combatSourceA);
+
+        StopSource(_baseSourceB);
+        StopSource(_tensionSourceB);
+        StopSource(_combatSourceB);
+
+        StopSource(_ambientSource);
+        
+    }
 
     private static void PauseSource(AudioSource s)
     {

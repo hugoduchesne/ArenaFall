@@ -14,10 +14,12 @@ public class GameOverPanel : BasePanel
     private VisualElement _container;
 
     private bool _victory;
-
+    
+    /*
     [Header("VFX")]
     [SerializeField] private ParticleSystem victoryParticles;
     [SerializeField] private ParticleSystem defeatParticles;
+    */
 
     private void OnEnable()
     {
@@ -54,10 +56,6 @@ public class GameOverPanel : BasePanel
         
         MenuMusic.Instance.PlayClick();
         GameSessionManager.Instance.HandleFinishedGameSession();
-        MenuMusic.Instance.StartMenuMusic();
-        Time.timeScale = 1f;
-    
-        Hide();
 
         if (_overlay == null || _container == null) yield break;
 
@@ -76,10 +74,10 @@ public class GameOverPanel : BasePanel
         yield return new WaitForSecondsRealtime(0.3f);
 
         // Play VFX particles.
-        if (_victory)
+        /*if (_victory)
             victoryParticles?.Play();
         else
-            defeatParticles?.Play();
+            defeatParticles?.Play();*/
 
         // Scale pop and fade simultaneously.
         StartCoroutine(UIAnimator.Fade(_container, 0f, 1f, 0.4f, Ease.OutQuad));
@@ -121,6 +119,8 @@ public class GameOverPanel : BasePanel
     private void OnMainMenu()
     {
         MenuMusic.Instance.PlayClick();
+        MenuMusic.Instance.StartMenuMusic();
+
         GameSessionManager.Instance.SetState(GameState.None);
 
         Hide();

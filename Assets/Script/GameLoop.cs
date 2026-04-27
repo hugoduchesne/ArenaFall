@@ -303,8 +303,13 @@ public class GameLoop : MonoBehaviour
     {
         if (_isTransitioning) return;
         _isTransitioning = true;
-
-        if (_gameLoopSound != null) _gameLoopSound.PlayYouLoseJingle();
+        
+        Debug.Log("Game Over — Defeat!");
+        if (_gameLoopSound != null)
+        {
+            Debug.Log("Game Over — Defeat final sound!");
+            _gameLoopSound.PlayYouLoseJingle();
+        }
         ShowGameOverUI(victory: false);
     }
 

@@ -92,10 +92,10 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    public void StopAllSounds()
+    public void StopAllSoundsExceptJingle()
     {
         var gls = GetGameLoopSound();
-        if(gls != null) gls.StopAllSound();
+        if(gls != null) gls.StopAllExceptJingle();
         var ambients = FindObjectsByType<AmbientZoneSound>(FindObjectsSortMode.None);
         foreach (var a in ambients)
             a.StopSound();
