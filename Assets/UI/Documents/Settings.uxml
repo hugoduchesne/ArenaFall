@@ -13,7 +13,7 @@
                     <ui:Button text="GAMEPLAY" name="btn-tab-controls" enabled="false" class="btn btn-tabs"/>
                     <ui:Button text="VIDEO" name="btn-tab-controls" enabled="false" class="btn btn-tabs"/>
                     <ui:Button text="SOUND" name="btn-tab-sound" class="btn-tab-sound btn btn-tabs"/>
-                    <ui:Button text="CONTROLS" name="btn-tab-main-controls" class="btn--active btn-tab-controls btn-tabs" style="border-left-width: 0; border-right-width: 0; border-bottom-width: 0;"/>
+                    <ui:Button text="CONTROLS" name="btn-tab-main-controls" class="btn--active btn-tab-controls btn btn-tabs"/>
                     <ui:Button text="ACCESSIBILITY" name="btn-tab-controls" enabled="false" class="btn-tab-controls btn btn-tabs"/>
                 </ui:ScrollView>
                 <ui:Label text="R" name="label-next-tab" class="label-next label-next--keyboard"/>
