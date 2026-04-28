@@ -32,6 +32,7 @@ public partial class NavigationAction : Action
     private float _lastRepathTime;
     private Vector3 _lastTargetPosition;
     private float _currentSpeed;
+    private Animator _animator;
 
     protected override Status OnStart()
     {
@@ -66,6 +67,7 @@ public partial class NavigationAction : Action
         _lastTargetPosition = Target.Value.transform.position;
         _lastRepathTime = -999f;
         _currentSpeed = 0f;
+        _animator = Self.Value.GetComponentInChildren<Animator>();
 
         return RebuildPath() ? Status.Running : Status.Failure;
     }
@@ -85,6 +87,7 @@ public partial class NavigationAction : Action
         if (distToTarget <= AttackRange)
         {
             _currentSpeed = 0f;
+            _animator?.SetFloat("SpeedMagnitude", 0f);
             return Status.Success;
         }
 
@@ -115,6 +118,8 @@ public partial class NavigationAction : Action
 
     protected override void OnEnd()
     {
+        _animator?.SetFloat("SpeedMagnitude", 0f);
+        _animator = null;
         _currentPath = null;
         _currentWaypointIndex = 0;
         _surfaceGraph = null;
@@ -180,6 +185,7 @@ public partial class NavigationAction : Action
         if (distance < 0.001f)
         {
             _currentSpeed = Mathf.MoveTowards(_currentSpeed, 0f, Acceleration * Time.deltaTime);
+            _animator?.SetFloat("SpeedMagnitude", _currentSpeed);
             return;
         }
 
@@ -190,6 +196,7 @@ public partial class NavigationAction : Action
             desiredSpeed *= Mathf.Clamp01(distance / 1.0f);
 
         _currentSpeed = Mathf.MoveTowards(_currentSpeed, desiredSpeed, Acceleration * Time.deltaTime);
+        _animator?.SetFloat("SpeedMagnitude", _currentSpeed);
 
         Vector3 velocity = direction * _currentSpeed;
         selfTransform.position += velocity * Time.deltaTime;
