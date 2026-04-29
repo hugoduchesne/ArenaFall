@@ -16,11 +16,11 @@ MonoBehaviour:
   displayName: Knight
   thumbnail: {fileID: 21300000, guid: b019f93a597d7b54e8da2a09e5975649, type: 3}
   defaultScale: 1
-  layerNames:
-  - Body
-  - Head
-  - Tassets
-  defaultLayerMask: 7
+  modelIndex: 0
+  layerToggles:
+  - displayName: Tassets
+    layerIndex: 2
+    defaultVisible: 1
   colorRegions:
   - regionName: Body
     rendererLayerIndex: 0

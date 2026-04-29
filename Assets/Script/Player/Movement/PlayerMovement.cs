@@ -22,6 +22,13 @@ public class PlayerMovement : MonoBehaviour
         _playerInfo = GetComponent<PlayerInfo>();
         _rb = GetComponent<Rigidbody>();
         _sound = GetComponent<PlayerActionSound>();
+
+        var avatarManager = GetComponent<AvatarManager>();
+        if (avatarManager != null)
+        {
+            avatarManager.OnAnimatorChanged += anim => _animator = anim;
+            avatarManager.OnVisualChanged   += vis  => visual    = vis;
+        }
     }
 
     private void Update()

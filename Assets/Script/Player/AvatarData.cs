@@ -10,15 +10,22 @@ public class AvatarData : ScriptableObject
     [Range(0.5f, 2f)]
     public float defaultScale = 1f;
 
-    // Names of each mesh layer (index matches avatarLayers[] in AvatarManager).
-    // Bit i of a layer mask is 1 when layer i is active.
-    public string[] layerNames = { "Body", "Armor", "Cape" };
+    // Index into AvatarManager.avatarModelRoots — which model to activate.
+    public int modelIndex = 0;
 
-    // Which layers are visible by default (bitmask).
-    public int defaultLayerMask = 1;
+    // Mesh layers the user can toggle. Each entry maps to a specific avatarLayers[] index.
+    public AvatarLayerToggle[] layerToggles;
 
     // Color regions the user can customize.
     public AvatarColorRegion[] colorRegions;
+}
+
+[System.Serializable]
+public class AvatarLayerToggle
+{
+    public string displayName;
+    public int    layerIndex;        // index into AvatarManager.avatarLayers[]
+    public bool   defaultVisible = true;
 }
 
 [System.Serializable]

@@ -95,7 +95,7 @@ public class AvatarPanel : BasePanel
             if (_allAvatars.Length > 0)
             {
                 _selectedAvatar[p]  = _allAvatars[0];
-                _layerMask[p]       = _allAvatars[0].defaultLayerMask;
+                _layerMask[p]       = AvatarManager.GetDefaultLayerMask(_allAvatars[0]);
                 _colorIndices[p]    = AvatarManager.GetDefaultColorIndices(_allAvatars[0]);
                 _scale[p]           = _allAvatars[0].defaultScale;
             }
@@ -143,7 +143,7 @@ public class AvatarPanel : BasePanel
     {
         MenuMusic.Instance.PlayClick();
         _selectedAvatar[_currentPlayer] = avatar;
-        _layerMask[_currentPlayer]      = avatar.defaultLayerMask;
+        _layerMask[_currentPlayer]      = AvatarManager.GetDefaultLayerMask(avatar);
         _colorIndices[_currentPlayer]   = AvatarManager.GetDefaultColorIndices(avatar);
         _scale[_currentPlayer]          = avatar.defaultScale;
         RefreshUI();
@@ -170,14 +170,14 @@ public class AvatarPanel : BasePanel
     private void BuildLayerToggles(AvatarData avatar)
     {
         _layerToggles.Clear();
-        if (avatar?.layerNames == null) return;
+        if (avatar?.layerToggles == null) return;
 
-        for (int i = 0; i < avatar.layerNames.Length; i++)
+        for (int i = 0; i < avatar.layerToggles.Length; i++)
         {
             int  bit      = i;
             bool isActive = (_layerMask[_currentPlayer] & (1 << bit)) != 0;
 
-            var btn = new Button { text = avatar.layerNames[i] };
+            var btn = new Button { text = avatar.layerToggles[i].displayName };
             btn.AddToClassList("btn");
             btn.AddToClassList("avatar-layer-toggle");
             btn.EnableInClassList("btn--active", isActive);
