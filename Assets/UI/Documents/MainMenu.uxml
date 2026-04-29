@@ -7,7 +7,6 @@
             <ui:Button text="CONTINUE" name="btn-continue" class="btn btn-menu"/>
             <ui:Button text="RESTART" name="btn-restart" class="btn btn-menu"/>
             <ui:Button text="PLAY" name="btn-play" class="btn btn-menu"/>
-            <ui:Button text="AVATAR" name="btn-avatar" class="btn btn-menu"/>
             <ui:Button text="SETTINGS" name="btn-settings" class="btn btn-menu"/>
             <ui:Button text="EXIT" name="btn-exit" class="btn btn-menu"/>
         </ui:VisualElement>

@@ -21,6 +21,8 @@ public class AvatarManager : MonoBehaviour
     public event System.Action<Animator>   OnAnimatorChanged;
     public event System.Action<Transform>  OnVisualChanged;
 
+    public void SetPlayerIndex(int index) => playerIndex = index;
+
     private Vector3[] _originalModelLocalPositions;
     private float[]   _pivotOffsets; // distance from model root pivot to mesh bottom at scale=1
 

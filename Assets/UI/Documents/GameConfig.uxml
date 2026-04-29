@@ -2,6 +2,8 @@
     <Style src="project://database/Assets/UI/Styles/config.uss?fileID=7433441132597879392&amp;guid=a2a94db8868690d4fb97091613af4e57&amp;type=3#config"/>
     <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
     <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
+    <Style src="../Styles/avatar.uss"/>
+    <Style src="project://database/Assets/UI/Styles/settings.uss?fileID=7433441132597879392&amp;guid=888ee50c97af0d64d9e4292150babd4f&amp;type=3#settings"/>
     <ui:VisualElement name="root" class="root" style="flex-grow: 1;">
         <ui:VisualElement name="container" class="config-container" style="width: 100%;">
             <ui:VisualElement name="header" class="config-header" style="flex-grow: 0;">
@@ -10,6 +12,8 @@
                     <ui:Label text="PLAYERS" name="step-0" class="step-indicator"/>
                     <ui:Label text="CONTROLLERS" name="step-1" class="step-indicator"/>
                     <ui:Label text="DIFFICULTY" name="step-2" class="step-indicator"/>
+                    <ui:Label text="AVATAR P1" name="step-3" class="step-indicator"/>
+                    <ui:Label text="AVATAR P2" name="step-4" class="step-indicator" style="display: none;"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="step-players" class="config-step" style="display: none;">
@@ -36,6 +40,30 @@
             <ui:VisualElement name="step-difficulty" class="config-step" style="display: none;">
                 <ui:Label text="Select difficulty" name="title" class="config-step-title"/>
                 <ui:VisualElement name="btn-group" class="config-btn-group"/>
+            </ui:VisualElement>
+            <!-- Avatar step — Player 1 -->
+            <ui:VisualElement name="step-avatar-p1" class="config-step" style="display: none; flex-direction: row; padding: 0; align-items: stretch; justify-content: flex-start;">
+                <ui:ScrollView name="avatar-grid-p1" class="avatar-grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"/>
+                <ui:VisualElement name="avatar-center-p1" class="avatar-center">
+                    <ui:Label text="—" name="avatar-name-p1" class="avatar-selected-name"/>
+                    <ui:Label text="Accessories" class="avatar-section-label"/>
+                    <ui:VisualElement name="layer-toggles-p1" class="avatar-layer-toggles"/>
+                    <ui:Label text="Scale" class="avatar-section-label"/>
+                    <ui:Slider name="slider-scale-p1" low-value="0.5" high-value="1.5" value="1" class="avatar-scale-slider"/>
+                </ui:VisualElement>
+                <ui:ScrollView name="color-regions-p1" class="avatar-color-regions" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"/>
+            </ui:VisualElement>
+            <!-- Avatar step — Player 2 -->
+            <ui:VisualElement name="step-avatar-p2" class="config-step" style="display: none; flex-direction: row; padding: 0; align-items: stretch; justify-content: flex-start;">
+                <ui:ScrollView name="avatar-grid-p2" class="avatar-grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"/>
+                <ui:VisualElement name="avatar-center-p2" class="avatar-center">
+                    <ui:Label text="—" name="avatar-name-p2" class="avatar-selected-name"/>
+                    <ui:Label text="Accessories" class="avatar-section-label"/>
+                    <ui:VisualElement name="layer-toggles-p2" class="avatar-layer-toggles"/>
+                    <ui:Label text="Scale" class="avatar-section-label"/>
+                    <ui:Slider name="slider-scale-p2" low-value="0.5" high-value="1.5" value="1" class="avatar-scale-slider"/>
+                </ui:VisualElement>
+                <ui:ScrollView name="color-regions-p2" class="avatar-color-regions" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden"/>
             </ui:VisualElement>
             <ui:VisualElement name="footer" class="config-footer" style="flex-shrink: 0;">
                 <ui:Button text="Back" name="btn-back" class="btn" focusable="true" tabindex="1"/>

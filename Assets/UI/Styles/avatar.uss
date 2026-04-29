@@ -156,6 +156,31 @@
     border-width: 3px;
 }
 
+/* ── Section label (above toggles / scale slider) ───────────────────── */
+
+.avatar-section-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    -unity-font-style: bold;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    -unity-text-align: upper-left;
+    width: 100%;
+}
+
+/* ── Layer toggle (checkbox) ─────────────────────────────────────────── */
+
+.avatar-layer-toggle-check {
+    width: 100%;
+    margin-bottom: var(--spacing-xs);
+    padding: var(--spacing-xs) 0;
+}
+
+.avatar-layer-toggle-check .unity-label {
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+}
+
 /* ── Footer ──────────────────────────────────────────────────────────── */
 
 .avatar-footer {

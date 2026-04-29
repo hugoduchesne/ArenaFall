@@ -112,6 +112,8 @@ public class LocalMultiplayerBootstrap : MonoBehaviour
         if (config.playerCount >= 2)
         {
             var p2 = Instantiate(playerPrefab, player2SpawnPosition, rot);
+            var avatarManager2 = p2.GetComponent<AvatarManager>();
+            if (avatarManager2 != null) avatarManager2.SetPlayerIndex(1);
             p2.GetComponent<PlayerInputController>()
               .Initialize("player2", config.player2DeviceId);
             SetupPlayerCamera(p2, 2, config.playerCount);
