@@ -31,6 +31,7 @@ public class MainMenuPanel : BasePanel
         _btnContinue.clicked += OnContinue;
         _btnRestart.clicked  += OnRestart;
 
+        root.Q<Button>("btn-avatar").clicked   += () => { UIManager.Instance.ShowPanel("avatar"); MenuMusic.Instance.PlayClick(); };
         root.Q<Button>("btn-settings").clicked += () => UIManager.Instance.ShowPanel("settings");
         root.Q<Button>("btn-exit").clicked     += () => Application.Quit();
 

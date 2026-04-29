@@ -9,7 +9,7 @@ public class PlayerInfo : MonoBehaviour
     [SerializeField] private static int comboDamage = 50;
     [SerializeField] private static int fireBallDamage = 5;
     [SerializeField] private bool isDead = false;
-    
+    [SerializeField] private AvatarData avatarData;
 
     private int MaxHealth;
 
@@ -73,7 +73,7 @@ public class PlayerInfo : MonoBehaviour
     {
         return MaxHealth;
     }
-    
-    
-    
+
+    public AvatarData GetAvatarData() => avatarData;
+    public void SetAvatarData(AvatarData data) => avatarData = data;
 }

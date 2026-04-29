@@ -1,0 +1,33 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/theme.uss?fileID=7433441132597879392&amp;guid=895384db7dfbebd4591416dffc07cfd8&amp;type=3#theme"/>
+    <Style src="project://database/Assets/UI/Styles/common.uss?fileID=7433441132597879392&amp;guid=01ced747690052842ae8de7cb881bb40&amp;type=3#common"/>
+    <Style src="../Styles/avatar.uss"/>
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="container" class="avatar-container">
+            <ui:VisualElement name="header" class="avatar-header">
+                <ui:Label text="AVATAR" name="title" class="avatar-title"/>
+                <ui:VisualElement name="player-tabs" class="avatar-player-tabs">
+                    <ui:Button text="PLAYER 1" name="btn-player1" class="btn btn--active avatar-player-tab"/>
+                    <ui:Button text="PLAYER 2" name="btn-player2" class="btn avatar-player-tab"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="main" class="avatar-main">
+                <!-- Left: scrollable list of avatar cards (populated at runtime) -->
+                <ui:ScrollView name="avatar-grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="avatar-grid"/>
+                <!-- Center: selected avatar info + layer mask toggles + scale -->
+                <ui:VisualElement name="avatar-center" class="avatar-center">
+                    <ui:Label text="—" name="avatar-name" class="avatar-selected-name"/>
+                    <ui:VisualElement name="layer-toggles" class="avatar-layer-toggles"/>
+                    <ui:Slider name="slider-scale" label="Scale" low-value="0.5" high-value="1.5" value="1" class="avatar-scale-slider"/>
+                </ui:VisualElement>
+                <!-- Right: color palette pickers per region (populated at runtime) -->
+                <ui:ScrollView name="color-regions" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="avatar-color-regions"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="footer" class="avatar-footer">
+                <ui:Button text="Back" name="btn-back" class="btn"/>
+                <ui:VisualElement style="flex-grow: 1;"/>
+                <ui:Button text="Confirm" name="btn-confirm" class="btn"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -247,6 +247,7 @@ GameObject:
   - component: {fileID: 2076711246920568207}
   - component: {fileID: 6491141891004141378}
   - component: {fileID: 4836111294625499722}
+  - component: {fileID: 1626031715538169256}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -370,6 +371,7 @@ MonoBehaviour:
   speed: 5
   rotationSpeed: 12
   isDead: 0
+  avatarData: {fileID: 0}
 --- !u!136 &2730339756735336228
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -616,6 +618,24 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8528381223106294173}
   m_Enabled: 1
+--- !u!114 &1626031715538169256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8528381223106294173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 571b637626af9fe4b8db3886148fd3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AvatarManager
+  avatarLayers:
+  - {fileID: 5834022140918235184}
+  - {fileID: 3209643144626283915}
+  - {fileID: 6485248809738824118}
+  visual: {fileID: 2659216813756664191}
+  playerIndex: 0
 --- !u!1001 &4916011222190347352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1154,9 +1174,24 @@ SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8332125051526947044, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
   m_PrefabInstance: {fileID: 7316642672635744656}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3209643144626283915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5261082675277247515, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &3811023949444918273 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5834022140918235184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3854926820916400544, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+  m_PrefabInstance: {fileID: 7316642672635744656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6485248809738824118 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -4644947548783839194, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
   m_PrefabInstance: {fileID: 7316642672635744656}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7062584038922811003 stripped
