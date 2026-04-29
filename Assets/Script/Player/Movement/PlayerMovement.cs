@@ -15,6 +15,11 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 _lastMoveDirection = Vector2.down;
 
+    private static readonly int HashIsMoving = Animator.StringToHash("IsMoving");
+    private static readonly int HashSpeed    = Animator.StringToHash("Speed");
+    private static readonly int HashX        = Animator.StringToHash("x");
+    private static readonly int HashY        = Animator.StringToHash("y");
+
     private void Awake()
     {
         _input = GetComponent<PlayerInputController>();
@@ -72,18 +77,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_animator == null) return;
 
-        _animator.SetBool("IsMoving", isMoving);
+        _animator.SetBool(HashIsMoving, isMoving);
+        _animator.SetFloat(HashSpeed, isMoving ? 1f : 0f);
 
-        if (isMoving)
-        {
-            Vector2 moveDirection = input.normalized;
-            _animator.SetFloat("x", moveDirection.x);
-            _animator.SetFloat("y", moveDirection.y);
-        }
-        else
-        {
-            _animator.SetFloat("x", _lastMoveDirection.x);
-            _animator.SetFloat("y", _lastMoveDirection.y);
-        }
+        Vector2 target = isMoving ? input.normalized : _lastMoveDirection;
+        _animator.SetFloat(HashX, target.x, 0.08f, Time.deltaTime);
+        _animator.SetFloat(HashY, target.y, 0.08f, Time.deltaTime);
     }
 }

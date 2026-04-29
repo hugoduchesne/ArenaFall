@@ -32,6 +32,7 @@ public partial class PatrolAction : Action
     private int _currentWaypointIndex;
     private float _currentSpeed;
     private float _lastRepathTime;
+    private Animator _animator;
 
     private Vector3 _spawnPosition;
     private Vector3 _currentPatrolDestination;
@@ -66,6 +67,7 @@ public partial class PatrolAction : Action
         _isWaiting = false;
         _waitTimer = 0f;
         _lastRepathTime = -999f;
+        _animator = Self.Value.GetComponentInChildren<Animator>();
 
         return Status.Running;
     }
@@ -81,6 +83,7 @@ public partial class PatrolAction : Action
         {
             _waitTimer -= Time.deltaTime;
             _currentSpeed = Mathf.MoveTowards(_currentSpeed, 0f, Acceleration * Time.deltaTime);
+            _animator?.SetFloat("SpeedMagnitude", _currentSpeed);
 
             if (_waitTimer <= 0f)
             {
@@ -141,6 +144,8 @@ public partial class PatrolAction : Action
 
     protected override void OnEnd()
     {
+        _animator?.SetFloat("SpeedMagnitude", 0f);
+        _animator = null;
         _surfaceGraph = null;
         _currentPath = null;
         _currentWaypointIndex = 0;
@@ -227,6 +232,7 @@ public partial class PatrolAction : Action
         if (distance < 0.001f)
         {
             _currentSpeed = Mathf.MoveTowards(_currentSpeed, 0f, Acceleration * Time.deltaTime);
+            _animator?.SetFloat("SpeedMagnitude", _currentSpeed);
             return;
         }
 
@@ -237,6 +243,7 @@ public partial class PatrolAction : Action
             desiredSpeed *= Mathf.Clamp01(distance / 1.0f);
 
         _currentSpeed = Mathf.MoveTowards(_currentSpeed, desiredSpeed, Acceleration * Time.deltaTime);
+        _animator?.SetFloat("SpeedMagnitude", _currentSpeed);
 
         selfTransform.position += direction * _currentSpeed * Time.deltaTime;
 
