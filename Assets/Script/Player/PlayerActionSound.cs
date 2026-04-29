@@ -14,10 +14,12 @@ public class PlayerActionSound : MonoBehaviour
     private GameLoopSoundSetting _soundSetting;
     private AudioSource _audioSource;
     private bool _isRunningSoundPlaying = false;
+    private PlayerInfo _playerInfo;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+        _playerInfo = GetComponentInParent<PlayerInfo>();
 
         _audioSource.playOnAwake = false;
         _audioSource.loop = true;
@@ -32,6 +34,14 @@ public class PlayerActionSound : MonoBehaviour
         if (GameLoop.Instance != null)
         {
             _soundSetting = GameLoop.Instance.GetComponent<GameLoopSoundSetting>();
+        }
+    }
+
+    private void Update()
+    {
+        if (_playerInfo.GetIsAttacking())
+        {
+            StopRunningSound();
         }
     }
 
