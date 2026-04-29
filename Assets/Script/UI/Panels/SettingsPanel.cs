@@ -15,6 +15,7 @@ public class SettingsPanel : BasePanel
     private Label _infoDescription;
 
     private Button _activeCategoryBtn;
+    private Button _activeTabBtn;
 
     private static readonly Dictionary<EAction, (string title, string description)> ActionInfo = new()
     {
@@ -53,7 +54,7 @@ public class SettingsPanel : BasePanel
             UIManager.Instance.GoBack();
         };
 
-        LoadControlsTab();
+        SetupTabs();
         // Register button animations for categories and footer only.
         RegisterButtonAnimations(_root.Q("column-categories"));
         RegisterButtonAnimations(_root.Q("footer"));
@@ -75,6 +76,31 @@ public class SettingsPanel : BasePanel
     {
         if (_root == null) yield break;
         yield return UIAnimator.FadeSlideOut(this, _root, new Vector2(-80f, 0f), 0.22f, Ease.InCubic);
+    }
+
+    // ─── TAB HEADER ───────────────────────────────────────────────────
+
+    private void SetupTabs()
+    {
+        var tabControls = _root.Q<Button>("btn-tab-main-controls");
+        var tabSound    = _root.Q<Button>("btn-tab-sound");
+
+        SelectTab(tabControls);
+        LoadControlsTab();
+
+        if (tabControls != null)
+            tabControls.clicked += () => { MenuMusic.Instance.PlayClick(); SelectTab(tabControls); LoadControlsTab(); };
+        if (tabSound != null)
+            tabSound.clicked += () => { MenuMusic.Instance.PlayClick(); SelectTab(tabSound); LoadSoundTab(); };
+    }
+
+    private void SelectTab(Button tab)
+    {
+        if (_activeTabBtn != null)
+            _activeTabBtn.RemoveFromClassList("btn--active");
+        _activeTabBtn = tab;
+        if (_activeTabBtn != null)
+            _activeTabBtn.AddToClassList("btn--active");
     }
 
     // ─── TABS ─────────────────────────────────────────────────────────
@@ -387,6 +413,98 @@ public class SettingsPanel : BasePanel
         row.Add(lbl);
         row.Add(toggle);
         return row;
+    }
+
+    // ─── SOUND ────────────────────────────────────────────────────────
+
+    private void LoadSoundTab()
+    {
+        _columnCategories.Clear();
+        AddCategoryButton("Music",    LoadMusicContent);
+        AddCategoryButton("SFX",      LoadSFXContent);
+
+        var firstBtn = _columnCategories.Q<Button>();
+        SelectCategory(firstBtn);
+        LoadMusicContent();
+    }
+
+    private void LoadMusicContent()
+    {
+        _columnContent.Clear();
+
+        _columnContent.Add(MakeSectionHeader("Gameplay"));
+        _columnContent.Add(CreateSoundSlider("Music",        GameLoopSoundSetting.KeyMusic,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetMusicVolume(v),
+            "Gameplay Music",   "Volume of the background music during gameplay rounds."));
+        _columnContent.Add(CreateSoundSlider("Jingles",      GameLoopSoundSetting.KeyJingles,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetJingleVolume(v),
+            "Jingles",          "Volume of round start and victory/defeat fanfares."));
+        _columnContent.Add(CreateSoundSlider("Ambient Wind", GameLoopSoundSetting.KeyAmbientWind,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetAmbientWindSoundVolume(v),
+            "Ambient Wind",     "Volume of ambient wind sounds in the arena."));
+        _columnContent.Add(CreateSoundSlider("Ambient Lava", GameLoopSoundSetting.KeyAmbientLava,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetAmbientLavaSoundVolume(v),
+            "Ambient Lava",     "Volume of ambient lava sounds in the arena."));
+
+        _columnContent.Add(MakeSectionHeader("Menu"));
+        _columnContent.Add(CreateSoundSlider("Menu Music", MenuMusicSetting.KeyMusic,
+            v => {
+                var s = MenuMusic.Instance?.GetComponent<MenuMusicSetting>();
+                if (s != null) { s.setMusicVolume(v); MenuMusic.Instance.ApplyMusicVolume(); }
+            },
+            "Menu Music",       "Volume of the main menu background music."));
+        _columnContent.Add(CreateSoundSlider("Menu Click",  MenuMusicSetting.KeyClick,
+            v => MenuMusic.Instance?.GetComponent<MenuMusicSetting>()?.setClickVolume(v),
+            "Menu Click",       "Volume of button click sound effects in menus."));
+
+        RegisterButtonAnimations(_columnContent);
+    }
+
+    private void LoadSFXContent()
+    {
+        _columnContent.Clear();
+
+        _columnContent.Add(MakeSectionHeader("Combat"));
+        _columnContent.Add(CreateSoundSlider("Sword Attack",    GameLoopSoundSetting.KeySwordAttack,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetSwordAttackVolume(v),
+            "Sword Attack",     "Volume of the player's melee sword attacks."));
+        _columnContent.Add(CreateSoundSlider("Enemy Attack",    GameLoopSoundSetting.KeyEnemyAttack,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetEnemyAttackVolume(v),
+            "Enemy Attack",     "Volume of enemy attack sounds."));
+        _columnContent.Add(CreateSoundSlider("FireBall Launch", GameLoopSoundSetting.KeyFireBallStart,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetFireBallStartVolume(v),
+            "FireBall Launch",  "Volume of the fireball charge and launch sound."));
+        _columnContent.Add(CreateSoundSlider("FireBall Impact", GameLoopSoundSetting.KeyFireBallImpact,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetFireBallImpactVolume(v),
+            "FireBall Impact",  "Volume of the fireball explosion on impact."));
+
+        _columnContent.Add(MakeSectionHeader("Movement"));
+        _columnContent.Add(CreateSoundSlider("Player Running",  GameLoopSoundSetting.KeyPlayerRunning,
+            v => FindAnyObjectByType<GameLoopSoundSetting>()?.SetPlayerRunningVolume(v),
+            "Player Running",   "Volume of the player's footstep sounds."));
+
+        RegisterButtonAnimations(_columnContent);
+    }
+
+    private VisualElement CreateSoundSlider(string label, string prefsKey,
+        System.Action<int> applyLive, string infoTitle, string infoDesc)
+    {
+        int initial = PlayerPrefs.GetInt(prefsKey, 100);
+        return CreateSliderRow(label, 0, 100, initial,
+            val => {
+                int intVal = Mathf.RoundToInt(val);
+                PlayerPrefs.SetInt(prefsKey, intVal);
+                PlayerPrefs.Save();
+                applyLive?.Invoke(intVal);
+            },
+            infoTitle, infoDesc);
+    }
+
+    private static Label MakeSectionHeader(string text)
+    {
+        var header = new Label(text);
+        header.AddToClassList("section-header");
+        return header;
     }
 
     // ─── INFO PANEL ───────────────────────────────────────────────────

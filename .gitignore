@@ -79,3 +79,5 @@ crashlytics-build.properties
 .vscode/
 .idea/
 .claude/
+CLAUDE.md
+claudeignore

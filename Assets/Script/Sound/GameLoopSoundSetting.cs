@@ -2,6 +2,27 @@ using UnityEngine;
 
 public class GameLoopSoundSetting : MonoBehaviour
 {
+    private const string PrefKeyFireBallStart = "sound_fireball_start";
+    private const string PrefKeyFireBallImpact = "sound_fireball_impact";
+    private const string PrefKeySwordAttack   = "sound_sword";
+    private const string PrefKeyEnemyAttack   = "sound_enemy";
+    private const string PrefKeyPlayerRunning = "sound_run";
+    private const string PrefKeyAmbientWind   = "sound_ambient_wind";
+    private const string PrefKeyAmbientLava   = "sound_ambient_lava";
+    private const string PrefKeyMusic         = "sound_music";
+    private const string PrefKeyJingles       = "sound_jingles";
+
+    public static string KeyFireBallStart => "sound_fireball_start";
+    public static string KeyFireBallImpact => "sound_fireball_impact";
+    public static string KeySwordAttack    => "sound_sword";
+    public static string KeyEnemyAttack    => "sound_enemy";
+    public static string KeyPlayerRunning  => "sound_run";
+    public static string KeyAmbientWind    => "sound_ambient_wind";
+    public static string KeyAmbientLava    => "sound_ambient_lava";
+    public static string KeyMusic          => "sound_music";
+    public static string KeyJingles        => "sound_jingles";
+
+
     [Header("Fireball")]
     [Range(0, 100)][SerializeField] private int fireBallStartVolume = 100;
     [Range(0, 100)][SerializeField] private int fireBallImpactVolume = 100;
@@ -114,5 +135,34 @@ public class GameLoopSoundSetting : MonoBehaviour
     public float GetJinglesVolumeNormalized()
     {
         return jinglesVolume / 100f;
+    }
+
+    private void Awake() => LoadFromPrefs();
+
+    public void SaveToPrefs()
+    {
+        PlayerPrefs.SetInt(PrefKeyFireBallStart, fireBallStartVolume);
+        PlayerPrefs.SetInt(PrefKeyFireBallImpact, fireBallImpactVolume);
+        PlayerPrefs.SetInt(PrefKeySwordAttack,    swordAttackVolume);
+        PlayerPrefs.SetInt(PrefKeyEnemyAttack,    enemyAttackVolume);
+        PlayerPrefs.SetInt(PrefKeyPlayerRunning,  playerRunningVolume);
+        PlayerPrefs.SetInt(PrefKeyAmbientWind,    ambientWindSoundVolume);
+        PlayerPrefs.SetInt(PrefKeyAmbientLava,    ambientLavaSoundVolume);
+        PlayerPrefs.SetInt(PrefKeyMusic,          roundMusicVolume);
+        PlayerPrefs.SetInt(PrefKeyJingles,        jinglesVolume);
+        PlayerPrefs.Save();
+    }
+
+    public void LoadFromPrefs()
+    {
+        fireBallStartVolume    = PlayerPrefs.GetInt(PrefKeyFireBallStart, 100);
+        fireBallImpactVolume   = PlayerPrefs.GetInt(PrefKeyFireBallImpact, 100);
+        swordAttackVolume      = PlayerPrefs.GetInt(PrefKeySwordAttack,    100);
+        enemyAttackVolume      = PlayerPrefs.GetInt(PrefKeyEnemyAttack,    100);
+        playerRunningVolume    = PlayerPrefs.GetInt(PrefKeyPlayerRunning,  100);
+        ambientWindSoundVolume = PlayerPrefs.GetInt(PrefKeyAmbientWind,    100);
+        ambientLavaSoundVolume = PlayerPrefs.GetInt(PrefKeyAmbientLava,    100);
+        roundMusicVolume       = PlayerPrefs.GetInt(PrefKeyMusic,          100);
+        jinglesVolume          = PlayerPrefs.GetInt(PrefKeyJingles,        100);
     }
 }
