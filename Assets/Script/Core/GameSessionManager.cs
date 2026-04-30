@@ -7,6 +7,8 @@ public class GameSessionConfig
     public string player1DeviceId = "keyboard_mouse";
     public string player2DeviceId = "gamepad";
     public Difficulty difficulty  = Difficulty.Normal;
+    public string player1AvatarId = "";
+    public string player2AvatarId = "";
 }
 
 public class GameSessionManager : MonoBehaviour

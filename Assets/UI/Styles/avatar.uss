@@ -1,0 +1,193 @@
+.avatar-container {
+    flex-grow: 1;
+    width: 100%;
+    flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+
+.avatar-header {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom-width: var(--border-size);
+    border-color: var(--color-border);
+    flex-shrink: 0;
+}
+
+.avatar-title {
+    font-size: var(--font-size-title);
+    -unity-font-style: bold;
+    color: var(--color-primary);
+    flex-grow: 1;
+}
+
+.avatar-player-tabs {
+    flex-direction: row;
+}
+
+.avatar-player-tab {
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-left: var(--spacing-xs);
+}
+
+/* ── Main three-column layout ────────────────────────────────────────── */
+
+.avatar-main {
+    flex-grow: 1;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+/* ── Left column: avatar grid ────────────────────────────────────────── */
+
+.avatar-grid {
+    width: 30%;
+    border-right-width: var(--border-size);
+    border-color: var(--color-border);
+    padding: var(--spacing-sm);
+}
+
+.avatar-card {
+    width: 100%;
+    margin-bottom: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    flex-direction: row;
+    align-items: center;
+}
+
+.avatar-card-thumbnail {
+    width: 52px;
+    height: 52px;
+    margin-right: var(--spacing-sm);
+    background-color: var(--color-surface);
+    flex-shrink: 0;
+}
+
+.avatar-card-name {
+    flex-grow: 1;
+    color: var(--color-text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+/* ── Center column: selection info + layer toggles + scale ───────────── */
+
+.avatar-center {
+    flex-grow: 1;
+    padding: var(--spacing-md);
+    align-items: center;
+    border-right-width: var(--border-size);
+    border-color: var(--color-border);
+}
+
+.avatar-selected-name {
+    font-size: var(--font-size-lg);
+    -unity-font-style: bold;
+    color: var(--color-primary);
+    -unity-text-align: upper-center;
+    margin-bottom: var(--spacing-md);
+}
+
+.avatar-layer-toggles {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+}
+
+.avatar-layer-toggle {
+    width: 100%;
+    margin-bottom: var(--spacing-xs);
+    -unity-text-align: middle-center;
+}
+
+.avatar-scale-slider {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+/* ── Right column: color region pickers ──────────────────────────────── */
+
+.avatar-color-regions {
+    width: 30%;
+    padding: var(--spacing-md);
+}
+
+.avatar-color-row {
+    margin-bottom: var(--spacing-md);
+}
+
+.avatar-color-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    -unity-font-style: bold;
+    margin-bottom: var(--spacing-xs);
+}
+
+.avatar-color-swatches {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* Color swatch — no btn class, styled independently.
+   background-image: none is required to prevent Unity's default Button
+   background from overriding the runtime backgroundColor set in C#. */
+.avatar-swatch {
+    width: 30px;
+    height: 30px;
+    margin: 3px;
+    border-width: 2px;
+    border-color: transparent;
+    padding: 0;
+    background-image: none;
+    -unity-background-image-tint-color: rgba(0, 0, 0, 0);
+}
+
+.avatar-swatch:hover {
+    border-color: var(--color-text);
+    background-image: none;
+}
+
+.avatar-swatch:focus {
+    background-image: none;
+}
+
+.avatar-swatch--selected {
+    border-color: var(--color-primary-bright);
+    border-width: 3px;
+}
+
+/* ── Section label (above toggles / scale slider) ───────────────────── */
+
+.avatar-section-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    -unity-font-style: bold;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    -unity-text-align: upper-left;
+    width: 100%;
+}
+
+/* ── Layer toggle (checkbox) ─────────────────────────────────────────── */
+
+.avatar-layer-toggle-check {
+    width: 100%;
+    margin-bottom: var(--spacing-xs);
+    padding: var(--spacing-xs) 0;
+}
+
+.avatar-layer-toggle-check .unity-label {
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+
+.avatar-footer {
+    flex-direction: row;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-top-width: var(--border-size);
+    border-color: var(--color-border);
+    align-items: center;
+    flex-shrink: 0;
+}
