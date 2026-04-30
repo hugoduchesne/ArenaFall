@@ -510,6 +510,11 @@ MonoBehaviour:
   - {fileID: 1596605404984291700}
   - {fileID: 7396859933993153705}
   - {fileID: 7591196816007093533}
+  - {fileID: 4740503615203454501}
+  - {fileID: 3873998692147544531}
+  - {fileID: 7134268163674574770}
+  - {fileID: 8894227608485874540}
+  - {fileID: 4750346112143534971}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.12
   useEmission: 1
@@ -1864,6 +1869,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6810808321240505364, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
   m_PrefabInstance: {fileID: 8388717697015847240}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &3873998692147544531 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4731456944557119643, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
+  m_PrefabInstance: {fileID: 8388717697015847240}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4222857930362365889 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5688095417348734601, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
@@ -1874,9 +1884,24 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3785756273299650852, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
   m_PrefabInstance: {fileID: 8388717697015847240}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &4740503615203454501 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3864951215381133165, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
+  m_PrefabInstance: {fileID: 8388717697015847240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4750346112143534971 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3856815013529432627, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
+  m_PrefabInstance: {fileID: 8388717697015847240}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5118117747582122275 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3705761785063186539, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
+  m_PrefabInstance: {fileID: 8388717697015847240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &7134268163674574770 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1686797434436065018, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
   m_PrefabInstance: {fileID: 8388717697015847240}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8403940287692602189 stripped
@@ -1949,6 +1974,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRootMotion
   playerRb: {fileID: 6456693303030632273}
   visualRoot: {fileID: 4438268955800926659}
+--- !u!137 &8894227608485874540 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1082010349830165028, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
+  m_PrefabInstance: {fileID: 8388717697015847240}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9217491328763601399 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 829134890054924479, guid: 6aed7d5a7a495f94d8d55a61815701c6, type: 3}
